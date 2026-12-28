@@ -32,6 +32,7 @@ const TRADE_ANCHORS = [
 ];
 
 const EXPORT_COUNT = globalTradeData.exportMarkets.length;
+const IMPORT_COUNT = globalTradeData.importSourcing.length;
 const ALL_MARKETS = [
   ...globalTradeData.exportMarkets,
   ...globalTradeData.importSourcing,
@@ -445,81 +446,116 @@ export default function GlobalTradePage() {
                   </div>
                 </div>
 
-                {/* Mobile / Tablet Fallback: Full Stacked Lists Below Card */}
-                <div className="lg:hidden space-y-10 pt-2">
-                  <div>
-                    <div className="pb-4 border-b border-borderSoft">
-                      <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-gold">
-                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                        Export Markets (6)
-                      </p>
-                      <h2 className="mt-1.5 text-2xl font-semibold text-deep">
-                        Indian Agro{' '}
-                        <span className="font-editorial text-[1.12em] text-forest">
-                          Commodities.
-                        </span>
-                      </h2>
-                    </div>
-                    <div className="divide-y divide-borderSoft border-b border-borderSoft">
-                      {globalTradeData.exportMarkets.map((market, index) => {
-                        const isSelected = activeIndex === index;
-                        return (
-                          <button
-                            key={market.id}
-                            type="button"
-                            onClick={() => setActiveIndex(index)}
-                            className={`relative w-full text-left py-3.5 px-3 flex items-center justify-between gap-4 ${
-                              isSelected ? 'bg-amberSoft/60' : 'hover:bg-ivory'
-                            }`}
-                          >
-                            <div className="flex items-center gap-3.5 min-w-0">
-                              <span className="font-editorial text-2xl text-gold/80 w-7 shrink-0">
-                                {String(index + 1).padStart(2, '0')}
-                              </span>
-                              <div className="min-w-0">
-                                <h3 className="text-base font-bold text-deep truncate">
-                                  {market.name}
-                                </h3>
-                                <p className="text-xs text-muted">{market.focus}</p>
-                              </div>
-                            </div>
-                            <span className="text-xs font-semibold text-forest shrink-0">
-                              {isSelected ? 'Selected' : 'Inspect'}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                {/* Mobile / Tablet Fallback: Interactive Tabbed List Below Map */}
+                <div className="lg:hidden space-y-5 pt-1">
+                  {/* Mobile Segmented Pill Switcher */}
+                  <div
+                    role="tablist"
+                    aria-label="Mobile Trade Corridor Categories"
+                    className="grid grid-cols-2 p-1 rounded-full bg-ivory border border-borderSoft shadow-sm"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activePhase === 'export'}
+                      onClick={() => selectMarketIndex(0)}
+                      className={`min-h-[42px] rounded-full px-3 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
+                        activePhase === 'export'
+                          ? 'bg-deep text-white shadow-sm'
+                          : 'text-charcoal/75 hover:text-deep'
+                      }`}
+                    >
+                      01 Export ({EXPORT_COUNT})
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activePhase === 'import'}
+                      onClick={() => selectMarketIndex(EXPORT_COUNT)}
+                      className={`min-h-[42px] rounded-full px-3 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
+                        activePhase === 'import'
+                          ? 'bg-deep text-white shadow-sm'
+                          : 'text-charcoal/75 hover:text-deep'
+                      }`}
+                    >
+                      02 Import ({IMPORT_COUNT})
+                    </button>
                   </div>
 
                   <div>
-                    <div className="pb-4 border-b border-borderSoft">
-                      <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-forest">
-                        <ArrowDownLeft className="w-4 h-4 text-gold" aria-hidden="true" />
-                        Import Sourcing (5)
+                    <div className="pb-3 border-b border-borderSoft">
+                      <p
+                        className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] ${
+                          activePhase === 'export' ? 'text-gold' : 'text-forest'
+                        }`}
+                      >
+                        {activePhase === 'export' ? (
+                          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                        ) : (
+                          <ArrowDownLeft className="w-4 h-4 text-gold" aria-hidden="true" />
+                        )}
+                        {activePhase === 'export'
+                          ? `Export Markets (${EXPORT_COUNT})`
+                          : `Import Sourcing (${IMPORT_COUNT})`}
                       </p>
-                      <h2 className="mt-1.5 text-2xl font-semibold text-deep">
-                        Pulses &amp;{' '}
-                        <span className="font-editorial text-[1.12em] text-forest">
-                          Spices.
-                        </span>
+                      <h2 className="mt-1 text-2xl font-semibold text-deep">
+                        {activePhase === 'export' ? (
+                          <>
+                            Indian Agro{' '}
+                            <span className="font-editorial text-[1.12em] text-forest">
+                              Commodities.
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            Pulses &amp;{' '}
+                            <span className="font-editorial text-[1.12em] text-forest">
+                              Spices.
+                            </span>
+                          </>
+                        )}
                       </h2>
                     </div>
+
                     <div className="divide-y divide-borderSoft border-b border-borderSoft">
-                      {globalTradeData.importSourcing.map((market, index) => {
-                        const globalIdx = EXPORT_COUNT + index;
+                      {(activePhase === 'export'
+                        ? globalTradeData.exportMarkets
+                        : globalTradeData.importSourcing
+                      ).map((market, index) => {
+                        const globalIdx =
+                          activePhase === 'export' ? index : EXPORT_COUNT + index;
                         const isSelected = activeIndex === globalIdx;
                         return (
                           <button
                             key={market.id}
                             type="button"
-                            onClick={() => setActiveIndex(globalIdx)}
-                            className={`relative w-full text-left py-3.5 px-3 flex items-center justify-between gap-4 ${
-                              isSelected ? 'bg-mist' : 'hover:bg-ivory'
+                            onClick={() => selectMarketIndex(globalIdx)}
+                            className={`relative w-full min-h-[56px] text-left py-3.5 px-3.5 flex items-center justify-between gap-4 transition-colors ${
+                              isSelected
+                                ? activePhase === 'export'
+                                  ? 'bg-amberSoft/70'
+                                  : 'bg-mist/85'
+                                : 'hover:bg-ivory'
                             }`}
                           >
+                            {isSelected && (
+                              <span
+                                aria-hidden="true"
+                                className={`absolute left-0 top-0 bottom-0 w-1 ${
+                                  activePhase === 'export' ? 'bg-gold' : 'bg-forest'
+                                }`}
+                              />
+                            )}
                             <div className="flex items-center gap-3.5 min-w-0">
-                              <span className="font-editorial text-2xl text-sage/80 w-7 shrink-0">
+                              <span
+                                className={`font-editorial text-xl w-7 shrink-0 ${
+                                  isSelected
+                                    ? activePhase === 'export'
+                                      ? 'text-gold'
+                                      : 'text-forest'
+                                    : 'text-sage/80'
+                                }`}
+                              >
                                 {String(index + 1).padStart(2, '0')}
                               </span>
                               <div className="min-w-0">
@@ -529,8 +565,17 @@ export default function GlobalTradePage() {
                                 <p className="text-xs text-muted">{market.focus}</p>
                               </div>
                             </div>
-                            <span className="text-xs font-semibold text-forest shrink-0">
-                              {isSelected ? 'Selected' : 'Inspect'}
+                            <span
+                              className={`inline-flex items-center gap-1 text-xs font-semibold shrink-0 ${
+                                isSelected ? 'text-deep' : 'text-forest'
+                              }`}
+                            >
+                              {activePhase === 'export' ? (
+                                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              ) : (
+                                <ArrowDownLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                              )}
+                              <span>{isSelected ? 'Selected' : 'Inspect'}</span>
                             </span>
                           </button>
                         );

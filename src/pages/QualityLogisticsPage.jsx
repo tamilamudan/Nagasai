@@ -143,7 +143,7 @@ export default function QualityLogisticsPage() {
                 {annualContainerHandling.label}
               </p>
               <div className="mt-1 flex items-baseline gap-3">
-                <span className="font-sans text-4xl sm:text-5xl font-extrabold text-deep tracking-tight tabular-nums">
+                <span className="font-sans text-3xl sm:text-5xl font-extrabold text-deep tracking-tight tabular-nums whitespace-nowrap">
                   <AnimatedCounter value={annualContainerHandling.value} />
                 </span>
                 <span className="text-xs uppercase tracking-[0.16em] text-muted font-semibold">

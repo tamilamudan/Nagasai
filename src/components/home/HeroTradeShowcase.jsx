@@ -135,9 +135,9 @@ export function HeroTradeShowcase() {
 
       <motion.div
         style={shouldReduceMotion ? undefined : { y: copyY }}
-        className="relative z-10 mx-auto w-full max-w-[1600px] flex-1 flex items-center px-4 sm:px-6 lg:px-10 py-6 sm:py-8 lg:py-10 will-change-transform"
+        className="relative z-10 mx-auto w-full max-w-[1600px] flex-1 flex items-center px-4 sm:px-6 lg:px-10 py-5 sm:py-8 lg:py-10 will-change-transform"
       >
-        <div className="max-w-xl lg:max-w-[680px] space-y-4 sm:space-y-5">
+        <div className="max-w-xl lg:max-w-[680px] space-y-3.5 sm:space-y-5">
           <div className="inline-flex items-center gap-3">
             <span
               data-hero-line
@@ -154,7 +154,7 @@ export function HeroTradeShowcase() {
             </p>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] font-semibold tracking-tight leading-[1.08] text-white space-y-0.5">
+          <h1 className="text-[2.15rem] sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] font-semibold tracking-tight leading-[1.08] text-white space-y-0.5">
             <span className="block overflow-hidden pb-0.5">
               <span
                 data-hero-headline-line
@@ -231,7 +231,7 @@ export function HeroTradeShowcase() {
         data-hero-anim
         className="relative z-10 border-t border-white/15 bg-[#0A1310]/85 opacity-0"
       >
-        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs uppercase tracking-[0.18em] text-ivory/95">
+        <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 pr-16 sm:pr-6 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-ivory/95">
           <span>EST. 2020 &bull; SALEM, TAMIL NADU, INDIA</span>
           <div className="flex items-center gap-5">
             <div className="flex items-center gap-1.5" role="group" aria-label="Hero slideshow navigation">

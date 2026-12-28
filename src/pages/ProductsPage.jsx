@@ -549,18 +549,18 @@ export default function ProductsPage() {
       <section className="bg-white border-b border-borderSoft py-6">
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-charcoal/80">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm font-medium text-charcoal/80">
               <span>
                 Showing <strong className="text-deep">{totalVisible}</strong> of{' '}
                 <strong className="text-deep">{products.length}</strong> commodities
               </span>
               <span className="hidden sm:inline text-borderSoft">|</span>
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex overflow-x-auto scrollbar-none sm:flex-wrap items-center gap-2 sm:gap-4 pb-0.5 sm:pb-0">
                 {productCategories.map((cat) => (
                   <a
                     key={cat.id}
                     href={`#${cat.id}`}
-                    className="text-xs font-bold uppercase tracking-[0.14em] text-forest hover:text-gold transition-colors"
+                    className="inline-flex min-h-[38px] items-center rounded-full border border-forest/20 bg-ivory px-3.5 py-1.5 shrink-0 sm:min-h-0 sm:border-0 sm:bg-transparent sm:p-0 sm:rounded-none text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-forest hover:text-gold transition-colors whitespace-nowrap"
                   >
                     {cat.name}
                   </a>
@@ -577,7 +577,7 @@ export default function ProductsPage() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter commodities (e.g. Basmati, Turmeric)..."
+                placeholder="Filter rice, spices, pulses..."
                 aria-label="Filter agricultural commodities"
                 className="w-full rounded-full border border-borderSoft bg-ivory/70 pl-10 pr-9 py-2 text-sm text-charcoal placeholder:text-muted focus:border-gold focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/40"
               />

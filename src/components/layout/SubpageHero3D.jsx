@@ -99,7 +99,7 @@ export function SubpageHero3D({
 
       <motion.div
         style={shouldReduceMotion ? undefined : { y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 py-14 sm:py-18 lg:py-22 will-change-transform"
+        className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 py-11 sm:py-18 lg:py-22 will-change-transform"
       >
         <div className="max-w-3xl space-y-4 sm:space-y-5">
           <div className="inline-flex items-center gap-3">
@@ -157,16 +157,16 @@ export function SubpageHero3D({
             showOverlay ? 'bg-[#071812]/80' : 'bg-[#0E1311]/85'
           }`}
         >
-          <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 py-3.5 flex flex-wrap items-center justify-between gap-4">
+          <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
             <nav
               aria-label="Section anchors"
-              className="flex flex-wrap items-center gap-x-6 gap-y-2"
+              className="flex overflow-x-auto scrollbar-none sm:flex-wrap items-center gap-2 sm:gap-x-6 sm:gap-y-2 w-full sm:w-auto pb-0.5 sm:pb-0"
             >
               {anchors.map((anchor, idx) => (
                 <a
                   key={anchor.href}
                   href={anchor.href}
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ivory/95 hover:text-metallic transition-colors"
+                  className="inline-flex items-center gap-2 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 sm:p-0 sm:bg-transparent sm:border-0 sm:rounded-none text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-ivory/95 hover:text-metallic transition-colors"
                 >
                   <span className="text-metallic/85 font-mono">
                     0{idx + 1}
