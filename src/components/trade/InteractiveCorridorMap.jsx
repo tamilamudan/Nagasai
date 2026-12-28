@@ -1,50 +1,36 @@
+import { useMemo } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { CONTINENT_POLYGONS } from '../three/geoData';
+import { geoEquirectangular, geoGraticule10, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import countries110m from 'world-atlas/countries-110m.json';
 
 const VIEW_W = 720;
 const VIEW_H = 340;
-const MAX_LAT = 85;
-const LAT_SPAN = 143; // 85°N down to 58°S
 
-function project(lat, lng) {
-  const x = ((lng + 180) / 360) * VIEW_W;
-  const y = ((MAX_LAT - lat) / LAT_SPAN) * VIEW_H;
-  return { x, y };
-}
-
-function buildPolygonPath(coords) {
-  if (!coords || coords.length === 0) return '';
-  return (
-    coords
-      .map(([lng, lat], idx) => {
-        const { x, y } = project(lat, lng);
-        return `${idx === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-      })
-      .join(' ') + ' Z'
-  );
-}
+const COUNTRIES_GEO = (() => {
+  const collection = feature(countries110m, countries110m.objects.countries);
+  return {
+    type: 'FeatureCollection',
+    features: collection.features.filter(
+      (f) => f.id !== '010' && f.properties?.name !== 'Antarctica'
+    ),
+  };
+})();
 
 function buildTradeArc(from, to) {
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
+  if (!from || !to) return '';
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
   const dist = Math.hypot(dx, dy);
-  const mx = (from.x + to.x) / 2;
-  const my = (from.y + to.y) / 2 - Math.min(54, dist * 0.24);
-  return `M${from.x.toFixed(1)},${from.y.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${to.x.toFixed(1)},${to.y.toFixed(1)}`;
+  const mx = (from[0] + to[0]) / 2;
+  const my = (from[1] + to[1]) / 2 - Math.min(54, dist * 0.24);
+  return `M${from[0].toFixed(1)},${from[1].toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${to[0].toFixed(1)},${to[1].toFixed(1)}`;
 }
 
-const CONTINENT_PATHS = CONTINENT_POLYGONS.map((poly) => ({
-  id: poly.id,
-  d: buildPolygonPath(poly.coords),
-}));
-
-const GRATICULE_LATS = [-30, 0, 30, 60];
-const GRATICULE_LNGS = [-120, -60, 0, 60, 120];
-
 /**
- * Institutional dark-forest, ivory, and gold equirectangular world map with a
- * faint origin dot at Salem, subtle trade markers, and a pulsing marker on the
- * active country.
+ * Institutional flat rectangular world map projected with d3-geo (geoEquirectangular)
+ * and world-atlas countries-110m.json, featuring accurate [lon, lat] markers, a faint
+ * Salem origin dot, dashed trade corridor arc, and a pulsing gold/ivory marker on the active market.
  */
 export function InteractiveCorridorMap({
   origin,
@@ -53,9 +39,30 @@ export function InteractiveCorridorMap({
   onSelectMarket,
 }) {
   const shouldReduceMotion = useReducedMotion();
-  const originPt = project(origin.lat, origin.lng);
+
+  const { projection, countryPaths, graticulePath } = useMemo(() => {
+    // Keep bottom ~64px clear so southern markers sit cleanly above the label/coordinates row
+    const proj = geoEquirectangular().fitExtent(
+      [
+        [10, 12],
+        [VIEW_W - 10, VIEW_H - 64],
+      ],
+      COUNTRIES_GEO
+    );
+    const pathGen = geoPath(proj);
+    return {
+      projection: proj,
+      countryPaths: COUNTRIES_GEO.features.map((f, idx) => ({
+        id: f.id || `country-${idx}`,
+        d: pathGen(f) || '',
+      })),
+      graticulePath: pathGen(geoGraticule10()) || '',
+    };
+  }, []);
+
+  const originPt = projection([origin.lng, origin.lat]);
   const selectedPt = selectedMarket
-    ? project(selectedMarket.lat, selectedMarket.lng)
+    ? projection([selectedMarket.lng, selectedMarket.lat])
     : originPt;
   const arcPath = selectedMarket ? buildTradeArc(originPt, selectedPt) : '';
 
@@ -68,7 +75,7 @@ export function InteractiveCorridorMap({
       preserveAspectRatio="xMidYMid slice"
     >
       <defs>
-        <radialGradient id="corridor-map-glow" cx="50%" cy="45%" r="65%">
+        <radialGradient id="corridor-map-glow" cx="50%" cy="42%" r="65%">
           <stop offset="0%" stopColor="#173D2F" stopOpacity="0.65" />
           <stop offset="100%" stopColor="#071510" stopOpacity="1" />
         </radialGradient>
@@ -76,73 +83,74 @@ export function InteractiveCorridorMap({
 
       <rect width={VIEW_W} height={VIEW_H} fill="url(#corridor-map-glow)" />
 
-      {/* Subtle Equirectangular Graticule Grid */}
-      <g stroke="rgba(240, 212, 120, 0.08)" strokeWidth="0.7" fill="none">
-        {GRATICULE_LATS.map((lat) => {
-          const { y } = project(lat, 0);
-          return <line key={`lat-${lat}`} x1="0" y1={y} x2={VIEW_W} y2={y} />;
-        })}
-        {GRATICULE_LNGS.map((lng) => {
-          const { x } = project(0, lng);
-          return <line key={`lng-${lng}`} x1={x} y1="0" x2={x} y2={VIEW_H} />;
-        })}
-      </g>
+      {/* Natural Earth Graticule */}
+      {graticulePath && (
+        <path
+          d={graticulePath}
+          fill="none"
+          stroke="rgba(240, 212, 120, 0.08)"
+          strokeWidth="0.65"
+        />
+      )}
 
-      {/* Continents */}
+      {/* World Countries (Natural Earth 110m) */}
       <g>
-        {CONTINENT_PATHS.map((poly) => (
+        {countryPaths.map((country) => (
           <path
-            key={poly.id}
-            d={poly.d}
+            key={country.id}
+            d={country.d}
             fill="#1A4233"
-            stroke="rgba(240, 212, 120, 0.28)"
-            strokeWidth="0.75"
+            stroke="rgba(240, 212, 120, 0.25)"
+            strokeWidth="0.6"
             strokeLinejoin="round"
           />
         ))}
       </g>
 
-      {/* Subtle Curved Trade Corridor Line from Salem to Active Country */}
+      {/* Dashed Curved Corridor Arc from Salem to Selected Market */}
       {arcPath && (
         <path
           d={arcPath}
           fill="none"
-          stroke="rgba(240, 212, 120, 0.48)"
+          stroke="rgba(240, 212, 120, 0.52)"
           strokeWidth="1.25"
           strokeDasharray="3.5 3.5"
         />
       )}
 
-      {/* Faint Origin Marker at Salem, Tamil Nadu, India */}
-      <g>
-        <circle
-          cx={originPt.x}
-          cy={originPt.y}
-          r="5.5"
-          fill="rgba(250, 251, 248, 0.14)"
-        />
-        <circle
-          cx={originPt.x}
-          cy={originPt.y}
-          r="2.6"
-          fill="#FAFBF8"
-          fillOpacity="0.7"
-        />
-      </g>
+      {/* Faint Origin Dot at Salem, Tamil Nadu, India */}
+      {originPt && (
+        <g>
+          <circle
+            cx={originPt[0]}
+            cy={originPt[1]}
+            r="5.5"
+            fill="rgba(250, 251, 248, 0.14)"
+          />
+          <circle
+            cx={originPt[0]}
+            cy={originPt[1]}
+            r="2.6"
+            fill="#FAFBF8"
+            fillOpacity="0.75"
+          />
+        </g>
+      )}
 
-      {/* Non-Selected Trade Region Markers (subtle & clickable) */}
+      {/* Non-Selected Trade Region Dots (muted & clickable) */}
       <g>
         {markets.map((market) => {
           if (selectedMarket && market.id === selectedMarket.id) return null;
-          const pt = project(market.lat, market.lng);
+          const pt = projection([market.lng, market.lat]);
+          if (!pt) return null;
           return (
             <circle
               key={market.id}
-              cx={pt.x}
-              cy={pt.y}
+              cx={pt[0]}
+              cy={pt[1]}
               r="3"
-              fill="rgba(250, 251, 248, 0.35)"
-              stroke="rgba(16, 40, 32, 0.7)"
+              fill="rgba(250, 251, 248, 0.36)"
+              stroke="rgba(10, 29, 22, 0.85)"
               strokeWidth="0.75"
               className={onSelectMarket ? 'cursor-pointer hover:fill-[#F0D478]' : ''}
               onClick={() => onSelectMarket && onSelectMarket(market)}
@@ -153,14 +161,14 @@ export function InteractiveCorridorMap({
         })}
       </g>
 
-      {/* Selected Country Pulsing / Blinking Gold & Ivory Marker */}
-      {selectedMarket && (
+      {/* Active Country High-Contrast Blinking/Pulsing Gold Marker */}
+      {selectedMarket && selectedPt && (
         <g>
           {!shouldReduceMotion && (
             <motion.circle
               key={`pulse-${selectedMarket.id}`}
-              cx={selectedPt.x}
-              cy={selectedPt.y}
+              cx={selectedPt[0]}
+              cy={selectedPt[1]}
               r="5"
               fill="none"
               stroke="#F0D478"
@@ -180,16 +188,16 @@ export function InteractiveCorridorMap({
           )}
 
           <circle
-            cx={selectedPt.x}
-            cy={selectedPt.y}
+            cx={selectedPt[0]}
+            cy={selectedPt[1]}
             r="8.5"
-            fill="rgba(240, 212, 120, 0.24)"
+            fill="rgba(240, 212, 120, 0.25)"
           />
 
           <motion.circle
             key={`dot-${selectedMarket.id}`}
-            cx={selectedPt.x}
-            cy={selectedPt.y}
+            cx={selectedPt[0]}
+            cy={selectedPt[1]}
             r="4.5"
             fill="#F0D478"
             stroke="#FAFBF8"

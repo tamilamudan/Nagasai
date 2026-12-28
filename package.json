@@ -15,12 +15,15 @@
     "@splinetool/react-spline": "^4.2.0",
     "@splinetool/runtime": "^2.0.259",
     "animejs": "^3.2.2",
+    "d3-geo": "^3.1.2",
     "framer-motion": "^11.11.0",
     "lucide-react": "^0.460.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.0",
-    "three": "^0.169.0"
+    "three": "^0.169.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "@lhci/cli": "^0.18.0",
