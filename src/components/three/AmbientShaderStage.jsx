@@ -179,8 +179,10 @@ function ShaderCanvas({ pointerRef, inView }) {
 export function AmbientShaderStage({ pointerRef, className = '' }) {
   const stageRef = useRef(null);
   const [inView, setInView] = useState(true);
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
   useEffect(() => {
+    if (isMobile) return undefined;
     const el = stageRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return undefined;
     const observer = new IntersectionObserver(
@@ -191,14 +193,18 @@ export function AmbientShaderStage({ pointerRef, className = '' }) {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [isMobile]);
+
+  if (isMobile) {
+    return null;
+  }
 
   return (
     <WebGLGuard className={`pointer-events-none ${className}`} fallback={null}>
       <div
         ref={stageRef}
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
+        className="mob-hero-shader absolute inset-0 pointer-events-none"
       >
         <ShaderCanvas pointerRef={pointerRef} inView={inView} />
       </div>

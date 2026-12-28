@@ -460,7 +460,7 @@ export default function ContactUsPage() {
       <section
         ref={formSectionRef}
         id="enquiry-form"
-        className="bg-white text-charcoal py-12 md:py-16 border-t border-forest/10"
+        className="mob-section bg-white text-charcoal py-12 md:py-16 border-t border-forest/10"
       >
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
           <Reveal>

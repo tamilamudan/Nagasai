@@ -124,7 +124,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* Section 1: Company Background & Our Journey (Warm Ivory) */}
-      <section id="journey" className="bg-template-canvas bg-ivory py-12 sm:py-16 scroll-mt-[84px]">
+      <section id="journey" className="mob-section bg-template-canvas bg-ivory py-12 sm:py-16 scroll-mt-[84px]">
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-6">
@@ -204,7 +204,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* Section 2: Founder's Industry Experience (Pure White) */}
-      <section id="experience" className="bg-white py-12 sm:py-16 border-y border-forest/10 scroll-mt-[84px]">
+      <section id="experience" className="mob-section bg-white py-12 sm:py-16 border-y border-forest/10 scroll-mt-[84px]">
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 order-2 lg:order-1">
@@ -281,7 +281,7 @@ export default function AboutUsPage() {
       </section>
 
       {/* Section 3: Sourcing Expertise & Customer Relationships (Warm Ivory) */}
-      <section id="sourcing" className="bg-template-canvas bg-ivory py-12 sm:py-16 scroll-mt-[84px]">
+      <section id="sourcing" className="mob-section bg-template-canvas bg-ivory py-12 sm:py-16 scroll-mt-[84px]">
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-6">
@@ -355,7 +355,7 @@ export default function AboutUsPage() {
         id="vision"
         onPointerMove={handleMissionPointerMove}
         onPointerLeave={handleMissionPointerLeave}
-        className="relative bg-deep text-ivory py-14 sm:py-18 overflow-hidden scroll-mt-[84px]"
+        className="mob-section relative bg-deep text-ivory py-14 sm:py-18 overflow-hidden scroll-mt-[84px]"
       >
         <Suspense fallback={null}>
           <AmbientShaderStage

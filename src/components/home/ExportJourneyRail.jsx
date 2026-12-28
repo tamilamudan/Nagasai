@@ -130,9 +130,9 @@ function StageCard({ step, shouldReduceMotion }) {
           shouldReduceMotion
             ? undefined
             : {
-                transformStyle: 'preserve-3d',
-                transition: 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }
+              transformStyle: 'preserve-3d',
+              transition: 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }
         }
         className="relative z-10 flex flex-1 flex-col"
       >
@@ -181,6 +181,8 @@ function StageCard({ step, shouldReduceMotion }) {
 export function ExportJourneyRail() {
   const sectionRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  const disableMotion = shouldReduceMotion || isMobile;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -199,7 +201,7 @@ export function ExportJourneyRail() {
   return (
     <section
       ref={sectionRef}
-      className="bg-ivory py-12 sm:py-16 border-b border-borderSoft overflow-x-clip"
+      className="mob-section bg-ivory py-12 sm:py-16 border-b border-borderSoft overflow-x-clip"
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
@@ -231,26 +233,26 @@ export function ExportJourneyRail() {
         </div>
 
         {/* Single rounded-xl white panel with bidirectional scroll-linked 3D depth */}
-        <div style={shouldReduceMotion ? undefined : { perspective: '1200px' }}>
+        <div style={disableMotion ? undefined : { perspective: '1200px' }}>
           <motion.div
             style={
-              shouldReduceMotion
+              disableMotion
                 ? undefined
                 : {
-                    y: railY,
-                    rotateX: railRotateX,
-                    scale: railScale,
-                    transformOrigin: '50% 50%',
-                  }
+                  y: railY,
+                  rotateX: railRotateX,
+                  scale: railScale,
+                  transformOrigin: '50% 50%',
+                }
             }
-            className="rounded-xl border border-borderSoft bg-white shadow-sm will-change-transform"
+            className="mob-swipe-panel rounded-xl border border-borderSoft bg-white shadow-sm will-change-transform"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mob-swipe-track grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
               {WORKFLOW_STEPS.map((step) => (
                 <StageCard
                   key={step.id}
                   step={step}
-                  shouldReduceMotion={shouldReduceMotion}
+                  shouldReduceMotion={disableMotion}
                 />
               ))}
             </div>

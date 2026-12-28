@@ -621,7 +621,7 @@ export default function ProductsPage() {
       </section>
 
       {/* Open Continuous Editorial Chapters with Sticky Horizontal Scroll & 3D Tilt Photography */}
-      <section className="bg-ivory py-10 sm:py-14 overflow-x-clip">
+      <section className="mob-section bg-ivory py-10 sm:py-14 overflow-x-clip">
         <div className="space-y-12 sm:space-y-16">
           {chapters.length === 0 ? (
             <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
@@ -709,7 +709,7 @@ export default function ProductsPage() {
       <section
         onPointerMove={handleCtaPointerMove}
         onPointerLeave={handleCtaPointerLeave}
-        className="relative bg-deep text-ivory py-14 md:py-16 border-t border-gold/25 overflow-hidden"
+        className="mob-section relative bg-deep text-ivory py-14 md:py-16 border-t border-gold/25 overflow-hidden"
       >
         <Suspense fallback={null}>
           <AmbientShaderStage pointerRef={ctaPointerRef} className="opacity-75" />

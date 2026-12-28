@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Mobile-Only UI Stylesheet (< 768px)
+   Strictly scoped to max-width: 767.98px so 768px+ & desktop remain unchanged.
+   ========================================================================== */
+
+@media (max-width: 767.98px) {
+  /* 1. Compact section vertical spacing */
+  .mob-section {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  /* 2. Disable heavy 3D/WebGL shader overlays & floating back-to-top on mobile */
+  .mob-hero-shader {
+    display: none !important;
+  }
+
+  .mob-hide-btt {
+    display: none !important;
+  }
+
+  /* 3. Home: Stats 2x2 card grid & hide 01-04 index labels */
+  .mob-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.75rem !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  .mob-stats-grid > * {
+    border: 1px solid var(--color-border-soft) !important;
+    border-radius: 0.875rem !important;
+    background-color: #ffffff !important;
+    padding: 0.875rem !important;
+    box-shadow: 0 6px 18px -12px rgba(16, 40, 32, 0.12) !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .mob-stats-num {
+    display: none !important;
+  }
+
+  /* 4. Home: Commodity Index — hide large preview card, keep the 3 rows */
+  .mob-commodity-preview {
+    display: none !important;
+  }
+
+  .mob-reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* 5. Horizontal scroll-snap swipe cards (~82% width so next card peeks in) */
+  .mob-swipe-panel {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .mob-swipe-track,
+  .mob-swipe-track-dark {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    gap: 0.875rem !important;
+    padding: 0.25rem 0 0.5rem !important;
+    border: 0 !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  .mob-swipe-track::-webkit-scrollbar,
+  .mob-swipe-track-dark::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .mob-swipe-track > * {
+    flex: 0 0 82% !important;
+    width: 82% !important;
+    scroll-snap-align: start !important;
+    border: 1px solid var(--color-border-soft) !important;
+    border-radius: 0.875rem !important;
+    background-color: #ffffff !important;
+    padding: 1.125rem !important;
+    box-shadow: 0 6px 18px -12px rgba(16, 40, 32, 0.12) !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .mob-swipe-track-dark > * {
+    flex: 0 0 82% !important;
+    width: 82% !important;
+    scroll-snap-align: start !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 0.875rem !important;
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    padding: 1.125rem !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* 6. Home: Two Entities — hide large grain image */
+  .mob-entities-photo {
+    display: none !important;
+  }
+
+  /* 7. Mobile card hook for subpage grids/blocks */
+  .mob-card {
+    border: 1px solid var(--color-border-soft) !important;
+    border-radius: 0.875rem !important;
+    background-color: #ffffff !important;
+    padding: 1rem !important;
+    box-shadow: 0 6px 18px -12px rgba(16, 40, 32, 0.1) !important;
+  }
+
+  /* 8. Footer (< 768px) */
+  .mob-footer-inner {
+    padding-top: 2rem !important;
+    padding-bottom: 4.75rem !important;
+  }
+
+  .mob-footer-brand {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.75rem !important;
+  }
+
+  .mob-footer-logo-wrap {
+    width: auto !important;
+    max-width: 210px !important;
+    padding: 0.375rem 0.75rem !important;
+    border-radius: 0.75rem !important;
+  }
+
+  .mob-footer-logo-img {
+    height: 34px !important;
+    width: auto !important;
+  }
+
+  .mob-footer-mission {
+    display: none !important;
+  }
+
+  .mob-footer-explore-list {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0.25rem 0.5rem !important;
+  }
+
+  .mob-footer-explore-list a {
+    font-size: 0.8125rem !important;
+    min-height: 34px !important;
+  }
+
+  .mob-footer-entity {
+    padding-top: 0.375rem !important;
+  }
+
+  .mob-footer-entity-btn {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.75rem !important;
+    text-align: left !important;
+    padding: 0.375rem 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    color: inherit !important;
+    cursor: pointer !important;
+  }
+
+  .mob-footer-entity-chevron {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mob-footer-entity-btn[aria-expanded='true'] .mob-footer-entity-chevron {
+    transform: rotate(180deg);
+  }
+
+  .mob-footer-entity-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      grid-template-rows 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease,
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mob-footer-entity-panel[data-open='true'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+    padding-bottom: 0.5rem;
+  }
+
+  .mob-footer-entity-panel-inner {
+    overflow: hidden;
+    font-size: 0.8125rem !important;
+  }
+
+  .mob-footer-copyright {
+    margin-top: 1.5rem !important;
+    padding-top: 1rem !important;
+    padding-right: 3.75rem !important;
+    font-size: 0.75rem !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 0.5rem !important;
+  }
+
+  .mob-footer-copyright p {
+    text-align: left !important;
+  }
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .mob-footer-entity-chevron,
+  .mob-footer-entity-panel {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -80,7 +80,7 @@ export function CommodityIndex() {
     INDEX_ITEMS.find((item) => item.id === activeId) || INDEX_ITEMS[0];
 
   return (
-    <section className="bg-white py-12 sm:py-16 border-b border-borderSoft overflow-x-clip">
+    <section className="mob-section bg-white py-12 sm:py-16 border-b border-borderSoft overflow-x-clip">
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <Reveal className="space-y-2">
@@ -117,7 +117,7 @@ export function CommodityIndex() {
             initial={shouldReduceMotion ? false : 'hidden'}
             whileInView={shouldReduceMotion ? undefined : 'visible'}
             viewport={{ once: true, amount: 'some', margin: '0px 0px -80px 0px' }}
-            className="w-full lg:col-span-6 flex flex-col justify-between divide-y divide-borderSoft border border-borderSoft bg-ivory/60 rounded-xl overflow-hidden shadow-sm"
+            className="mob-reveal-visible w-full lg:col-span-6 flex flex-col justify-between divide-y divide-borderSoft border border-borderSoft bg-ivory/60 rounded-xl overflow-hidden shadow-sm"
           >
             {INDEX_ITEMS.map((item) => {
               const isActive = item.id === activeId;
@@ -125,7 +125,7 @@ export function CommodityIndex() {
                 <motion.div
                   key={item.id}
                   variants={shouldReduceMotion ? undefined : listRowVariants}
-                  className="flex-1 flex"
+                  className="mob-reveal-visible flex-1 flex"
                 >
                   <button
                     type="button"
@@ -199,7 +199,7 @@ export function CommodityIndex() {
             whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some', margin: '0px 0px -80px 0px' }}
             transition={{ duration: 0.55, delay: 0.1, ease: EASE_OUT_EXPO }}
-            className="w-full lg:col-span-6"
+            className="mob-commodity-preview w-full lg:col-span-6"
           >
             <InteractiveTilt3D className="h-full" maxTilt={4.5}>
               <div className="flex h-full flex-col overflow-hidden rounded-xl bg-deep text-white shadow-card-overlap border border-gold/25">

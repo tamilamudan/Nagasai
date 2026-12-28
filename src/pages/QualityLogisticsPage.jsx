@@ -174,7 +174,7 @@ export default function QualityLogisticsPage() {
       </section>
 
       {/* SHIPPING CAPABILITY Section (3D Tilt Photography + Open Support Columns) */}
-      <section id="freight" className="bg-ivory text-charcoal py-14 md:py-20 scroll-mt-24">
+      <section id="freight" className="mob-section bg-ivory text-charcoal py-14 md:py-20 scroll-mt-24">
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
           <Reveal>
             <div className="max-w-2xl mb-10">
@@ -261,7 +261,7 @@ export default function QualityLogisticsPage() {
       </section>
 
       {/* QUALITY COMMITMENT Section */}
-      <section id="commitments" className="bg-white text-charcoal py-14 md:py-20 border-t border-borderSoft scroll-mt-24">
+      <section id="commitments" className="mob-section bg-white text-charcoal py-14 md:py-20 border-t border-borderSoft scroll-mt-24">
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
           <Reveal>
             <div className="max-w-2xl mb-10">
@@ -281,7 +281,7 @@ export default function QualityLogisticsPage() {
           <AnimeStagger
             staggerMs={65}
             distance={16}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 border-t border-borderSoft pt-8"
+            className="mob-swipe-track grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 border-t border-borderSoft pt-8"
           >
             {qualityCommitments.map((item, idx) => {
               const Icon = COMMITMENT_ICONS[item.id] || ClipboardCheck;
@@ -312,7 +312,7 @@ export default function QualityLogisticsPage() {
       </section>
 
       {/* FOOD SAFETY & QUALITY STANDARDS Section */}
-      <section id="standards" className="bg-deep text-ivory py-14 md:py-20 border-t border-gold/25 scroll-mt-24">
+      <section id="standards" className="mob-section bg-deep text-ivory py-14 md:py-20 border-t border-gold/25 scroll-mt-24">
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
           <Reveal>
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
@@ -341,7 +341,7 @@ export default function QualityLogisticsPage() {
           <AnimeStagger
             staggerMs={65}
             distance={14}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 border-t border-metallic/25 pt-8"
+            className="mob-swipe-track-dark grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 border-t border-metallic/25 pt-8"
           >
             {foodSafetyStandards.map((standard) => (
               <div key={standard.id} className="border-l-2 border-metallic/65 pl-4 py-1">

@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
         </div>
       </section>
 
-      <section className="bg-ivory py-12 sm:py-16">
+      <section className="mob-section bg-ivory py-12 sm:py-16">
         <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-10 space-y-8">
           <Reveal>
             <div

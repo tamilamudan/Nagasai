@@ -10,6 +10,23 @@ import {
 } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 
+function useIsMobileViewport() {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
+    const mql = window.matchMedia('(max-width: 767.98px)');
+    const onChange = () => setIsMobile(mql.matches);
+    onChange();
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+
+  return isMobile;
+}
+
 /**
  * Refined top scroll progress hairline synchronized with vertical scroll.
  */
@@ -64,7 +81,7 @@ export function BackToTopButton() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 12 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-[4.25rem] right-4 lg:bottom-[4.75rem] lg:right-6 z-40 inline-flex h-11 w-11 lg:h-12 lg:w-12 items-center justify-center rounded-full bg-deep text-ivory border border-gold/30 shadow-card-overlap transition-colors duration-200 hover:bg-forest hover:text-metallic focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+          className="mob-hide-btt fixed bottom-[4.25rem] right-4 lg:bottom-[4.75rem] lg:right-6 z-40 inline-flex h-11 w-11 lg:h-12 lg:w-12 items-center justify-center rounded-full bg-deep text-ivory border border-gold/30 shadow-card-overlap transition-colors duration-200 hover:bg-forest hover:text-metallic focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
         >
           <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </motion.button>
@@ -87,6 +104,8 @@ export function ParallaxMedia({
 }) {
   const containerRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
+  const disableMotion = shouldReduceMotion || isMobile;
   const isInView = useInView(containerRef, { margin: '100px 0px' });
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -109,7 +128,7 @@ export function ParallaxMedia({
       className={`absolute inset-0 overflow-hidden ${className}`}
     >
       <motion.div
-        style={shouldReduceMotion ? undefined : { y, scale }}
+        style={disableMotion ? undefined : { y, scale }}
         className="h-full w-full transform-gpu"
       >
         <img
@@ -118,12 +137,12 @@ export function ParallaxMedia({
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           style={
-            kenBurns && !shouldReduceMotion
+            kenBurns && !disableMotion
               ? { animationPlayState: isInView ? 'running' : 'paused' }
               : undefined
           }
           className={`h-full w-full object-cover transform-gpu ${
-            kenBurns && !shouldReduceMotion ? 'animate-banner-kenburns' : ''
+            kenBurns && !disableMotion ? 'animate-banner-kenburns' : ''
           } ${imgClassName}`}
         />
       </motion.div>
@@ -137,6 +156,7 @@ export function ParallaxMedia({
 export function ScrollScale3D({ children, className = '' }) {
   const ref = useRef(null);
   const shouldReduceMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
@@ -151,7 +171,7 @@ export function ScrollScale3D({ children, className = '' }) {
   const scale = useTransform(smoothProgress, [0, 0.32, 0.8, 1], [0.96, 1, 1, 0.985]);
   const y = useTransform(smoothProgress, [0, 0.35, 0.85, 1], [24, 0, 0, -14]);
 
-  if (shouldReduceMotion) {
+  if (shouldReduceMotion || isMobile) {
     return <div className={className}>{children}</div>;
   }
 
@@ -179,8 +199,9 @@ export function PerspectiveReveal3D({
   margin = '0px 0px -40px 0px',
 }) {
   const shouldReduceMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
 
-  if (shouldReduceMotion) {
+  if (shouldReduceMotion || isMobile) {
     return <div className={className}>{children}</div>;
   }
 
@@ -213,6 +234,8 @@ export function InteractiveTilt3D({ children, className = '', maxTilt = 5.5 }) {
   const sheenRef = useRef(null);
   const rafRef = useRef(0);
   const shouldReduceMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
+  const disableTilt = shouldReduceMotion || isMobile;
 
   useEffect(() => {
     return () => {
@@ -221,7 +244,7 @@ export function InteractiveTilt3D({ children, className = '', maxTilt = 5.5 }) {
   }, []);
 
   const handleMove = (e) => {
-    if (shouldReduceMotion || !ref.current || !cardRef.current) return;
+    if (disableTilt || !ref.current || !cardRef.current) return;
     const clientX = e.clientX;
     const clientY = e.clientY;
     if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
@@ -258,19 +281,23 @@ export function InteractiveTilt3D({ children, className = '', maxTilt = 5.5 }) {
       ref={ref}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      style={{ perspective: '1100px' }}
+      style={disableTilt ? undefined : { perspective: '1100px' }}
       className={className}
     >
       <div
         ref={cardRef}
-        style={{
-          transformStyle: 'preserve-3d',
-          transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
-        }}
+        style={
+          disableTilt
+            ? undefined
+            : {
+                transformStyle: 'preserve-3d',
+                transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }
+        }
         className="relative h-full w-full transform-gpu rounded-2xl overflow-hidden"
       >
         {children}
-        {!shouldReduceMotion && (
+        {!disableTilt && (
           <div
             ref={sheenRef}
             aria-hidden="true"

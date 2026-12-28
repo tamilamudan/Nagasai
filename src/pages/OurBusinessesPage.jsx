@@ -155,7 +155,7 @@ export default function OurBusinessesPage() {
       {/* Side-by-Side 3D Tilt Entity Directory (No Website URLs) */}
       <section
         id="corporate-directory"
-        className="bg-template-canvas bg-ivory py-14 sm:py-18 scroll-mt-[84px]"
+        className="mob-section bg-template-canvas bg-ivory py-14 sm:py-18 scroll-mt-[84px]"
       >
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <Reveal className="max-w-2xl mb-10">
@@ -326,7 +326,7 @@ export default function OurBusinessesPage() {
         id="shared-commitment"
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative bg-deep text-ivory py-12 sm:py-16 overflow-hidden scroll-mt-[84px]"
+        className="mob-section relative bg-deep text-ivory py-12 sm:py-16 overflow-hidden scroll-mt-[84px]"
       >
         <Suspense fallback={null}>
           <AmbientShaderStage pointerRef={commitmentPointerRef} className="opacity-75" />
@@ -362,7 +362,7 @@ export default function OurBusinessesPage() {
 
           <StaggerGroup
             stagger={0.08}
-            className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+            className="mob-swipe-track-dark mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
           >
             {globalCommitmentPillars.map((pillar) => {
               const Icon = commitmentIcons[pillar.id] || ShieldCheck;

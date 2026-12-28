@@ -646,7 +646,7 @@ export default function GlobalTradePage() {
       </section>
 
       {/* Clean Bottom CTA with 3D Perspective Reveal */}
-      <section className="bg-mist py-14 sm:py-16">
+      <section className="mob-section bg-mist py-14 sm:py-16">
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 text-center">
           <PerspectiveReveal3D rotateX={8} className="space-y-5">
             <h2 className="text-[clamp(1.5rem,5.2vw,1.875rem)] md:text-[clamp(1.75rem,3.6vw,2.25rem)] lg:text-4xl font-semibold tracking-tight text-deep">

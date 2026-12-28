@@ -86,12 +86,12 @@ export default function HomePage() {
       {/* 2. Open Typographic 4-Column Trade Ledger Strip (No Card Boxes) */}
       <section
         id="trade-ledger"
-        className="bg-ivory py-12 sm:py-16 border-b border-borderSoft"
+        className="mob-section bg-ivory py-12 sm:py-16 border-b border-borderSoft"
       >
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <StaggerGroup
             stagger={0.09}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-borderSoft border-y border-borderSoft"
+            className="mob-stats-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-borderSoft border-y border-borderSoft"
           >
             {LEDGER_METRICS.map((metric, idx) => (
               <StaggerItem
@@ -99,7 +99,7 @@ export default function HomePage() {
                 y={22}
                 className="group py-6 sm:py-8 sm:px-6 first:sm:pl-0 last:sm:pr-0 transition-transform duration-300 hover:-translate-y-1"
               >
-                <div className="flex items-center justify-between mb-3">
+                <div className="mob-stats-num flex items-center justify-between mb-3">
                   <span className="text-xs font-bold uppercase tracking-[0.14em] text-sage">
                     0{idx + 1}
                   </span>
@@ -127,7 +127,7 @@ export default function HomePage() {
       <ExportJourneyRail />
 
       {/* 5. Open Editorial Two-Entities Structure (Hairline-Divided Rows, Minimal Cards) */}
-      <section className="bg-white py-14 sm:py-20 border-b border-borderSoft">
+      <section className="mob-section bg-white py-14 sm:py-20 border-b border-borderSoft">
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 pb-6 border-b border-borderSoft">
             <Reveal className="space-y-2">
@@ -156,7 +156,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-4">
+            <div className="mob-entities-photo lg:col-span-4">
               <ScrollScale3D>
                 <PerspectiveReveal3D rotateX={12}>
                   <InteractiveTilt3D maxTilt={5}>
@@ -181,7 +181,7 @@ export default function HomePage() {
 
             <StaggerGroup
               stagger={0.12}
-              className="lg:col-span-8 divide-y divide-borderSoft border-y border-borderSoft"
+              className="mob-swipe-track lg:col-span-8 divide-y divide-borderSoft border-y border-borderSoft"
             >
               {entities.map((entity) => (
                 <StaggerItem
@@ -230,7 +230,7 @@ export default function HomePage() {
       <section
         onPointerMove={handleCtaPointerMove}
         onPointerLeave={handleCtaPointerLeave}
-        className="relative bg-deep text-white py-12 sm:py-16 border-b border-gold/25 overflow-hidden"
+        className="mob-section relative bg-deep text-white py-12 sm:py-16 border-b border-gold/25 overflow-hidden"
       >
         <Suspense fallback={null}>
           <AmbientShaderStage pointerRef={ctaPointerRef} className="opacity-75" />
