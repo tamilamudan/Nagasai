@@ -45,7 +45,7 @@ const LOGISTICS_TICKER = [
   'Containerised Ocean Freight',
   'Break-Bulk Cargo Capability',
   'Tailored Buyer Packing',
-  'HACCP · ISO 22000 · FSSC · FSSAI · GMP (TUV)',
+  'HACCP · ISO 22000 · FSSC 22000 · FSSAI · GMP (TUV)',
   'Pre-Shipment Quality Inspection',
 ];
 
@@ -357,6 +357,11 @@ export default function QualityLogisticsPage() {
                 <p className="mt-1.5 text-xs text-ivory/90 leading-relaxed">
                   {standard.detail}
                 </p>
+                {standard.certificateNumber && (
+                  <p className="mt-2 text-xs font-mono text-metallic">
+                    Cert. No: {standard.certificateNumber}
+                  </p>
+                )}
               </div>
             ))}
           </AnimeStagger>

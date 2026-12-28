@@ -1,5 +1,5 @@
 import { useState, useRef, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   Phone,
   Mail,
@@ -1005,7 +1005,14 @@ export default function ContactUsPage() {
                     Copy Enquiry Summary
                   </span>{' '}
                   at any time to paste your formatted enquiry into your own email
-                  client.
+                  client.{' '}
+                  <Link
+                    to="/privacy-policy"
+                    className="font-semibold text-forest underline decoration-gold underline-offset-2 hover:text-gold"
+                  >
+                    Read Privacy Policy (Draft)
+                  </Link>
+                  .
                 </p>
               </div>
             </div>

@@ -275,6 +275,32 @@ export default function OurBusinessesPage() {
                             </div>
                           </div>
 
+                          {/* Optional Statutory & Export Registrations (hidden when empty) */}
+                          {(() => {
+                            const regLabels = [
+                              ['CIN', entity.registrations?.cin],
+                              ['GSTIN', entity.registrations?.gstin],
+                              ['IEC', entity.registrations?.iec],
+                              ['APEDA', entity.registrations?.apeda],
+                              ['Spices Board', entity.registrations?.spicesBoard],
+                            ].filter(([, val]) => Boolean(val && String(val).trim()));
+
+                            if (regLabels.length === 0) return null;
+
+                            return (
+                              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-borderSoft pt-4 text-xs">
+                                {regLabels.map(([label, val]) => (
+                                  <div key={label} className="flex items-baseline gap-2">
+                                    <dt className="font-bold uppercase tracking-wider text-forest">
+                                      {label}:
+                                    </dt>
+                                    <dd className="font-mono text-charcoal/90">{val}</dd>
+                                  </div>
+                                ))}
+                              </dl>
+                            );
+                          })()}
+
                           <div className="pt-2">
                             <Link
                               to={`/contact?entity=${entity.id}`}

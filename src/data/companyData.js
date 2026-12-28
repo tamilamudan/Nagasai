@@ -36,6 +36,13 @@ export const entities = [
     websiteDisplay: 'www.nagasaieximcorp.com',
     logo: '/logos/nagasai-exim-logo.png',
     emblem: '/logos/nagasai-exim-emblem.png',
+    registrations: {
+      cin: '',
+      gstin: '',
+      iec: '',
+      apeda: '',
+      spicesBoard: '',
+    },
   },
   {
     id: 'nagasai-resources',
@@ -54,6 +61,13 @@ export const entities = [
     websiteDisplay: 'www.nagasairesources.com',
     logo: '/logos/nagasai-resources-navbar.png',
     emblem: '/logos/nagasai-resources-emblem.png',
+    registrations: {
+      cin: '',
+      gstin: '',
+      iec: '',
+      apeda: '',
+      spicesBoard: '',
+    },
   },
 ];
 
@@ -477,11 +491,11 @@ export const qualityLogisticsData = {
     },
   ],
   foodSafetyStandards: [
-    { id: 'haccp', name: 'HACCP', detail: 'Hazard Analysis Critical Control Point' },
-    { id: 'iso-22000', name: 'ISO 22000', detail: 'Food Safety Management System' },
-    { id: 'fssc', name: 'FSSC', detail: 'Food Safety System Certification' },
-    { id: 'fssai', name: 'FSSAI', detail: 'Food Safety and Standards Authority of India' },
-    { id: 'gmp-tuv', name: 'GMP (TUV certification)', detail: 'Good Manufacturing Practice' },
+    { id: 'haccp', name: 'HACCP', detail: 'Hazard Analysis Critical Control Point', certificateNumber: '' },
+    { id: 'iso-22000', name: 'ISO 22000', detail: 'Food Safety Management System', certificateNumber: '' },
+    { id: 'fssc', name: 'FSSC 22000', detail: 'Food Safety System Certification', certificateNumber: '' },
+    { id: 'fssai', name: 'FSSAI', detail: 'Food Safety and Standards Authority of India', certificateNumber: '' },
+    { id: 'gmp-tuv', name: 'GMP (TUV certification)', detail: 'Good Manufacturing Practice', certificateNumber: '' },
   ],
   standardsNote: 'Certifications and standards listed in the company profile.',
 };
