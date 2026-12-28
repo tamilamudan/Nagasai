@@ -169,6 +169,11 @@ export const products = [
     image: '/images/commodities/rice-basmati-1121.jpg',
     description:
       'Long-grain Indian Basmati steam rice selected for international wholesale, hospitality, foodservice, and retail buyers.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
   {
     id: 'white-rice-selection',
@@ -178,6 +183,11 @@ export const products = [
     image: '/images/commodities/rice-white-selection.jpg',
     description:
       'Cleanly milled Indian white rice varieties sourced to meet diverse culinary and regional market preferences.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
   {
     id: 'amber-rice-selection',
@@ -187,6 +197,11 @@ export const products = [
     image: '/images/commodities/rice-amber-selection.jpg',
     description:
       'Golden-amber parboiled and steamed rice selections prepared for consistent cooking performance across foodservice and retail.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
   {
     id: 'golden-grain-selection',
@@ -196,6 +211,11 @@ export const products = [
     image: '/images/commodities/rice-golden-grain.jpg',
     description:
       'Rich golden grain rice offerings sourced from trusted Indian mills with packing tailored to buyer specifications.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
   {
     id: 'white-grain-selection',
@@ -205,6 +225,11 @@ export const products = [
     image: '/images/commodities/rice-white-grain.jpg',
     description:
       'Uniform white grain rice supplied for daily consumer retail, catering, and international distribution channels.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
 
   // Spices
@@ -216,6 +241,11 @@ export const products = [
     image: '/images/commodities/turmeric.jpg',
     description:
       'Aromatic Indian turmeric sourced from established growing belts and inspected prior to international shipment.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
   {
     id: 'dried-red-chillies',
@@ -225,6 +255,11 @@ export const products = [
     image: '/images/commodities/dried-red-chillies.jpg',
     description:
       'Sun-dried whole Indian red chillies selected for vibrant colour and authentic heat for global food markets.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
 
   // Other Commodities
@@ -236,6 +271,11 @@ export const products = [
     image: '/images/commodities/sugar.jpg',
     description:
       'Refined and raw agricultural sugar supplied through reliable sourcing and containerised export logistics.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
   {
     id: 'pulses',
@@ -245,6 +285,11 @@ export const products = [
     image: '/images/commodities/pulses.jpg',
     description:
       'Dried legumes and pulses traded across both Indian export markets and international import sourcing corridors.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
   {
     id: 'vegetables',
@@ -254,6 +299,11 @@ export const products = [
     image: '/images/commodities/vegetables.jpg',
     description:
       'Fresh farm vegetables sourced from Indian agricultural regions with careful handling for international distribution.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
   {
     id: 'onions',
@@ -263,6 +313,11 @@ export const products = [
     image: '/images/commodities/onions.jpg',
     description:
       'Farm-sourced Indian onions graded and packed for export to regional wholesale and retail destinations.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
   {
     id: 'fruits',
@@ -272,6 +327,11 @@ export const products = [
     image: '/images/commodities/fruits.jpg',
     description:
       'Seasonal Indian fruits sourced from trusted growers and prepared for timely cross-border trade.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
   {
     id: 'grains',
@@ -281,6 +341,11 @@ export const products = [
     image: '/images/commodities/grains.jpg',
     description:
       'Selected cereal and food grains sourced through verified agricultural networks for international trade.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
   {
     id: 'oilseeds',
@@ -290,6 +355,11 @@ export const products = [
     image: '/images/commodities/oilseeds.jpg',
     description:
       'Indian oilseeds procured from established producing regions and shipped to agreed buyer specifications.',
+    grade: '',
+    moisture: '',
+    packing: '',
+    minimumOrder: '',
+    hsCode: '',
   },
 ];
 

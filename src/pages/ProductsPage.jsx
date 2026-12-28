@@ -88,6 +88,30 @@ function ProductCard({ product, horizontal = false }) {
           {product.description}
         </p>
 
+        {/* Optional Product Trade Specifications (hidden when empty) */}
+        {(() => {
+          const specs = [
+            ['Grade', product.grade],
+            ['Moisture', product.moisture],
+            ['Packing', product.packing],
+            ['Min. Order', product.minimumOrder],
+            ['HS Code', product.hsCode],
+          ].filter(([, val]) => Boolean(val && String(val).trim()));
+
+          if (specs.length === 0) return null;
+
+          return (
+            <dl className="mt-3 pt-2.5 border-t border-borderSoft/70 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+              {specs.map(([label, val]) => (
+                <div key={label} className="flex items-baseline gap-1 min-w-0">
+                  <dt className="font-semibold text-forest shrink-0">{label}:</dt>
+                  <dd className="text-charcoal/85 truncate">{val}</dd>
+                </div>
+              ))}
+            </dl>
+          );
+        })()}
+
         <div className="mt-3.5 pt-2.5 flex items-center justify-between gap-2">
           <span className="text-[11px] uppercase tracking-[0.12em] text-muted font-semibold">
             Buyer-Agreed Packing
@@ -96,7 +120,7 @@ function ProductCard({ product, horizontal = false }) {
             to={`/contact?product=${encodeURIComponent(product.name)}`}
             className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-forest hover:text-gold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
           >
-            <span>Enquire</span>
+            <span>Request quote</span>
             <ArrowRight
               className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
               aria-hidden="true"
