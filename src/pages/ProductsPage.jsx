@@ -244,11 +244,15 @@ function HorizontalStickyChapter({ chapter }) {
 
     const updateProgress = () => {
       rafId = 0;
+      if (window.innerWidth < 1024) {
+        rawProgress.set(0);
+        return;
+      }
       const el = trackRef.current;
       const stickyEl = stickyRef.current;
       if (!el || !stickyEl) return;
 
-      const pinTop = window.innerWidth >= 1024 ? 84 : 76;
+      const pinTop = 84;
       const scrollable = el.offsetHeight - stickyEl.offsetHeight;
       if (scrollable <= 0) {
         rawProgress.set(0);
@@ -277,12 +281,12 @@ function HorizontalStickyChapter({ chapter }) {
     };
   }, [rawProgress, maxTranslate, chapter.items.length]);
 
-  // Proportionally blend vertical sticky scroll with any manual horizontal offset
+  // Proportionally blend vertical sticky scroll with any manual horizontal offset (desktop lg+ only)
   useMotionValueEvent(verticalDrivenX, 'change', (newV) => {
     const vp = viewportRef.current;
     const oldV = prevVRef.current;
     prevVRef.current = newV;
-    if (!vp || maxTranslate <= 0) return;
+    if (!vp || maxTranslate <= 0 || window.innerWidth < 1024) return;
 
     const dv = newV - oldV;
     if (Math.abs(dv) < 0.01) return;
@@ -405,8 +409,8 @@ function HorizontalStickyChapter({ chapter }) {
     maxTranslate <= 0
       ? 'py-4'
       : chapter.items.length >= 6
-        ? 'min-h-[300vh] lg:min-h-[310vh]'
-        : 'min-h-[220vh] lg:min-h-[230vh]';
+        ? 'lg:min-h-[310vh]'
+        : 'lg:min-h-[230vh]';
 
   return (
     <div
@@ -418,7 +422,7 @@ function HorizontalStickyChapter({ chapter }) {
         ref={stickyRef}
         className={`${
           maxTranslate > 0
-            ? 'sticky top-[76px] lg:top-[84px] min-h-[calc(100vh-76px)] lg:h-[calc(100vh-84px)] flex flex-col justify-center'
+            ? 'lg:sticky lg:top-[84px] lg:h-[calc(100vh-84px)] lg:flex lg:flex-col lg:justify-center'
             : ''
         } py-4 sm:py-6`}
       >
@@ -426,13 +430,21 @@ function HorizontalStickyChapter({ chapter }) {
           <ChapterHeader chapter={chapter} compact />
 
           {maxTranslate > 0 && (
-            <div className="relative h-[3px] w-full bg-borderSoft mb-5 overflow-hidden rounded-full">
-              <motion.div
+            <>
+              {/* Mobile/Tablet: static decorative line matching Spices */}
+              <div
                 aria-hidden="true"
-                style={{ scaleX: barScaleX }}
-                className="absolute inset-0 origin-left bg-gradient-to-r from-forest via-gold to-metallic will-change-transform"
+                className="lg:hidden h-[3px] w-full bg-borderSoft mb-5 rounded-full"
               />
-            </div>
+              {/* Desktop: scroll-linked animated gold progress bar */}
+              <div className="hidden lg:block relative h-[3px] w-full bg-borderSoft mb-5 overflow-hidden rounded-full">
+                <motion.div
+                  aria-hidden="true"
+                  style={{ scaleX: barScaleX }}
+                  className="absolute inset-0 origin-left bg-gradient-to-r from-forest via-gold to-metallic will-change-transform"
+                />
+              </div>
+            </>
           )}
 
           {/* Direct horizontal scroll container: trackpad deltaX, Shift+Wheel, touch & mouse drag; scrollbar hidden */}
@@ -442,7 +454,7 @@ function HorizontalStickyChapter({ chapter }) {
             onMouseDown={handleMouseDown}
             onClickCapture={handleClickCapture}
             onDragStart={(e) => e.preventDefault()}
-            className={`w-full overflow-x-auto scrollbar-none select-none ${
+            className={`w-full overflow-x-auto scrollbar-none touch-pan-x select-none ${
               maxTranslate > 0
                 ? isDragging
                   ? 'cursor-grabbing'
