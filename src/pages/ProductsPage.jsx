@@ -67,7 +67,7 @@ function ProductCard({ product, horizontal = false }) {
             alt={`${product.name} — ${product.category} sourced by Nagasai Resources`}
             speed={horizontal ? 10 : 16}
             kenBurns={false}
-            imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+            imgClassName="transition-transform duration-700 ease-out group-hover:scale-105 select-none pointer-events-none"
           />
           <div
             aria-hidden="true"
@@ -481,6 +481,90 @@ function HorizontalStickyChapter({ chapter }) {
   );
 }
 
+/**
+ * Mobile-only (< 640px / sm:hidden) horizontal carousel for Spices with
+ * RAF-synced progress bar (0% -> 100%) and pan-x pan-y native touch scrolling.
+ */
+function MobileSpicesCarousel({ items }) {
+  const scrollerRef = useRef(null);
+  const barRef = useRef(null);
+  const rafRef = useRef(0);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    const bar = barRef.current;
+    if (!el || !bar) return undefined;
+
+    const updateProgress = () => {
+      rafRef.current = 0;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      const pct =
+        maxScroll > 0
+          ? Math.max(0, Math.min(100, (el.scrollLeft / maxScroll) * 100))
+          : 0;
+      bar.style.width = `${pct}%`;
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafRef.current) {
+        rafRef.current = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
+    updateProgress();
+    el.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    window.addEventListener('orientationchange', scheduleUpdate, { passive: true });
+
+    let ro;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(scheduleUpdate);
+      ro.observe(el);
+    }
+
+    return () => {
+      if (rafRef.current) {
+        window.cancelAnimationFrame(rafRef.current);
+      }
+      el.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('orientationchange', scheduleUpdate);
+      if (ro) ro.disconnect();
+    };
+  }, [items.length]);
+
+  return (
+    <div className="sm:hidden">
+      {/* Progress indicator synced to scrollLeft / (scrollWidth - clientWidth) */}
+      <div
+        aria-hidden="true"
+        className="relative h-[3px] w-full bg-borderSoft mb-5 overflow-hidden rounded-full"
+      >
+        <div
+          ref={barRef}
+          style={{ width: '0%' }}
+          className="h-full bg-gradient-to-r from-forest via-gold to-metallic rounded-full transition-[width] duration-75 ease-out"
+        />
+      </div>
+
+      {/* Horizontal carousel allowing both vertical page scroll (pan-y) and horizontal swipe (pan-x) */}
+      <div
+        ref={scrollerRef}
+        style={{ touchAction: 'pan-x pan-y', WebkitOverflowScrolling: 'touch' }}
+        className="w-full overflow-x-auto scrollbar-none snap-x snap-mandatory select-none"
+      >
+        <div className="flex flex-nowrap gap-6 w-max">
+          {items.map((product) => (
+            <div key={product.id} className="snap-start shrink-0">
+              <ProductCard product={product} horizontal />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ProductsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const ctaPointerRef = useRef({ x: 0, y: 0 });
@@ -657,26 +741,8 @@ export default function ProductsPage() {
                 >
                   <ChapterHeader chapter={chapter} />
 
-                  {/* Mobile static gold/green progress line matching Rice & Other Commodities */}
-                  <div
-                    aria-hidden="true"
-                    className="sm:hidden relative h-[3px] w-full bg-borderSoft mb-5 overflow-hidden rounded-full"
-                  >
-                    <div className="h-full w-[22%] bg-gradient-to-r from-forest via-gold to-metallic rounded-full" />
-                  </div>
-
-                  {/* Mobile Horizontal Carousel for compact chapters (Spices — matches Rice) */}
-                  <div className="sm:hidden w-full overflow-x-auto scrollbar-none touch-pan-x">
-                    <div className="flex flex-nowrap gap-6 w-max">
-                      {chapter.items.map((product) => (
-                        <ProductCard
-                          key={product.id}
-                          product={product}
-                          horizontal
-                        />
-                      ))}
-                    </div>
-                  </div>
+                  {/* Mobile Horizontal Carousel for Spices (0% -> 100% synced progress + pan-x pan-y) */}
+                  <MobileSpicesCarousel items={chapter.items} />
 
                   {/* Tablet & Desktop 4-Column 3D Tilt Grid for compact chapters (Spices) */}
                   <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
