@@ -120,7 +120,7 @@ export const globalCommitmentPillars = [
 ];
 
 export const aboutContent = {
-  eyebrow: '01 / ABOUT US',
+  eyebrow: 'ABOUT US',
   headline: 'Rooted in India. Built for the world.',
   lead: 'Established in 2020, Nagasai Exim Corp is an import and export company based in Salem, Tamil Nadu. We connect India’s agricultural produce with international markets through trusted sourcing, consistent quality and reliable distribution.',
   storyTitle: 'Our Story',
@@ -367,7 +367,7 @@ export const productDisclaimer =
   'Product photographs are representative; specifications and packing options are agreed to buyer requirements.';
 
 export const globalTradeData = {
-  eyebrow: '04 / INTERNATIONAL TRADE',
+  eyebrow: 'INTERNATIONAL TRADE',
   headline: 'Across borders. Closer to markets.',
   summary:
     'A trusted network of producing regions and destination markets enables us to connect demand with supply across continents.',
@@ -486,7 +486,7 @@ export const globalTradeData = {
 };
 
 export const qualityLogisticsData = {
-  shippingEyebrow: '05 / SHIPPING CAPABILITY',
+  shippingEyebrow: 'SHIPPING CAPABILITY',
   shippingHeadline: 'Scale with certainty.',
   shippingSummary:
     'Efficient logistics, flexible packing and dependable documentation support, from sourcing to shipment.',
@@ -524,7 +524,7 @@ export const qualityLogisticsData = {
       image: null,
     },
   ],
-  commitmentEyebrow: '06 / OUR COMMITMENT',
+  commitmentEyebrow: 'OUR COMMITMENT',
   commitmentHeadline: 'Quality, at every step.',
   commitmentSummary:
     'A meticulous approach to sourcing, inspection and trade underpins our commitment to consistent quality and long-term partnerships.',

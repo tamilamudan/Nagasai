@@ -240,7 +240,7 @@ export default function GlobalTradePage() {
 
                     <div className="p-5 xl:p-6 space-y-4">
                       <div>
-                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-metallic mb-1">
+                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metallic mb-1">
                           Origin &amp; Operations Hub
                         </p>
                         <h2 className="text-xl xl:text-2xl font-bold text-white leading-snug">
@@ -346,7 +346,7 @@ export default function GlobalTradePage() {
                         {String(phaseStepNumber).padStart(2, '0')} /{' '}
                         {String(currentPhaseItems.length).padStart(2, '0')}
                       </span>
-                      <span className="hidden xl:inline text-[11px] font-sans uppercase tracking-[0.14em]">
+                      <span className="hidden xl:inline text-xs font-sans uppercase tracking-[0.12em]">
                         Scroll to step
                       </span>
                     </div>

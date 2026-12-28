@@ -86,7 +86,7 @@ export default function OurBusinessesPage() {
 
       {/* Cinematic 3D Shader + Parallax Hero */}
       <SubpageHero3D
-        eyebrow="01 / OUR BUSINESS"
+        eyebrow="OUR BUSINESS"
         titleLight="One Shared Vision."
         titleBold="Two Focused Entities."
         description="Building on Nagasai Exim Corp's established agricultural commodity import and export foundation since 2020, and expanding international operations through Nagasai Resources India Private Limited."
@@ -109,7 +109,7 @@ export default function OurBusinessesPage() {
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-5 border-l-2 border-gold pl-5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
                   Corporate Structure
                 </p>
                 <p className="mt-1 text-xl font-bold uppercase tracking-tight text-deep">
@@ -159,8 +159,8 @@ export default function OurBusinessesPage() {
       >
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <Reveal className="max-w-2xl mb-10">
-            <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold mb-2">
-              02 / Corporate Directory
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold mb-2">
+              Corporate Directory
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-deep">
               Two Pillars.{' '}
@@ -192,7 +192,7 @@ export default function OurBusinessesPage() {
                               />
                             </div>
                             <div className="flex sm:flex-col sm:items-end justify-between gap-1">
-                              <span className="inline-block rounded-full bg-amberSoft/80 border border-gold/45 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-forest">
+                              <span className="inline-block rounded-full bg-amberSoft/80 border border-gold/45 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-forest">
                                 {entity.role}
                               </span>
                               <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
@@ -339,7 +339,7 @@ export default function OurBusinessesPage() {
           <Reveal>
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-ivory/15 pb-8">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.26em] text-metallic">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-metallic">
                   Shared Commitment
                 </p>
                 <h2 className="mt-2 text-3xl sm:text-4xl tracking-tight text-white">

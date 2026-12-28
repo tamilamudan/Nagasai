@@ -58,7 +58,7 @@ export function Footer() {
 
           {/* Explore Links — Exact Match with Top Navigation Tabs */}
           <StaggerItem y={16} className="lg:col-span-2">
-            <h2 className="text-xs font-bold tracking-[0.22em] text-metallic uppercase mb-4">
+            <h2 className="text-xs font-bold tracking-[0.16em] text-metallic uppercase mb-4">
               Explore
             </h2>
             <ul className="space-y-2.5">
@@ -77,7 +77,7 @@ export function Footer() {
 
           {/* Get in Touch — Both Entities */}
           <StaggerItem y={16} className="lg:col-span-6 space-y-4">
-            <h2 className="text-xs font-bold tracking-[0.22em] text-metallic uppercase">
+            <h2 className="text-xs font-bold tracking-[0.16em] text-metallic uppercase">
               Get in Touch
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -90,7 +90,7 @@ export function Footer() {
                     <h3 className="text-base font-bold text-white leading-snug">
                       {entity.name}
                     </h3>
-                    <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] text-ivory/85">
+                    <p className="mt-0.5 text-xs uppercase tracking-[0.12em] text-ivory/85">
                       {entity.role}
                     </p>
                   </div>

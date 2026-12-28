@@ -100,7 +100,7 @@ export default function HomePage() {
                 className="group py-6 sm:py-8 sm:px-6 first:sm:pl-0 last:sm:pr-0 transition-transform duration-300 hover:-translate-y-1"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-sage">
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-sage">
                     0{idx + 1}
                   </span>
                   <span className="h-px w-8 bg-gold/60 transition-all duration-300 group-hover:w-12 group-hover:bg-gold" aria-hidden="true" />
@@ -200,7 +200,7 @@ export default function HomePage() {
                       />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
+                      <p className="text-xs font-bold uppercase tracking-[0.12em] text-gold">
                         {entity.role} &bull; Est. {entity.established}
                       </p>
                       <h3 className="text-xl font-bold text-deep leading-snug">

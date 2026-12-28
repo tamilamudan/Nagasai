@@ -107,7 +107,7 @@ export function Navbar() {
                 <span className="text-[14px] sm:text-[17px] lg:text-[15px] xl:text-[21px] font-bold tracking-[0.04em] text-charcoal uppercase whitespace-nowrap">
                   Nagasai Resources
                 </span>
-                <span className="mt-1 sm:mt-1.5 text-[10.5px] sm:text-[12.5px] lg:text-[11px] xl:text-[14.5px] font-semibold tracking-[0.1em] text-charcoal/90 uppercase whitespace-nowrap">
+                <span className="mt-1 sm:mt-1.5 text-xs sm:text-[12.5px] lg:text-xs xl:text-[14.5px] font-semibold tracking-[0.08em] text-charcoal/90 uppercase whitespace-nowrap">
                   India Pvt Ltd
                 </span>
               </span>
@@ -253,7 +253,7 @@ export function Navbar() {
                       <span className="text-sm font-bold tracking-[0.12em] text-white uppercase">
                         Nagasai Resources
                       </span>
-                      <span className="mt-1 text-[11px] font-medium tracking-[0.18em] text-metallic uppercase">
+                      <span className="mt-1 text-xs font-medium tracking-[0.14em] text-metallic uppercase">
                         India Pvt Ltd
                       </span>
                     </div>

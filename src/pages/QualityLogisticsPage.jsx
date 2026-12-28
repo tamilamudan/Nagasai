@@ -111,7 +111,7 @@ export default function QualityLogisticsPage() {
 
       {/* Cinematic 3D Shader + Parallax Maritime Hero */}
       <SubpageHero3D
-        eyebrow="05 / SHIPPING & QUALITY"
+        eyebrow="SHIPPING & QUALITY"
         titleLight="Scale With"
         titleBold="Certainty."
         description={shippingSummary}
@@ -125,9 +125,12 @@ export default function QualityLogisticsPage() {
         shaderOpacityClass="opacity-45"
       />
 
-      {/* Infinite Maritime Ticker */}
-      <div className="bg-forest text-ivory/95 border-b border-gold/30 py-3">
-        <AnimeTicker items={LOGISTICS_TICKER} />
+      {/* Subtle Maritime Scale Strip */}
+      <div className="bg-deep text-ivory/90 border-b border-gold/30 py-2.5">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 text-xs font-medium tracking-wide flex flex-wrap items-center justify-between gap-2">
+          <span>Containerised &amp; Break-Bulk Ocean Freight &bull; Tailored Packing &amp; Documentation</span>
+          <span className="text-metallic font-semibold">HACCP &middot; ISO 22000 &middot; FSSC 22000 &middot; FSSAI &middot; GMP (TUV)</span>
+        </div>
       </div>
 
       {/* Annual Container Volume Band */}
@@ -136,7 +139,7 @@ export default function QualityLogisticsPage() {
           <PerspectiveReveal3D rotateX={7}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 border-l-2 border-gold pl-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
                 {annualContainerHandling.label}
               </p>
               <div className="mt-1 flex items-baseline gap-3">
@@ -175,7 +178,7 @@ export default function QualityLogisticsPage() {
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
           <Reveal>
             <div className="max-w-2xl mb-10">
-              <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold mb-2">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold mb-2">
                 SHIPPING CAPABILITY
               </p>
               <h2 className="font-sans text-3xl sm:text-4xl font-semibold text-deep leading-tight">
@@ -210,7 +213,7 @@ export default function QualityLogisticsPage() {
                           aria-hidden="true"
                           className="absolute inset-0 bg-gradient-to-t from-deep/55 via-transparent to-transparent"
                         />
-                        <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-3 py-1 bg-deep/90 text-metallic text-[11px] font-bold uppercase tracking-[0.16em] border border-gold/35 rounded-full">
+                        <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-3 py-1 bg-deep/90 text-metallic text-xs font-bold uppercase tracking-[0.12em] border border-gold/35 rounded-full">
                           <Ship className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Maritime Freight</span>
                         </span>
@@ -262,7 +265,7 @@ export default function QualityLogisticsPage() {
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
           <Reveal>
             <div className="max-w-2xl mb-10">
-              <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold mb-2">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold mb-2">
                 {commitmentEyebrow}
               </p>
               <h2 className="font-sans text-3xl sm:text-4xl font-semibold text-deep leading-tight">
@@ -314,7 +317,7 @@ export default function QualityLogisticsPage() {
           <Reveal>
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
               <div className="max-w-2xl">
-                <p className="text-xs font-bold uppercase tracking-[0.26em] text-metallic mb-2">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-metallic mb-2">
                   FOOD SAFETY &amp; QUALITY STANDARDS
                 </p>
                 <h2 className="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight">
@@ -347,7 +350,7 @@ export default function QualityLogisticsPage() {
                     className="w-4 h-4 text-metallic shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="text-[11px] uppercase tracking-[0.16em] text-ivory/85 font-semibold">
+                  <span className="text-xs uppercase tracking-[0.12em] text-ivory/85 font-semibold">
                     Standard
                   </span>
                 </div>

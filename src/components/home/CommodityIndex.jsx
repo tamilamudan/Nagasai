@@ -160,7 +160,7 @@ export function CommodityIndex() {
                           {item.num}
                         </span>
                         <div>
-                          <span className="inline-block rounded-full bg-forest/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.16em] text-forest">
+                          <span className="inline-block rounded-full bg-forest/10 px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.12em] text-forest">
                             {item.subtitle}
                           </span>
                           <h3 className="mt-1.5 text-xl sm:text-2xl lg:text-[1.7rem] font-bold text-deep leading-snug">
@@ -173,18 +173,16 @@ export function CommodityIndex() {
                       </div>
 
                       <span
-                        className={`mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
-                          isActive
-                            ? 'bg-deep border-deep text-metallic'
-                            : 'border-borderSoft text-sage group-hover:bg-forest group-hover:border-forest group-hover:text-white'
-                        }`}
+                        className={`mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${isActive
+                          ? 'bg-deep border-deep text-metallic'
+                          : 'border-borderSoft text-sage group-hover:bg-forest group-hover:border-forest group-hover:text-white'
+                          }`}
                       >
                         <ArrowUpRight
-                          className={`h-5 w-5 transition-transform duration-200 ease-out ${
-                            isActive
-                              ? 'translate-x-[2px] -translate-y-[2px]'
-                              : 'group-hover:translate-x-[2px] group-hover:-translate-y-[2px]'
-                          }`}
+                          className={`h-5 w-5 transition-transform duration-200 ease-out ${isActive
+                            ? 'translate-x-[2px] -translate-y-[2px]'
+                            : 'group-hover:translate-x-[2px] group-hover:-translate-y-[2px]'
+                            }`}
                           aria-hidden="true"
                         />
                       </span>

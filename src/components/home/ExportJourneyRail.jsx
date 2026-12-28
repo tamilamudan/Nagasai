@@ -210,7 +210,7 @@ export function ExportJourneyRail() {
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 py-6 sm:py-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
             <Reveal className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#D4AF37]">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D4AF37]">
                 Salem to Destination Port
               </p>
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-white">
@@ -222,7 +222,7 @@ export function ExportJourneyRail() {
             </Reveal>
 
             <Reveal delay={0.08} className="flex items-center gap-4">
-              <span className="hidden sm:inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-white/75 tabular-nums">
+              <span className="hidden sm:inline-block text-xs font-bold uppercase tracking-[0.14em] text-white/75 tabular-nums">
                 0{activeStep + 1} / 0{WORKFLOW_STEPS.length} &bull; Scroll to Step
               </span>
               <AnimeMagnetic>

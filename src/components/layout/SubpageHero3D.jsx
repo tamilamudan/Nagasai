@@ -112,7 +112,7 @@ export function SubpageHero3D({
             <p
               data-hero-eyebrow
               data-hero-anim
-              className="text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-metallic opacity-0"
+              className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-metallic opacity-0"
             >
               {eyebrow}
             </p>

@@ -397,7 +397,7 @@ export default function ContactUsPage() {
 
       {/* Cinematic 3D Shader + Parallax Contact Hero */}
       <SubpageHero3D
-        eyebrow="07 / CONTACT"
+        eyebrow="CONTACT"
         titleLight="Let's Trade."
         titleBold="Let's Grow."
         description="Delivering India's finest to the world, with expertise, integrity and care."
@@ -415,7 +415,7 @@ export default function ContactUsPage() {
           <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-6 lg:py-7">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="border-l-2 border-gold pl-5">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-gold font-bold">
+                <p className="text-xs uppercase tracking-[0.16em] text-gold font-bold">
                   Salem Trade Desk &middot; India
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-charcoal font-medium">
@@ -465,7 +465,7 @@ export default function ContactUsPage() {
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
           <Reveal>
             <div className="max-w-2xl mb-10">
-              <p className="text-xs uppercase tracking-[0.25em] text-gold font-bold mb-3">
+              <p className="text-xs uppercase tracking-[0.16em] text-gold font-bold mb-3">
                 TRADE ENQUIRY
               </p>
               <h2 className="text-3xl sm:text-4xl font-bold uppercase tracking-tight text-deep">
@@ -560,7 +560,7 @@ export default function ContactUsPage() {
                   </p>
 
                   <div className="mt-4 rounded-2xl bg-white border border-forest/15 p-4">
-                    <p className="text-[11px] uppercase tracking-wider text-charcoal/55 font-semibold mb-2">
+                    <p className="text-xs uppercase tracking-wider text-charcoal/55 font-semibold mb-2">
                       Generated Enquiry Summary
                     </p>
                     <pre className="text-xs text-charcoal/85 whitespace-pre-wrap font-sans leading-relaxed">

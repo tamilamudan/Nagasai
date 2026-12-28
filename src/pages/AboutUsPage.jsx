@@ -104,7 +104,7 @@ export default function AboutUsPage() {
             className="flex flex-col lg:flex-row lg:items-center justify-between gap-6"
           >
             <div className="lg:w-4/12 border-l-2 border-gold pl-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
                 Est. 2020 &middot; Salem
               </p>
               <p className="mt-1 text-lg font-bold uppercase tracking-tight text-deep">
@@ -129,7 +129,7 @@ export default function AboutUsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-6">
               <Reveal>
-                <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
                   Company Background &amp; Journey
                 </p>
                 <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.08]">
@@ -164,7 +164,7 @@ export default function AboutUsPage() {
                 {entities.map((entity) => (
                   <StaggerItem key={entity.id} y={18}>
                     <div className="border-l-2 border-gold pl-4 transition-transform duration-300 hover:translate-x-1">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold">
                         {entity.role}
                       </p>
                       <p className="mt-1 text-base font-bold text-deep">
@@ -232,7 +232,7 @@ export default function AboutUsPage() {
 
             <div className="lg:col-span-6 order-1 lg:order-2 space-y-6">
               <Reveal>
-                <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
                   {aboutContent.storyTitle} &amp; Leadership
                 </p>
                 <div className="mt-3 flex items-baseline gap-4 flex-wrap">
@@ -286,7 +286,7 @@ export default function AboutUsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-6">
               <Reveal>
-                <p className="text-xs font-bold uppercase tracking-[0.26em] text-gold">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
                   Sourcing Expertise &amp; Partnerships
                 </p>
                 <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-[1.08]">
@@ -370,7 +370,7 @@ export default function AboutUsPage() {
         <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 text-center">
           <PerspectiveReveal3D rotateX={8}>
             <Quote className="mx-auto h-8 w-8 text-metallic/90" aria-hidden="true" />
-            <p className="mt-4 text-xs font-bold uppercase tracking-[0.28em] text-metallic">
+            <p className="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-metallic">
               Business Vision &amp; Mission
             </p>
             <AnimeDrawRule className="mx-auto w-20 h-1 mt-4" color="#F0D478" />

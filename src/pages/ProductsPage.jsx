@@ -74,7 +74,7 @@ function ProductCard({ product, horizontal = false }) {
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-deep/50 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity duration-300"
           />
-          <span className="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.14em] bg-deep/90 text-metallic border border-gold/35 rounded-full backdrop-blur-sm">
+          <span className="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 text-xs font-bold uppercase tracking-[0.1em] bg-deep/90 text-metallic border border-gold/35 rounded-full backdrop-blur-sm">
             {product.category}
           </span>
         </div>
@@ -113,7 +113,7 @@ function ProductCard({ product, horizontal = false }) {
         })()}
 
         <div className="mt-3.5 pt-2.5 flex items-center justify-between gap-2">
-          <span className="text-[11px] uppercase tracking-[0.12em] text-muted font-semibold">
+          <span className="text-xs uppercase tracking-[0.1em] text-muted font-semibold">
             Buyer-Agreed Packing
           </span>
           <Link
@@ -523,7 +523,7 @@ export default function ProductsPage() {
 
       {/* Cinematic 3D Shader + Parallax Hero (Anchor Navigation Instead of Tabs) */}
       <SubpageHero3D
-        eyebrow="02 / PRODUCT PORTFOLIO"
+        eyebrow="PRODUCT PORTFOLIO"
         titleLight="Indian Agricultural"
         titleBold="Commodities."
         description="A focused portfolio of Indian rice selections, authentic spices, and essential agricultural commodities sourced for global wholesale, foodservice, and retail markets."
@@ -537,9 +537,12 @@ export default function ProductsPage() {
         shaderOpacityClass="opacity-45"
       />
 
-      {/* Infinite Commodity Ticker */}
-      <div className="bg-forest text-ivory/95 border-b border-gold/30 py-3">
-        <AnimeTicker items={PRODUCT_TICKER} />
+      {/* Subtle Category Strip Separator */}
+      <div className="bg-deep text-ivory/90 border-b border-gold/30 py-2.5">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 text-xs font-medium tracking-wide flex flex-wrap items-center justify-between gap-2">
+          <span>Indian Rice Selections &bull; Authentic Spices &bull; Essential Agro Commodities</span>
+          <span className="text-metallic font-semibold">{products.length} Core Commodities</span>
+        </div>
       </div>
 
       {/* Inline Search & Representative Notice Bar (No Tabs) */}
