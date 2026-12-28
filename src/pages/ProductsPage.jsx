@@ -55,11 +55,10 @@ const CHAPTER_ANCHORS = productCategories.map((cat) => ({
 function ProductCard({ product, horizontal = false }) {
   return (
     <article
-      className={`group flex flex-col border-b border-borderSoft pb-4 sm:pb-5 ${
-        horizontal
-          ? 'w-[78vw] sm:w-[310px] lg:w-[315px] xl:w-[340px] shrink-0'
-          : 'h-full'
-      }`}
+      className={`group flex flex-col border-b border-borderSoft pb-4 sm:pb-5 ${horizontal
+        ? 'w-[78vw] sm:w-[310px] lg:w-[315px] xl:w-[340px] shrink-0'
+        : 'h-full'
+        }`}
     >
       <InteractiveTilt3D maxTilt={6.5}>
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-deep/5 shadow-sm">
@@ -139,9 +138,8 @@ function ChapterHeader({ chapter, compact = false }) {
   return (
     <Reveal>
       <div
-        className={`flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-borderSoft ${
-          compact ? 'pb-4 mb-4' : 'pb-6 mb-8'
-        }`}
+        className={`flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-borderSoft ${compact ? 'pb-4 mb-4' : 'pb-6 mb-8'
+          }`}
       >
         <div className="space-y-1.5 max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.24em] text-gold">
@@ -431,12 +429,14 @@ function HorizontalStickyChapter({ chapter }) {
 
           {maxTranslate > 0 && (
             <>
-              {/* Mobile/Tablet: static decorative line matching Spices */}
+              {/* Mobile/Tablet: static gold/green progress line (not scroll-linked) */}
               <div
                 aria-hidden="true"
-                className="lg:hidden h-[3px] w-full bg-borderSoft mb-5 rounded-full"
-              />
-              {/* Desktop: scroll-linked animated gold progress bar */}
+                className="lg:hidden relative h-[3px] w-full bg-borderSoft mb-5 overflow-hidden rounded-full"
+              >
+                <div className="h-full w-[22%] bg-gradient-to-r from-forest via-gold to-metallic rounded-full" />
+              </div>
+              {/* Desktop: scroll-linked animated gold/green progress bar */}
               <div className="hidden lg:block relative h-[3px] w-full bg-borderSoft mb-5 overflow-hidden rounded-full">
                 <motion.div
                   aria-hidden="true"
@@ -657,6 +657,14 @@ export default function ProductsPage() {
                 >
                   <ChapterHeader chapter={chapter} />
 
+                  {/* Mobile static gold/green progress line matching Rice & Other Commodities */}
+                  <div
+                    aria-hidden="true"
+                    className="sm:hidden relative h-[3px] w-full bg-borderSoft mb-5 overflow-hidden rounded-full"
+                  >
+                    <div className="h-full w-[22%] bg-gradient-to-r from-forest via-gold to-metallic rounded-full" />
+                  </div>
+
                   {/* Mobile Horizontal Carousel for compact chapters (Spices — matches Rice) */}
                   <div className="sm:hidden w-full overflow-x-auto scrollbar-none touch-pan-x">
                     <div className="flex flex-nowrap gap-6 w-max">
@@ -708,37 +716,37 @@ export default function ProductsPage() {
         </Suspense>
         <PerspectiveReveal3D rotateX={8} className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.26em] text-metallic mb-2">
-              SOURCING &amp; SUPPLY ENQUIRIES
-            </p>
-            <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-semibold text-white leading-tight">
-              Looking for a Reliable Commodity Supplier?
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-ivory/95 leading-relaxed">
-              Share your commodity requirements, target destination, and
-              preferred packing format with our trade desk in Salem, Tamil
-              Nadu.
-            </p>
-          </div>
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.26em] text-metallic mb-2">
+                SOURCING &amp; SUPPLY ENQUIRIES
+              </p>
+              <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-semibold text-white leading-tight">
+                Looking for a Reliable Commodity Supplier?
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-ivory/95 leading-relaxed">
+                Share your commodity requirements, target destination, and
+                preferred packing format with our trade desk in Salem, Tamil
+                Nadu.
+              </p>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-4 shrink-0">
-            <AnimeMagnetic>
+            <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <AnimeMagnetic>
+                <Link
+                  to="/contact?type=Export+Supply"
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-metallic hover:bg-white text-deep text-sm font-bold tracking-wide rounded-full shadow-lg transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <span>Contact Us</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </AnimeMagnetic>
               <Link
-                to="/contact?type=Export+Supply"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-metallic hover:bg-white text-deep text-sm font-bold tracking-wide rounded-full shadow-lg transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                to="/quality-logistics"
+                className="inline-flex items-center gap-2 px-6 py-3.5 border border-ivory/35 hover:border-metallic text-ivory hover:text-metallic text-sm font-semibold tracking-wide rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
-                <span>Contact Us</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <span>Quality &amp; Logistics</span>
               </Link>
-            </AnimeMagnetic>
-            <Link
-              to="/quality-logistics"
-              className="inline-flex items-center gap-2 px-6 py-3.5 border border-ivory/35 hover:border-metallic text-ivory hover:text-metallic text-sm font-semibold tracking-wide rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-            >
-              <span>Quality &amp; Logistics</span>
-            </Link>
-          </div>
+            </div>
           </div>
         </PerspectiveReveal3D>
       </section>
