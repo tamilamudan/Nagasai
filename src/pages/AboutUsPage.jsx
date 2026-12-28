@@ -185,7 +185,8 @@ export default function AboutUsPage() {
                       <div className="relative overflow-hidden rounded-xl aspect-[4/3] bg-forest">
                         <ParallaxMedia
                           src={aboutContent.images.backdrop}
-                          alt="Indian agricultural heritage and global commodity trade backdrop"
+                          alt="Lush green and golden rice paddy fields, coconut palms, and misty hills in Salem, Tamil Nadu, India"
+                          imgClassName="object-center"
                           speed={28}
                           eager
                         />

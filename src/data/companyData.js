@@ -131,7 +131,7 @@ export const aboutContent = {
   ],
   customerSegments: ['Wholesalers', 'Hotels', 'Caterers', 'Supermarkets'],
   images: {
-    backdrop: '/images/about-agriculture.jpg',
+    backdrop: '/images/about-salem-heartland.webp',
     burlapStory: '/images/commodities/rice-burlap-story.jpg',
     leadership: '/images/about-leadership-bowls.webp',
     riceSpoon: '/images/commodities/rice-spoon.jpg',
