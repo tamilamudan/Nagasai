@@ -118,8 +118,13 @@
   }
 }
 
-/* Mobile & Tablet (< 1024px): prevent accidental double-tap zoom & iOS auto-zoom on input focus without restricting user pinch-zoom */
-@media (max-width: 1023px) {
+/* Mobile (<= 768px): prevent input focus auto-zoom and double-tap zoom while keeping scrolling and animations intact */
+@media (max-width: 768px) {
+  html,
+  body {
+    touch-action: manipulation;
+  }
+
   a,
   button,
   [role='button'],
@@ -132,10 +137,10 @@
     touch-action: manipulation;
   }
 
-  input:not([type='checkbox']):not([type='radio']),
-  select,
-  textarea {
-    font-size: max(16px, 1rem);
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
   }
 }
 
