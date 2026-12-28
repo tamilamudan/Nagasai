@@ -56,7 +56,7 @@ function ProductCard({ product, horizontal = false }) {
   return (
     <article
       className={`group flex flex-col border-b border-borderSoft pb-4 sm:pb-5 ${horizontal
-        ? 'w-[78vw] sm:w-[310px] lg:w-[315px] xl:w-[340px] shrink-0'
+        ? 'w-[78vw] sm:w-[310px] lg:w-[315px] xl:w-[340px] shrink-0 max-lg:snap-start'
         : 'h-full'
         }`}
     >
@@ -175,6 +175,8 @@ function HorizontalStickyChapter({ chapter }) {
   const stickyRef = useRef(null);
   const viewportRef = useRef(null);
   const rowRef = useRef(null);
+  const mobileBarRef = useRef(null);
+  const mobileRafRef = useRef(0);
   const shouldReduceMotion = useReducedMotion();
   const [maxTranslate, setMaxTranslate] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -345,6 +347,51 @@ function HorizontalStickyChapter({ chapter }) {
     return () => vp.removeEventListener('wheel', handleWheel);
   }, [maxTranslate, syncBar]);
 
+  // Mobile/Tablet (< 1024px): sync progress indicator (0% -> 100%) to horizontal scrollLeft
+  useEffect(() => {
+    const vp = viewportRef.current;
+    if (!vp) return undefined;
+
+    const updateMobileBar = () => {
+      mobileRafRef.current = 0;
+      const bar = mobileBarRef.current;
+      if (!bar) return;
+      const maxScroll = vp.scrollWidth - vp.clientWidth;
+      const pct =
+        maxScroll > 0
+          ? Math.max(0, Math.min(100, (vp.scrollLeft / maxScroll) * 100))
+          : 0;
+      bar.style.width = `${pct}%`;
+    };
+
+    const scheduleMobileBar = () => {
+      if (!mobileRafRef.current) {
+        mobileRafRef.current = window.requestAnimationFrame(updateMobileBar);
+      }
+    };
+
+    updateMobileBar();
+    vp.addEventListener('scroll', scheduleMobileBar, { passive: true });
+    window.addEventListener('resize', scheduleMobileBar, { passive: true });
+    window.addEventListener('orientationchange', scheduleMobileBar, { passive: true });
+
+    let ro;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(scheduleMobileBar);
+      ro.observe(vp);
+    }
+
+    return () => {
+      if (mobileRafRef.current) {
+        window.cancelAnimationFrame(mobileRafRef.current);
+      }
+      vp.removeEventListener('scroll', scheduleMobileBar);
+      window.removeEventListener('resize', scheduleMobileBar);
+      window.removeEventListener('orientationchange', scheduleMobileBar);
+      if (ro) ro.disconnect();
+    };
+  }, [chapter.items.length, maxTranslate]);
+
   // Mouse click-and-drag directly on the horizontal card row
   useEffect(() => {
     const handleWindowMouseMove = (e) => {
@@ -429,12 +476,16 @@ function HorizontalStickyChapter({ chapter }) {
 
           {maxTranslate > 0 && (
             <>
-              {/* Mobile/Tablet: static gold/green progress line (not scroll-linked) */}
+              {/* Mobile/Tablet: horizontal-scroll-synced gold/green progress bar (0% -> 100%) */}
               <div
                 aria-hidden="true"
                 className="lg:hidden relative h-[3px] w-full bg-borderSoft mb-5 overflow-hidden rounded-full"
               >
-                <div className="h-full w-[22%] bg-gradient-to-r from-forest via-gold to-metallic rounded-full" />
+                <div
+                  ref={mobileBarRef}
+                  style={{ width: '0%' }}
+                  className="h-full bg-gradient-to-r from-forest via-gold to-metallic rounded-full transition-[width] duration-75 ease-out"
+                />
               </div>
               {/* Desktop: scroll-linked animated gold/green progress bar */}
               <div className="hidden lg:block relative h-[3px] w-full bg-borderSoft mb-5 overflow-hidden rounded-full">
@@ -454,7 +505,8 @@ function HorizontalStickyChapter({ chapter }) {
             onMouseDown={handleMouseDown}
             onClickCapture={handleClickCapture}
             onDragStart={(e) => e.preventDefault()}
-            className={`w-full overflow-x-auto scrollbar-none touch-pan-x select-none ${
+            style={{ touchAction: 'pan-x pan-y', WebkitOverflowScrolling: 'touch' }}
+            className={`w-full overflow-x-auto scrollbar-none max-lg:snap-x max-lg:snap-mandatory select-none ${
               maxTranslate > 0
                 ? isDragging
                   ? 'cursor-grabbing'
