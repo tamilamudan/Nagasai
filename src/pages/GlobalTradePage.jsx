@@ -18,6 +18,7 @@ import {
   PerspectiveReveal3D,
   SubpageHero3D,
 } from '../components/layout';
+import { InteractiveCorridorMap } from '../components/trade/InteractiveCorridorMap';
 import { globalTradeData } from '../data/companyData';
 
 function formatCoordinate(value, positiveDir, negativeDir) {
@@ -198,43 +199,29 @@ export default function GlobalTradePage() {
               >
                 <InteractiveTilt3D maxTilt={4}>
                   <div className="overflow-hidden rounded-xl bg-deep text-white shadow-card-overlap border border-gold/25">
-                    <div className="relative h-44 sm:h-52 lg:h-44 xl:h-52 overflow-hidden bg-deep">
-                      <AnimatePresence initial={false}>
-                        <motion.img
-                          key={selectedMarket.id}
-                          src={selectedMarket.image || '/images/logistics/break-bulk-cargo.jpg'}
-                          alt={`${selectedMarket.name} — ${selectedMarket.focus} corridor`}
-                          decoding="async"
-                          initial={
-                            shouldReduceMotion
-                              ? { opacity: 1 }
-                              : { opacity: 0, scale: 1.05 }
-                          }
-                          animate={{ opacity: 1, scale: 1 }}
-                          exit={
-                            shouldReduceMotion
-                              ? { opacity: 0 }
-                              : { opacity: 0 }
-                          }
-                          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                          className="absolute inset-0 h-full w-full object-cover"
-                        />
-                      </AnimatePresence>
+                    <div className="relative h-48 sm:h-52 lg:h-48 xl:h-52 overflow-hidden bg-[#0A1D16]">
+                      <InteractiveCorridorMap
+                        origin={globalTradeData.origin}
+                        markets={ALL_MARKETS}
+                        selectedMarket={selectedMarket}
+                        onSelectMarket={(market) => {
+                          const idx = ALL_MARKETS.findIndex((m) => m.id === market.id);
+                          if (idx !== -1) scrollToMarketIndex(idx);
+                        }}
+                      />
                       <div
                         aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-deep via-deep/45 to-transparent"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-deep/90 via-deep/40 to-transparent"
                       />
-                      <div className="relative z-10 h-full flex flex-col justify-end p-4 xl:p-5">
-                        <div className="flex items-center justify-between gap-2 text-xs uppercase tracking-[0.18em] text-metallic font-semibold">
-                          <span className="inline-flex items-center gap-2 truncate">
-                            <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                            <span>{selectedMarket.name}</span>
-                          </span>
-                          <span className="font-mono text-ivory/90 whitespace-nowrap">
-                            {formatCoordinate(selectedMarket.lat, 'N', 'S')},{' '}
-                            {formatCoordinate(selectedMarket.lng, 'E', 'W')}
-                          </span>
-                        </div>
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-2 p-4 xl:p-5 text-xs uppercase tracking-[0.18em] text-metallic font-semibold">
+                        <span className="inline-flex items-center gap-2 truncate">
+                          <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>{selectedMarket.name}</span>
+                        </span>
+                        <span className="font-mono text-ivory/90 whitespace-nowrap">
+                          {formatCoordinate(selectedMarket.lat, 'N', 'S')},{' '}
+                          {formatCoordinate(selectedMarket.lng, 'E', 'W')}
+                        </span>
                       </div>
                     </div>
 
