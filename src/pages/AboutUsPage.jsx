@@ -236,7 +236,7 @@ export default function AboutUsPage() {
                   {aboutContent.storyTitle} &amp; Leadership
                 </p>
                 <div className="mt-3 flex items-baseline gap-4 flex-wrap">
-                  <span className="text-5xl sm:text-6xl font-extrabold text-deep tabular-nums">
+                  <span className="mob-experience-stat text-5xl sm:text-6xl font-extrabold text-deep tabular-nums">
                     <AnimatedCounter value="27 Years" />
                   </span>
                   <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-charcoal/70">

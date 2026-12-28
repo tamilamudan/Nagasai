@@ -89,6 +89,12 @@
     transform: none !important;
   }
 
+  .mob-experience-stat,
+  .mob-experience-stat span {
+    font-size: 28px !important;
+    line-height: 1.15 !important;
+  }
+
   /* 5. Horizontal scroll-snap swipe cards (~82% width so next card peeks in) */
   .mob-swipe-panel {
     border: 0 !important;
