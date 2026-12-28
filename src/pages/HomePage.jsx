@@ -1,6 +1,6 @@
 import { lazy, Suspense, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import {
   PageSEO,
   Reveal,
@@ -52,7 +52,6 @@ const LEDGER_METRICS = [
 ];
 
 export default function HomePage() {
-  const primaryEntity = entities[1] || entities[0];
   const ctaPointerRef = useRef({ x: 0, y: 0 });
 
   const handleCtaPointerMove = (event) => {
@@ -263,25 +262,6 @@ export default function HomePage() {
                   />
                 </Link>
               </AnimeMagnetic>
-
-              {primaryEntity && (
-                <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm font-medium text-ivory/90">
-                  <a
-                    href={`tel:${primaryEntity.phone.replace(/\s+/g, '')}`}
-                    className="inline-flex items-center gap-1.5 hover:text-metallic transition-colors"
-                  >
-                    <Phone className="h-4 w-4 text-metallic shrink-0" aria-hidden="true" />
-                    <span>{primaryEntity.phone}</span>
-                  </a>
-                  <a
-                    href={`mailto:${primaryEntity.email}`}
-                    className="inline-flex items-center gap-1.5 hover:text-metallic transition-colors break-all"
-                  >
-                    <Mail className="h-4 w-4 text-metallic shrink-0" aria-hidden="true" />
-                    <span>{primaryEntity.email}</span>
-                  </a>
-                </div>
-              )}
             </div>
           </div>
         </PerspectiveReveal3D>
