@@ -133,7 +133,7 @@ export const aboutContent = {
   images: {
     backdrop: '/images/about-agriculture.jpg',
     burlapStory: '/images/commodities/rice-burlap-story.jpg',
-    leadership: '/images/about-leadership.jpg',
+    leadership: '/images/about-leadership-bowls.webp',
     riceSpoon: '/images/commodities/rice-spoon.jpg',
   },
 };

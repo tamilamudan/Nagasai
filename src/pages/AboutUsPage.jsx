@@ -215,8 +215,8 @@ export default function AboutUsPage() {
                       <div className="relative overflow-hidden rounded-xl aspect-[4/3] bg-ivory">
                         <ParallaxMedia
                           src={aboutContent.images.leadership}
-                          alt="Experienced Indian agricultural commodity specialist inspecting Basmati rice and pulse samples in an export warehouse"
-                          imgClassName="object-[50%_20%]"
+                          alt="Overhead arrangement of six handcrafted ceramic and brass bowls filled with Indian Basmati rice, golden rice, whole turmeric, dried red chillies, pulses, and oilseeds on warm ivory stone"
+                          imgClassName="object-center"
                           speed={28}
                         />
                       </div>
