@@ -645,8 +645,21 @@ export default function ProductsPage() {
                 >
                   <ChapterHeader chapter={chapter} />
 
-                  {/* Standard 4-Column 3D Tilt Grid for compact chapters (Spices) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+                  {/* Mobile Horizontal Carousel for compact chapters (Spices — matches Rice) */}
+                  <div className="sm:hidden w-full overflow-x-auto scrollbar-none touch-pan-x">
+                    <div className="flex flex-nowrap gap-6 w-max">
+                      {chapter.items.map((product) => (
+                        <ProductCard
+                          key={product.id}
+                          product={product}
+                          horizontal
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Tablet & Desktop 4-Column 3D Tilt Grid for compact chapters (Spices) */}
+                  <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
                     {chapter.items.map((product, idx) => (
                       <ScrollScale3D key={product.id} className="h-full">
                         <PerspectiveReveal3D
