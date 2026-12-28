@@ -215,7 +215,7 @@ export default function AboutUsPage() {
                       <div className="relative overflow-hidden rounded-xl aspect-[4/3] bg-ivory">
                         <ParallaxMedia
                           src={aboutContent.images.leadership}
-                          alt="Overhead arrangement of six handcrafted ceramic and brass bowls filled with Indian Basmati rice, golden rice, whole turmeric, dried red chillies, pulses, and oilseeds on warm ivory stone"
+                          alt="Overhead 7-bowl honeycomb arrangement of Indian Basmati rice, golden-amber rice, turmeric powder, dried red chillies, pulses, cereal grains, and oilseeds on warm ivory stone"
                           imgClassName="object-center"
                           speed={28}
                         />
