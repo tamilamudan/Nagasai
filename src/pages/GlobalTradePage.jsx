@@ -201,56 +201,84 @@ export default function GlobalTradePage() {
             style={shouldReduceMotion ? undefined : { y: stageDriftY }}
             className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 xl:gap-12 items-center">
-              {/* Left Column: Borderless Flat Interactive World Map Directly on Page */}
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,45%)_minmax(0,1fr)] gap-8 xl:gap-12 items-center">
+              {/* Left Column (~45% desktop): Interactive World Map */}
               <aside
                 aria-label="Selected trade corridor map"
-                className="lg:col-span-5"
+                className="w-full"
               >
-                <div className="w-full aspect-[16/9] sm:aspect-[2/1] lg:aspect-[16/10]">
-                  <InteractiveCorridorMap
-                    origin={globalTradeData.origin}
-                    markets={ALL_MARKETS}
-                    selectedMarket={selectedMarket}
-                    onSelectMarket={(market) => {
-                      const idx = ALL_MARKETS.findIndex((m) => m.id === market.id);
-                      if (idx !== -1) scrollToMarketIndex(idx);
-                    }}
-                  />
-                </div>
+                <InteractiveCorridorMap
+                  origin={globalTradeData.origin}
+                  markets={ALL_MARKETS}
+                  selectedMarket={selectedMarket}
+                  onSelectMarket={(market) => {
+                    const idx = ALL_MARKETS.findIndex((m) => m.id === market.id);
+                    if (idx !== -1) scrollToMarketIndex(idx);
+                  }}
+                />
               </aside>
 
-              {/* Right Column: Desktop Stepped Scroll Phase Stage (Export -> Import) */}
-              <div className="lg:col-span-7">
+              {/* Right Column: Export/Import Pills, Progress & Synchronized Market List */}
+              <div className="w-full min-w-0">
                 {/* Desktop Pinned Sequential View */}
                 <div className="hidden lg:block">
-                  {/* Phase Switcher & Stepped Scroll Progress Indicator */}
-                  <div className="flex items-center justify-between gap-4 pb-3 border-b border-borderSoft mb-4">
-                    <div className="flex items-center gap-2">
+                  {/* Pill-Shaped Phase Switcher with Smooth Active Indicator */}
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                    whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 'some' }}
+                    transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex items-center justify-between gap-4 pb-3 border-b border-borderSoft mb-4"
+                  >
+                    <div className="inline-flex items-center rounded-full bg-ivory p-1 border border-borderSoft">
                       <button
                         type="button"
                         onClick={() => scrollToMarketIndex(0)}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] transition-all ${
+                        className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.12em] transition-colors ${
                           activePhase === 'export'
-                            ? 'bg-deep text-white shadow-sm'
-                            : 'bg-ivory text-forest hover:bg-mist'
+                            ? 'text-white'
+                            : 'text-forest hover:text-gold'
                         }`}
                       >
-                        <ArrowUpRight className="w-3.5 h-3.5 text-metallic" aria-hidden="true" />
-                        <span>01 Export Markets (6)</span>
+                        {activePhase === 'export' && (
+                          <motion.span
+                            layoutId="trade-phase-pill"
+                            transition={
+                              shouldReduceMotion
+                                ? { duration: 0.01 }
+                                : { type: 'spring', stiffness: 320, damping: 30 }
+                            }
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-full bg-deep shadow-sm"
+                          />
+                        )}
+                        <ArrowUpRight className="relative z-10 w-3.5 h-3.5 text-metallic" aria-hidden="true" />
+                        <span className="relative z-10">01 Export Markets (6)</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={() => scrollToMarketIndex(EXPORT_COUNT)}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] transition-all ${
+                        className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.12em] transition-colors ${
                           activePhase === 'import'
-                            ? 'bg-deep text-white shadow-sm'
-                            : 'bg-ivory text-forest hover:bg-mist'
+                            ? 'text-white'
+                            : 'text-forest hover:text-gold'
                         }`}
                       >
-                        <ArrowDownLeft className="w-3.5 h-3.5 text-metallic" aria-hidden="true" />
-                        <span>02 Import Sourcing (5)</span>
+                        {activePhase === 'import' && (
+                          <motion.span
+                            layoutId="trade-phase-pill"
+                            transition={
+                              shouldReduceMotion
+                                ? { duration: 0.01 }
+                                : { type: 'spring', stiffness: 320, damping: 30 }
+                            }
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-full bg-deep shadow-sm"
+                          />
+                        )}
+                        <ArrowDownLeft className="relative z-10 w-3.5 h-3.5 text-metallic" aria-hidden="true" />
+                        <span className="relative z-10">02 Import Sourcing (5)</span>
                       </button>
                     </div>
 
@@ -263,7 +291,7 @@ export default function GlobalTradePage() {
                         Scroll to step
                       </span>
                     </div>
-                  </div>
+                  </motion.div>
 
                   {/* Stepped Scroll Progress Track (Spring-Interpolated GPU ScaleX) */}
                   <div className="relative h-1 w-full bg-borderSoft/70 rounded-full overflow-hidden mb-5">
@@ -338,12 +366,12 @@ export default function GlobalTradePage() {
                             const globalIdx = phaseOffset + index;
                             const isSelected = activeIndex === globalIdx;
                             return (
-                              <button
+                                <button
                                 key={market.id}
                                 type="button"
                                 onClick={() => scrollToMarketIndex(globalIdx)}
-                                className={`group relative w-full text-left py-2.5 xl:py-3 px-3 flex items-center justify-between gap-4 transition-colors duration-300 ${
-                                  isSelected ? '' : 'hover:bg-ivory/75'
+                                className={`group relative w-full text-left py-3 xl:py-3.5 px-4 flex items-center justify-between gap-4 transition-colors duration-250 ${
+                                  isSelected ? '' : 'hover:bg-ivory/85'
                                 }`}
                               >
                                 {isSelected && (
@@ -402,9 +430,9 @@ export default function GlobalTradePage() {
                                   }`}
                                 >
                                   {activePhase === 'export' ? (
-                                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                    <ArrowUpRight className={`w-3.5 h-3.5 transition-transform duration-200 ${isSelected ? 'translate-x-0.5 -translate-y-0.5' : 'group-hover:translate-x-0.5 group-hover:-translate-y-0.5'}`} aria-hidden="true" />
                                   ) : (
-                                    <ArrowDownLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                                    <ArrowDownLeft className={`w-3.5 h-3.5 transition-transform duration-200 ${isSelected ? '-translate-x-0.5 translate-y-0.5' : 'group-hover:-translate-x-0.5 group-hover:translate-y-0.5'}`} aria-hidden="true" />
                                   )}
                                   <span>{isSelected ? 'Selected' : 'Inspect'}</span>
                                 </span>

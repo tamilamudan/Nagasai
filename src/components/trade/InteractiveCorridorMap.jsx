@@ -1,11 +1,12 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { geoEquirectangular, geoGraticule10, geoPath } from 'd3-geo';
+import { Minus, Plus, RotateCcw } from 'lucide-react';
 import { feature } from 'topojson-client';
 import countries110m from 'world-atlas/countries-110m.json';
 
 const VIEW_W = 720;
-const VIEW_H = 360;
+const VIEW_H = 380;
 
 const COUNTRIES_GEO = (() => {
   const collection = feature(countries110m, countries110m.objects.countries);
@@ -23,15 +24,19 @@ function buildTradeArc(from, to) {
   const dy = to[1] - from[1];
   const dist = Math.hypot(dx, dy);
   const mx = (from[0] + to[0]) / 2;
-  const my = (from[1] + to[1]) / 2 - Math.min(54, dist * 0.24);
+  const my = (from[1] + to[1]) / 2 - Math.min(58, dist * 0.25);
   return `M${from[0].toFixed(1)},${from[1].toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${to[0].toFixed(1)},${to[1].toFixed(1)}`;
 }
 
+function formatCoord(value, pos, neg) {
+  return `${Math.abs(value).toFixed(2)}° ${value >= 0 ? pos : neg}`;
+}
+
 /**
- * Borderless, transparent-background flat rectangular world map projected with
- * d3-geo (geoEquirectangular) and world-atlas countries-110m.json, rendering muted
- * sage continents, a faint Salem origin dot, a dashed route arc, and an anchored
- * blinking/pulsing gold marker at the active country's [lon, lat].
+ * Refined, flat rectangular world map projected with d3-geo (geoEquirectangular)
+ * and world-atlas countries-110m.json, featuring muted sage continents on warm-white,
+ * geographical grid lines, animated dotted gold trade routes from Salem, pulsing
+ * active markers, and optional zoom/pan controls.
  */
 export function InteractiveCorridorMap({
   origin,
@@ -40,12 +45,16 @@ export function InteractiveCorridorMap({
   onSelectMarket,
 }) {
   const shouldReduceMotion = useReducedMotion();
+  const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [isPanning, setIsPanning] = useState(false);
+  const panRef = useRef({ active: false, startX: 0, startY: 0, originX: 0, originY: 0 });
 
   const { projection, countryPaths, graticulePath } = useMemo(() => {
     const proj = geoEquirectangular().fitExtent(
       [
-        [8, 12],
-        [VIEW_W - 8, VIEW_H - 12],
+        [10, 14],
+        [VIEW_W - 10, VIEW_H - 44],
       ],
       COUNTRIES_GEO
     );
@@ -60,6 +69,63 @@ export function InteractiveCorridorMap({
     };
   }, []);
 
+  const clampPan = useCallback((nx, ny, z) => {
+    const maxOffsetX = (VIEW_W * (z - 1)) / (2 * z);
+    const maxOffsetY = (VIEW_H * (z - 1)) / (2 * z);
+    return {
+      x: Math.max(-maxOffsetX, Math.min(maxOffsetX, nx)),
+      y: Math.max(-maxOffsetY, Math.min(maxOffsetY, ny)),
+    };
+  }, []);
+
+  const handleZoomIn = () => {
+    setZoom((prev) => {
+      const next = Math.min(2.4, +(prev + 0.35).toFixed(2));
+      setPan((p) => clampPan(p.x, p.y, next));
+      return next;
+    });
+  };
+
+  const handleZoomOut = () => {
+    setZoom((prev) => {
+      const next = Math.max(1, +(prev - 0.35).toFixed(2));
+      setPan((p) => (next === 1 ? { x: 0, y: 0 } : clampPan(p.x, p.y, next)));
+      return next;
+    });
+  };
+
+  const handleReset = () => {
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+  };
+
+  const handlePointerDown = (e) => {
+    if (zoom <= 1 || e.button !== 0) return;
+    panRef.current = {
+      active: true,
+      startX: e.clientX,
+      startY: e.clientY,
+      originX: pan.x,
+      originY: pan.y,
+    };
+    setIsPanning(true);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+
+  const handlePointerMove = (e) => {
+    if (!panRef.current.active) return;
+    const dx = (e.clientX - panRef.current.startX) / zoom;
+    const dy = (e.clientY - panRef.current.startY) / zoom;
+    setPan(clampPan(panRef.current.originX + dx, panRef.current.originY + dy, zoom));
+  };
+
+  const handlePointerUp = (e) => {
+    if (!panRef.current.active) return;
+    panRef.current.active = false;
+    setIsPanning(false);
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
+  };
+
   const originPt = projection([origin.lng, origin.lat]);
   const selectedPt = selectedMarket
     ? projection([selectedMarket.lng, selectedMarket.lat])
@@ -67,148 +133,232 @@ export function InteractiveCorridorMap({
   const arcPath = selectedMarket ? buildTradeArc(originPt, selectedPt) : '';
 
   return (
-    <svg
-      viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-      role="img"
-      aria-label={`World map highlighting ${selectedMarket?.name || origin.name}`}
-      className="h-full w-full select-none bg-transparent"
-      preserveAspectRatio="xMidYMid meet"
+    <motion.div
+      initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: shouldReduceMotion ? 0.01 : 0.75, ease: [0.22, 1, 0.36, 1] }}
+      className="relative w-full overflow-hidden rounded-2xl border border-borderSoft bg-ivory shadow-sm"
     >
-      {/* Subtle Equirectangular Graticule */}
-      {graticulePath && (
-        <path
-          d={graticulePath}
-          fill="none"
-          stroke="rgba(27, 67, 54, 0.08)"
-          strokeWidth="0.65"
-        />
-      )}
-
-      {/* World Continents in Muted Sage/Forest Green */}
-      <g>
-        {countryPaths.map((country) => (
-          <path
-            key={country.id}
-            d={country.d}
-            fill="#C7D4CC"
-            stroke="rgba(27, 67, 54, 0.25)"
-            strokeWidth="0.6"
-            strokeLinejoin="round"
-          />
-        ))}
-      </g>
-
-      {/* Dashed Trade Corridor Arc from Salem to Active Market */}
-      {arcPath && (
-        <path
-          d={arcPath}
-          fill="none"
-          stroke="#9B7218"
-          strokeOpacity="0.65"
-          strokeWidth="1.4"
-          strokeDasharray="4 4"
-        />
-      )}
-
-      {/* Faint Origin Dot at Salem, Tamil Nadu, India */}
-      {originPt && (
-        <g>
-          <circle
-            cx={originPt[0]}
-            cy={originPt[1]}
-            r="5.5"
-            fill="rgba(16, 40, 32, 0.14)"
-          />
-          <circle
-            cx={originPt[0]}
-            cy={originPt[1]}
-            r="2.8"
-            fill="#102820"
-            fillOpacity="0.75"
-          />
-        </g>
-      )}
-
-      {/* Non-Selected Trade Region Dots (muted & clickable) */}
-      <g>
-        {markets.map((market) => {
-          if (selectedMarket && market.id === selectedMarket.id) return null;
-          const pt = projection([market.lng, market.lat]);
-          if (!pt) return null;
-          return (
-            <circle
-              key={market.id}
-              cx={pt[0]}
-              cy={pt[1]}
-              r="3"
-              fill="rgba(27, 67, 54, 0.35)"
-              stroke="rgba(255, 255, 255, 0.85)"
-              strokeWidth="0.75"
-              className={onSelectMarket ? 'cursor-pointer hover:fill-[#9B7218]' : ''}
-              onClick={() => onSelectMarket && onSelectMarket(market)}
-            >
-              <title>{market.name}</title>
-            </circle>
-          );
-        })}
-      </g>
-
-      {/* Active Country Glowing Blinking/Pulsing Gold Marker (anchored strictly in place) */}
-      {selectedMarket && selectedPt && (
-        <g
-          key={selectedMarket.id}
-          transform={`translate(${selectedPt[0].toFixed(2)}, ${selectedPt[1].toFixed(2)})`}
+      {/* Subtle Zoom Controls */}
+      <div className="absolute top-3 right-3 z-20 flex items-center gap-1 rounded-full bg-white/90 backdrop-blur-sm border border-borderSoft p-1 shadow-sm">
+        <button
+          type="button"
+          onClick={handleZoomIn}
+          disabled={zoom >= 2.4}
+          aria-label="Zoom in map"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-deep hover:bg-mist disabled:opacity-40 transition-colors"
         >
-          {!shouldReduceMotion && (
-            <motion.circle
-              cx={0}
-              cy={0}
-              r="5.5"
+          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={handleZoomOut}
+          disabled={zoom <= 1}
+          aria-label="Zoom out map"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-deep hover:bg-mist disabled:opacity-40 transition-colors"
+        >
+          <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+        {zoom > 1 && (
+          <button
+            type="button"
+            onClick={handleReset}
+            aria-label="Reset map view"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full text-forest hover:bg-mist transition-colors"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+
+      <svg
+        viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+        role="img"
+        aria-label={`World map highlighting ${selectedMarket?.name || origin.name}`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className={`block w-full aspect-[16/9] sm:aspect-[16/10] select-none bg-[#F8FAF7] ${
+          zoom > 1 ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''
+        }`}
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <g
+          transform={`translate(${VIEW_W / 2}, ${VIEW_H / 2}) scale(${zoom}) translate(${-VIEW_W / 2 + pan.x}, ${-VIEW_H / 2 + pan.y})`}
+        >
+          {/* Subtle Geographical Grid Lines */}
+          {graticulePath && (
+            <path
+              d={graticulePath}
               fill="none"
-              stroke="#9B7218"
-              strokeWidth="1.75"
-              initial={{ scale: 1, opacity: 0.85 }}
-              animate={{ scale: 3.2, opacity: 0 }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                ease: 'easeOut',
-              }}
-              style={{
-                transformOrigin: '0px 0px',
-              }}
+              stroke="rgba(27, 67, 54, 0.085)"
+              strokeWidth={0.65 / zoom}
             />
           )}
 
-          <circle
-            cx={0}
-            cy={0}
-            r="9"
-            fill="rgba(212, 175, 55, 0.24)"
-          />
+          {/* World Countries (Muted Sage-Green + Crisp Boundaries) */}
+          <g>
+            {countryPaths.map((country) => (
+              <path
+                key={country.id}
+                d={country.d}
+                fill="#C4D3CA"
+                stroke="rgba(16, 40, 32, 0.28)"
+                strokeWidth={0.65 / zoom}
+                strokeLinejoin="round"
+              />
+            ))}
+          </g>
 
-          <motion.circle
-            cx={0}
-            cy={0}
-            r="4.8"
-            fill="#D4AF37"
-            stroke="#102820"
-            strokeWidth="1.5"
-            initial={{ opacity: 1 }}
-            animate={
-              shouldReduceMotion
-                ? { opacity: 1 }
-                : { opacity: [1, 0.4, 1] }
-            }
-            transition={
-              shouldReduceMotion
-                ? undefined
-                : { duration: 1.35, repeat: Infinity, ease: 'easeInOut' }
-            }
-          />
+          {/* Animated Dotted Gold Trade Route from Salem, India */}
+          {arcPath && (
+            <motion.path
+              key={`arc-${selectedMarket?.id || 'origin'}`}
+              d={arcPath}
+              fill="none"
+              stroke="#9B7218"
+              strokeOpacity="0.72"
+              strokeWidth={1.6 / zoom}
+              strokeDasharray="4 4"
+              initial={shouldReduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: shouldReduceMotion ? 0.01 : 0.7, ease: [0.22, 1, 0.36, 1] }}
+            />
+          )}
+
+          {/* Origin Marker: Salem, Tamil Nadu, India */}
+          {originPt && (
+            <g transform={`translate(${originPt[0].toFixed(2)}, ${originPt[1].toFixed(2)})`}>
+              <circle
+                cx={0}
+                cy={0}
+                r={6.5 / zoom}
+                fill="rgba(16, 40, 32, 0.14)"
+              />
+              <circle
+                cx={0}
+                cy={0}
+                r={3.5 / zoom}
+                fill="#102820"
+                stroke="#F0D478"
+                strokeWidth={1.2 / zoom}
+              />
+              <text
+                x={8 / zoom}
+                y={3 / zoom}
+                fontSize={8.5 / zoom}
+                fontWeight="700"
+                fill="#102820"
+                letterSpacing="0.08em"
+              >
+                INDIA
+              </text>
+            </g>
+          )}
+
+          {/* Inactive Destination Markers (Muted Gold, Clickable) */}
+          <g>
+            {markets.map((market) => {
+              if (selectedMarket && market.id === selectedMarket.id) return null;
+              const pt = projection([market.lng, market.lat]);
+              if (!pt) return null;
+              return (
+                <circle
+                  key={market.id}
+                  cx={pt[0]}
+                  cy={pt[1]}
+                  r={3.2 / zoom}
+                  fill="rgba(155, 114, 24, 0.45)"
+                  stroke="rgba(255, 255, 255, 0.9)"
+                  strokeWidth={0.8 / zoom}
+                  className={onSelectMarket ? 'cursor-pointer hover:fill-[#D4AF37]' : ''}
+                  onClick={() => onSelectMarket && onSelectMarket(market)}
+                >
+                  <title>{market.name}</title>
+                </circle>
+              );
+            })}
+          </g>
+
+          {/* Active Country Pulsing / Blinking Gold Marker (anchored strictly in place) */}
+          {selectedMarket && selectedPt && (
+            <g
+              key={selectedMarket.id}
+              transform={`translate(${selectedPt[0].toFixed(2)}, ${selectedPt[1].toFixed(2)})`}
+            >
+              {!shouldReduceMotion && (
+                <motion.circle
+                  cx={0}
+                  cy={0}
+                  r={5.5 / zoom}
+                  fill="none"
+                  stroke="#9B7218"
+                  strokeWidth={1.7 / zoom}
+                  initial={{ scale: 1, opacity: 0.85 }}
+                  animate={{ scale: 3.1, opacity: 0 }}
+                  transition={{
+                    duration: 1.5,
+                    repeat: Infinity,
+                    ease: 'easeOut',
+                  }}
+                  style={{ transformOrigin: '0px 0px' }}
+                />
+              )}
+
+              <circle
+                cx={0}
+                cy={0}
+                r={9 / zoom}
+                fill="rgba(212, 175, 55, 0.25)"
+              />
+
+              <motion.circle
+                cx={0}
+                cy={0}
+                r={4.8 / zoom}
+                fill="#D4AF37"
+                stroke="#102820"
+                strokeWidth={1.5 / zoom}
+                initial={{ opacity: 1 }}
+                animate={
+                  shouldReduceMotion
+                    ? { opacity: 1 }
+                    : { opacity: [1, 0.4, 1] }
+                }
+                transition={
+                  shouldReduceMotion
+                    ? undefined
+                    : { duration: 1.35, repeat: Infinity, ease: 'easeInOut' }
+                }
+              />
+            </g>
+          )}
         </g>
+      </svg>
+
+      {/* Clean Compact Active Corridor Bar */}
+      {selectedMarket && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-borderSoft bg-white/95 px-4 py-2.5 text-xs">
+          <div className="flex items-center gap-2 min-w-0">
+            <span
+              className="h-2 w-2 rounded-full bg-[#D4AF37] ring-2 ring-[#9B7218]/25 shrink-0"
+              aria-hidden="true"
+            />
+            <span className="font-bold text-deep truncate">
+              {selectedMarket.name}
+            </span>
+            <span className="text-muted truncate hidden sm:inline">
+              &bull; {selectedMarket.focus}
+            </span>
+          </div>
+          <span className="font-mono text-forest font-semibold whitespace-nowrap">
+            {formatCoord(selectedMarket.lat, 'N', 'S')},{' '}
+            {formatCoord(selectedMarket.lng, 'E', 'W')}
+          </span>
+        </div>
       )}
-    </svg>
+    </motion.div>
   );
 }
 
