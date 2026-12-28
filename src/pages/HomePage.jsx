@@ -127,7 +127,7 @@ export default function HomePage() {
       <ExportJourneyRail />
 
       {/* 5. Open Editorial Two-Entities Structure (Hairline-Divided Rows, Minimal Cards) */}
-      <section className="bg-ivory py-14 sm:py-20 border-b border-borderSoft">
+      <section className="bg-white py-14 sm:py-20 border-b border-borderSoft">
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 pb-6 border-b border-borderSoft">
             <Reveal className="space-y-2">

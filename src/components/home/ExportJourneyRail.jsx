@@ -1,4 +1,12 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import {
   ArrowUpRight,
   ClipboardCheck,
@@ -6,6 +14,7 @@ import {
   Ship,
   Sprout,
 } from 'lucide-react';
+import { AnimeDrawRule, Reveal } from '../layout';
 
 const WORKFLOW_STEPS = [
   {
@@ -43,75 +52,209 @@ const WORKFLOW_STEPS = [
 ];
 
 /**
- * Clean 4-stage static export workflow rail showing all shipment stages at once.
+ * Interactive 3D stage cell with gentle desktop pointer tilt, translateZ lift,
+ * cursor-following sheen, and zero opacity gating so cards are always visible.
  */
-export function ExportJourneyRail() {
-  return (
-    <section className="bg-[#F8F5EC] text-charcoal py-14 sm:py-20 border-b border-borderSoft">
-      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-12">
-          <div className="space-y-2 max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-[#10352B]">
-              How every shipment moves
-            </h2>
-            <p className="text-base sm:text-lg text-charcoal/80 leading-relaxed">
-              From Salem to the destination port, in four stages.
-            </p>
-          </div>
+function StageCard({ step, shouldReduceMotion }) {
+  const cellRef = useRef(null);
+  const innerRef = useRef(null);
+  const sheenRef = useRef(null);
+  const rafRef = useRef(0);
+  const Icon = step.icon;
 
-          <Link
-            to="/quality-logistics"
-            className="group inline-flex w-fit min-h-[44px] items-center gap-2 rounded-full bg-[#10352B] px-6 py-3 text-sm font-semibold text-white shadow-pill-green transition-colors duration-200 hover:bg-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
-          >
-            <span>Quality &amp; Logistics</span>
-            <ArrowUpRight
-              className="h-4 w-4 text-metallic transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </Link>
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handlePointerMove = (e) => {
+    if (shouldReduceMotion || e.pointerType !== 'mouse' || !cellRef.current || !innerRef.current) {
+      return;
+    }
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+
+    if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    rafRef.current = window.requestAnimationFrame(() => {
+      if (!cellRef.current || !innerRef.current) return;
+      const rect = cellRef.current.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const px = (clientX - rect.left) / rect.width;
+      const py = (clientY - rect.top) / rect.height;
+      const maxTilt = 5.5;
+      const rx = (0.5 - py) * maxTilt * 2;
+      const ry = (px - 0.5) * maxTilt * 2;
+
+      innerRef.current.style.transition = 'transform 100ms ease-out';
+      innerRef.current.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      if (sheenRef.current) {
+        sheenRef.current.style.opacity = '1';
+        sheenRef.current.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(240, 212, 120, 0.16), transparent 60%)`;
+      }
+    });
+  };
+
+  const handlePointerLeave = () => {
+    if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    if (innerRef.current) {
+      innerRef.current.style.transition = 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1)';
+      innerRef.current.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    }
+    if (sheenRef.current) {
+      sheenRef.current.style.opacity = '0';
+    }
+  };
+
+  return (
+    <div
+      ref={cellRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={shouldReduceMotion ? undefined : { perspective: '1000px' }}
+      className="group relative flex flex-col p-6 sm:p-8 bg-white transition-colors duration-200 hover:bg-mist/70 border-b sm:border-b lg:border-b-0 sm:[&:nth-child(n+3)]:border-b-0 [&:last-child]:border-b-0 sm:odd:border-r lg:border-r lg:[&:last-child]:border-r-0 border-borderSoft"
+    >
+      {!shouldReduceMotion && (
+        <div
+          ref={sheenRef}
+          aria-hidden="true"
+          style={{ opacity: 0, transition: 'opacity 240ms ease' }}
+          className="pointer-events-none absolute inset-0 z-0"
+        />
+      )}
+
+      <div
+        ref={innerRef}
+        style={
+          shouldReduceMotion
+            ? undefined
+            : {
+                transformStyle: 'preserve-3d',
+                transition: 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }
+        }
+        className="relative z-10 flex flex-1 flex-col"
+      >
+        <div
+          style={shouldReduceMotion ? undefined : { transform: 'translateZ(18px)' }}
+          className="mb-5"
+        >
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-deep text-metallic shadow-sm">
+            <Icon className="h-5 w-5" aria-hidden="true" />
+          </span>
         </div>
 
-        {/* 4-Stage Ordered Timeline Connected by a Thin Gold Line */}
-        <div className="relative">
-          {/* Desktop horizontal connecting gold line (1024px+) */}
-          <div
-            aria-hidden="true"
-            className="hidden lg:block absolute top-6 left-6 right-6 h-px bg-[#9B7218]/45"
-          />
+        <div
+          style={shouldReduceMotion ? undefined : { transform: 'translateZ(10px)' }}
+          className="space-y-2.5"
+        >
+          <h3 className="text-lg sm:text-xl font-bold text-deep leading-snug">
+            {step.title}
+          </h3>
+          <p className="text-sm sm:text-base text-muted leading-relaxed">
+            {step.description}
+          </p>
+        </div>
 
-          {/* Mobile/tablet vertical connecting gold line (<1024px) */}
-          <div
+        <div
+          style={shouldReduceMotion ? undefined : { transform: 'translateZ(10px)' }}
+          className="mt-auto pt-6"
+        >
+          <span
             aria-hidden="true"
-            className="lg:hidden absolute top-6 bottom-6 left-6 w-px bg-[#9B7218]/45"
+            className="block h-[2px] w-10 bg-gold transition-all duration-300 group-hover:w-16"
           />
+          <p className="mt-2.5 text-sm font-semibold text-gold">
+            {step.highlight}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-          <ol className="relative z-10 grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-8">
-            {WORKFLOW_STEPS.map((step) => {
-              const Icon = step.icon;
-              return (
-                <li
+/**
+ * Editorial 4-stage export workflow panel matching CommodityIndex rhythm,
+ * with bidirectional scroll-linked 3D depth and zero opacity trapping.
+ */
+export function ExportJourneyRail() {
+  const sectionRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    mass: 0.45,
+  });
+
+  const railY = useTransform(smoothProgress, [0, 0.5, 1], [14, 0, -14]);
+  const railRotateX = useTransform(smoothProgress, [0, 0.5, 1], [3.5, 0, -3.5]);
+  const railScale = useTransform(smoothProgress, [0, 0.45, 0.55, 1], [0.985, 1, 1, 0.985]);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="bg-ivory py-12 sm:py-16 border-b border-borderSoft overflow-x-clip"
+    >
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <Reveal className="space-y-2">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-sage">
+              Export Process
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-deep">
+              How Every Shipment{' '}
+              <span className="font-editorial text-[1.12em] text-forest">
+                Moves.
+              </span>
+            </h2>
+            <AnimeDrawRule className="w-20 h-1" />
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <Link
+              to="/quality-logistics"
+              className="group inline-flex min-h-[42px] items-center gap-2 rounded-full border border-forest/25 bg-mist px-5 py-2 text-sm font-semibold text-deep transition-colors duration-200 hover:bg-deep hover:text-white hover:border-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            >
+              <span>Quality &amp; Logistics</span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </Reveal>
+        </div>
+
+        {/* Single rounded-xl white panel with bidirectional scroll-linked 3D depth */}
+        <div style={shouldReduceMotion ? undefined : { perspective: '1200px' }}>
+          <motion.div
+            style={
+              shouldReduceMotion
+                ? undefined
+                : {
+                    y: railY,
+                    rotateX: railRotateX,
+                    scale: railScale,
+                    transformOrigin: '50% 50%',
+                  }
+            }
+            className="rounded-xl border border-borderSoft bg-white shadow-sm will-change-transform"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+              {WORKFLOW_STEPS.map((step) => (
+                <StageCard
                   key={step.id}
-                  className="flex flex-row lg:flex-col items-start gap-5 lg:gap-5"
-                >
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#10352B] text-metallic ring-4 ring-[#F8F5EC] shadow-sm">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-
-                  <div className="space-y-2 pt-0.5 lg:pt-0">
-                    <h3 className="text-lg sm:text-xl font-bold text-[#10352B] leading-snug">
-                      {step.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-charcoal/80 leading-relaxed">
-                      {step.description}
-                    </p>
-                    <p className="text-sm font-semibold text-[#9B7218] pt-1">
-                      {step.highlight}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+                  step={step}
+                  shouldReduceMotion={shouldReduceMotion}
+                />
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
