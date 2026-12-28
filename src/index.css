@@ -27,6 +27,8 @@
     background-color: var(--color-ivory);
     font-family: 'Montserrat', system-ui, sans-serif;
     font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -113,6 +115,27 @@
 
   .scrollbar-none::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Mobile & Tablet (< 1024px): prevent accidental double-tap zoom & iOS auto-zoom on input focus without restricting user pinch-zoom */
+@media (max-width: 1023px) {
+  a,
+  button,
+  [role='button'],
+  [role='tab'],
+  [role='option'],
+  summary,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
   }
 }
 

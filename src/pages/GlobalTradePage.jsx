@@ -649,7 +649,7 @@ export default function GlobalTradePage() {
       <section className="bg-mist py-14 sm:py-16">
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 text-center">
           <PerspectiveReveal3D rotateX={8} className="space-y-5">
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-deep">
+            <h2 className="text-[clamp(1.5rem,5.2vw,1.875rem)] md:text-[clamp(1.75rem,3.6vw,2.25rem)] lg:text-4xl font-semibold tracking-tight text-deep">
               Planning a Cross-Border Shipment?
             </h2>
             <p className="mx-auto max-w-2xl text-base sm:text-lg text-muted leading-relaxed">

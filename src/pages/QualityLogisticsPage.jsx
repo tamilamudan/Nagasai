@@ -181,7 +181,7 @@ export default function QualityLogisticsPage() {
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold mb-2">
                 SHIPPING CAPABILITY
               </p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-semibold text-deep leading-tight">
+              <h2 className="font-sans text-[clamp(1.5rem,5.2vw,1.875rem)] md:text-[clamp(1.75rem,3.6vw,2.25rem)] lg:text-4xl font-semibold text-deep leading-tight">
                 Structured Freight &amp;{' '}
                 <span className="font-editorial text-[1.12em] text-forest">
                   Trade Execution.
@@ -268,7 +268,7 @@ export default function QualityLogisticsPage() {
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold mb-2">
                 {commitmentEyebrow}
               </p>
-              <h2 className="font-sans text-3xl sm:text-4xl font-semibold text-deep leading-tight">
+              <h2 className="font-sans text-[clamp(1.5rem,5.2vw,1.875rem)] md:text-[clamp(1.75rem,3.6vw,2.25rem)] lg:text-4xl font-semibold text-deep leading-tight">
                 {commitmentHeadline}
               </h2>
               <AnimeDrawRule className="w-20 h-1 mt-3 mb-3" />
@@ -320,7 +320,7 @@ export default function QualityLogisticsPage() {
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-metallic mb-2">
                   FOOD SAFETY &amp; QUALITY STANDARDS
                 </p>
-                <h2 className="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight">
+                <h2 className="font-sans text-[clamp(1.5rem,5.2vw,1.875rem)] md:text-[clamp(1.75rem,3.6vw,2.25rem)] lg:text-4xl font-semibold text-white leading-tight">
                   Standards &amp;{' '}
                   <span className="font-editorial text-[1.12em] text-metallic">
                     Certifications.

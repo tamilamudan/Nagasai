@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
             <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Draft for Review</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+          <h1 className="text-[clamp(1.75rem,6vw,2.25rem)] md:text-[clamp(2.125rem,4.4vw,2.75rem)] lg:text-5xl font-semibold tracking-tight text-white">
             Privacy Policy
           </h1>
           <AnimeDrawRule className="w-20 h-1" color="#F0D478" />

@@ -146,7 +146,7 @@ function ChapterHeader({ chapter, compact = false }) {
             Chapter {chapter.num} &bull; {chapter.items.length}{' '}
             {chapter.items.length === 1 ? 'Commodity' : 'Commodities'}
           </p>
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-deep">
+          <h2 className="text-[clamp(1.5rem,5.2vw,1.875rem)] md:text-[clamp(1.75rem,3.6vw,2.25rem)] lg:text-4xl font-semibold tracking-tight text-deep">
             {chapter.name}
           </h2>
           <AnimeDrawRule className="w-16 h-1" />
@@ -591,7 +591,7 @@ export default function ProductsPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter rice, spices, pulses..."
                 aria-label="Filter agricultural commodities"
-                className="w-full rounded-full border border-borderSoft bg-ivory/70 pl-10 pr-9 py-2 text-sm text-charcoal placeholder:text-muted focus:border-gold focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/40"
+                className="w-full min-h-[46px] rounded-full border border-borderSoft bg-ivory/70 pl-10 pr-9 py-2 text-base lg:text-sm text-charcoal placeholder:text-muted focus:border-gold focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/40"
               />
               {searchQuery && (
                 <button

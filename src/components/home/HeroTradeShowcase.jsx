@@ -154,7 +154,7 @@ export function HeroTradeShowcase() {
             </p>
           </div>
 
-          <h1 className="text-[clamp(1.85rem,7.8vw,2.45rem)] sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] font-semibold tracking-tight leading-[1.08] text-white space-y-0.5">
+          <h1 className="text-[clamp(1.85rem,6.5vw,2.25rem)] md:text-[clamp(2.25rem,4.6vw,2.75rem)] lg:text-[3.25rem] xl:text-[3.75rem] font-semibold tracking-tight leading-[1.08] text-white space-y-0.5">
             <span className="block overflow-hidden pb-0.5">
               <span
                 data-hero-headline-line

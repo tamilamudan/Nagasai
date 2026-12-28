@@ -134,7 +134,7 @@ export default function HomePage() {
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-sage">
                 Corporate Structure
               </p>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-deep">
+              <h2 className="text-[clamp(1.5rem,5.2vw,1.875rem)] md:text-[clamp(1.75rem,3.6vw,2.25rem)] lg:text-4xl font-semibold tracking-tight leading-tight text-deep">
                 Two Entities.{' '}
                 <span className="font-editorial text-[1.12em] text-forest">
                   One Trade Vision.

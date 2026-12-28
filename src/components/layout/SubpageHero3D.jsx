@@ -122,7 +122,7 @@ export function SubpageHero3D({
             </p>
           </div>
 
-          <h1 className="text-[clamp(1.9rem,8vw,2.5rem)] sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.06] text-white [text-shadow:0_2px_18px_rgba(6,20,15,0.65)]">
+          <h1 className="text-[clamp(1.85rem,6.5vw,2.25rem)] md:text-[clamp(2.25rem,4.6vw,2.75rem)] lg:text-6xl font-semibold tracking-tight leading-[1.06] text-white [text-shadow:0_2px_18px_rgba(6,20,15,0.65)]">
             <span className="block overflow-hidden pb-0.5">
               <span
                 data-hero-headline-line
