@@ -170,15 +170,7 @@ export function Footer() {
           <p className="text-center sm:text-left">
             &copy; {currentYear} Nagasai Resources India Private Limited &amp; Nagasai Exim Corp. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-5 text-ivory/85 font-medium">
-            <Link
-              to="/privacy-policy"
-              className="hover:text-metallic transition-colors underline underline-offset-4 decoration-white/25"
-            >
-              Privacy Policy (Draft)
-            </Link>
-            <span>Salem, Tamil Nadu, India</span>
-          </div>
+          <p className="text-ivory/85 font-medium">Salem, Tamil Nadu, India</p>
         </div>
       </div>
     </footer>

@@ -1005,14 +1005,7 @@ export default function ContactUsPage() {
                     Copy Enquiry Summary
                   </span>{' '}
                   at any time to paste your formatted enquiry into your own email
-                  client.{' '}
-                  <Link
-                    to="/privacy-policy"
-                    className="font-semibold text-forest underline decoration-gold underline-offset-2 hover:text-gold"
-                  >
-                    Read Privacy Policy (Draft)
-                  </Link>
-                  .
+                  client.
                 </p>
               </div>
             </div>

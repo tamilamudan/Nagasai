@@ -7,7 +7,6 @@ import ProductsPage from './pages/ProductsPage';
 import GlobalTradePage from './pages/GlobalTradePage';
 import QualityLogisticsPage from './pages/QualityLogisticsPage';
 import ContactUsPage from './pages/ContactUsPage';
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 
 export default function App() {
   const location = useLocation();
@@ -23,7 +22,6 @@ export default function App() {
         <Route path="/global-trade" element={<GlobalTradePage />} />
         <Route path="/quality-logistics" element={<QualityLogisticsPage />} />
         <Route path="/contact" element={<ContactUsPage />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Layout>
