@@ -119,6 +119,12 @@ export function HeroTradeShowcase() {
         </motion.div>
       </div>
 
+      {/* Mobile readability dark gradient overlay (< 768px) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] md:hidden bg-gradient-to-b from-black/75 via-black/65 to-black/55"
+      />
+
       {/* Interactive Transparent 3D GLSL Wave & Gold Particle Field */}
       <Suspense fallback={null}>
         <AmbientShaderStage
@@ -236,11 +242,10 @@ export function HeroTradeShowcase() {
                   onClick={() => setActiveSlide(idx)}
                   aria-label={`Show ${slide.label} slide`}
                   aria-pressed={idx === activeSlide}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    idx === activeSlide
-                      ? 'w-6 bg-metallic'
-                      : 'w-2 bg-white/45 hover:bg-white/80'
-                  }`}
+                  className={`h-2 rounded-full transition-all duration-300 ${idx === activeSlide
+                    ? 'w-6 bg-metallic'
+                    : 'w-2 bg-white/45 hover:bg-white/80'
+                    }`}
                 />
               ))}
             </div>

@@ -70,8 +70,8 @@ export function SubpageHero3D({
         imgClassName={imageClassName}
       />
 
-      {/* Directional Deep Botanical Gradient (optional — omitted on natural dark-slate heroes) */}
-      {showOverlay && (
+      {/* Directional Deep Botanical Gradient (optional — omitted on natural dark-slate desktop heroes) */}
+      {showOverlay ? (
         <>
           <div
             aria-hidden="true"
@@ -82,6 +82,11 @@ export function SubpageHero3D({
             className="absolute inset-0 bg-gradient-to-t from-[#071812]/90 via-[#071812]/25 to-[#071812]/40"
           />
         </>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1] md:hidden bg-gradient-to-b from-black/75 via-black/65 to-black/55"
+        />
       )}
 
       {/* Seamless Transparent 3D GLSL Wave & Gold Particle Field */}
