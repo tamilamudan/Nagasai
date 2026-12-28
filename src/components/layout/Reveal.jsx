@@ -5,11 +5,11 @@ import { motion, useReducedMotion } from 'framer-motion';
  */
 export function Reveal({
   children,
-  delay = 0.14,
-  duration = 1.05,
-  y = 32,
+  delay = 0.04,
+  duration = 0.58,
+  y = 20,
   x = 0,
-  margin = '0px 0px -120px 0px',
+  margin = '0px 0px -40px 0px',
   className = '',
   as = 'div',
   ...rest

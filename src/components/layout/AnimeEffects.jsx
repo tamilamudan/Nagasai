@@ -31,56 +31,55 @@ export function useAnimeHeroTimeline(containerRef) {
       targets: root.querySelectorAll('[data-hero-line]'),
       scaleX: [0, 1],
       opacity: [0, 1],
-      duration: 650,
+      duration: 360,
     })
       .add(
         {
           targets: root.querySelectorAll('[data-hero-eyebrow]'),
-          translateY: [18, 0],
+          translateY: [12, 0],
           opacity: [0, 1],
-          duration: 600,
+          duration: 360,
         },
-        '-=460'
+        '-=240'
       )
       .add(
         {
           targets: root.querySelectorAll('[data-hero-headline-line]'),
-          translateY: ['108%', '0%'],
+          translateY: ['100%', '0%'],
           opacity: [0, 1],
-          duration: 900,
-          delay: anime.stagger(115),
+          duration: 480,
+          delay: anime.stagger(70),
         },
-        '-=420'
+        '-=240'
       )
       .add(
         {
           targets: root.querySelectorAll('[data-hero-copy]'),
-          translateY: [24, 0],
+          translateY: [16, 0],
           opacity: [0, 1],
-          duration: 750,
+          duration: 420,
         },
-        '-=560'
+        '-=300'
       )
       .add(
         {
           targets: root.querySelectorAll('[data-hero-cta]'),
-          translateY: [20, 0],
-          scale: [0.95, 1],
+          translateY: [14, 0],
+          scale: [0.96, 1],
           opacity: [0, 1],
-          duration: 700,
-          delay: anime.stagger(90),
-          easing: 'spring(1, 82, 12, 0)',
+          duration: 400,
+          delay: anime.stagger(60),
         },
-        '-=520'
+        '-=280'
       )
       .add(
         {
           targets: root.querySelectorAll('[data-hero-bar]'),
-          translateY: [14, 0],
+          translateY: [10, 0],
           opacity: [0, 1],
-          duration: 650,
+          duration: 360,
         },
-        '-=480'
+        '-=260'
       );
 
     // Subtle continuous float on the scroll indicator arrow

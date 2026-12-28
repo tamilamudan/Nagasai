@@ -41,6 +41,7 @@ const ALL_MARKETS = [
 export default function GlobalTradePage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const trackRef = useRef(null);
+  const manualLockUntilRef = useRef(0);
   const shouldReduceMotion = useReducedMotion();
   const { hash } = useLocation();
 
@@ -60,6 +61,7 @@ export default function GlobalTradePage() {
 
   useMotionValueEvent(smoothProgress, 'change', (latest) => {
     if (typeof window !== 'undefined' && window.innerWidth < 1024) return;
+    if (Date.now() < manualLockUntilRef.current) return;
     const stepped = Math.max(0, Math.min(1, (latest - 0.05) / 0.9));
     const nextIdx = Math.min(
       ALL_MARKETS.length - 1,
@@ -96,13 +98,21 @@ export default function GlobalTradePage() {
       }
     };
 
+    const clearManualLock = () => {
+      manualLockUntilRef.current = 0;
+    };
+
     updateFromScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
+    window.addEventListener('wheel', clearManualLock, { passive: true });
+    window.addEventListener('touchstart', clearManualLock, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('wheel', clearManualLock);
+      window.removeEventListener('touchstart', clearManualLock);
       if (rafId) {
         window.cancelAnimationFrame(rafId);
       }
@@ -110,6 +120,7 @@ export default function GlobalTradePage() {
   }, [rawProgress]);
 
   const scrollToMarketIndex = (idx) => {
+    manualLockUntilRef.current = Date.now() + 1500;
     setActiveIndex(idx);
     if (typeof window === 'undefined' || window.innerWidth < 1024 || !trackRef.current) {
       return;

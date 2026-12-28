@@ -174,9 +174,9 @@ export function PerspectiveReveal3D({
   children,
   className = '',
   delay = 0,
-  rotateX = 14,
-  y = 32,
-  margin = '0px 0px -120px 0px',
+  rotateX = 12,
+  y = 22,
+  margin = '0px 0px -40px 0px',
 }) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -191,8 +191,8 @@ export function PerspectiveReveal3D({
         whileInView={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 'some', margin }}
         transition={{
-          duration: 1.15,
-          delay: 0.14 + delay,
+          duration: 0.62,
+          delay: 0.04 + delay,
           ease: [0.16, 1, 0.3, 1],
         }}
         style={{ transformOrigin: '50% 100%', transformStyle: 'preserve-3d' }}
@@ -292,9 +292,9 @@ export function InteractiveTilt3D({ children, className = '', maxTilt = 5.5 }) {
 export function StaggerGroup({
   children,
   className = '',
-  stagger = 0.13,
-  delayChildren = 0.16,
-  margin = '0px 0px -120px 0px',
+  stagger = 0.07,
+  delayChildren = 0.05,
+  margin = '0px 0px -40px 0px',
   ...rest
 }) {
   const shouldReduceMotion = useReducedMotion();

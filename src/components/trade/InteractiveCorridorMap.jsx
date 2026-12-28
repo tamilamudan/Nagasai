@@ -161,14 +161,16 @@ export function InteractiveCorridorMap({
         })}
       </g>
 
-      {/* Active Country High-Contrast Blinking/Pulsing Gold Marker */}
+      {/* Active Country High-Contrast Blinking/Pulsing Gold Marker (strictly anchored in place) */}
       {selectedMarket && selectedPt && (
-        <g>
+        <g
+          key={selectedMarket.id}
+          transform={`translate(${selectedPt[0].toFixed(2)}, ${selectedPt[1].toFixed(2)})`}
+        >
           {!shouldReduceMotion && (
             <motion.circle
-              key={`pulse-${selectedMarket.id}`}
-              cx={selectedPt[0]}
-              cy={selectedPt[1]}
+              cx={0}
+              cy={0}
               r="5"
               fill="none"
               stroke="#F0D478"
@@ -176,41 +178,40 @@ export function InteractiveCorridorMap({
               initial={{ scale: 1, opacity: 0.9 }}
               animate={{ scale: 3.1, opacity: 0 }}
               transition={{
-                duration: 1.6,
+                duration: 1.5,
                 repeat: Infinity,
                 ease: 'easeOut',
               }}
               style={{
-                transformBox: 'fill-box',
-                transformOrigin: 'center',
+                transformOrigin: '0px 0px',
               }}
             />
           )}
 
           <circle
-            cx={selectedPt[0]}
-            cy={selectedPt[1]}
+            cx={0}
+            cy={0}
             r="8.5"
             fill="rgba(240, 212, 120, 0.25)"
           />
 
           <motion.circle
-            key={`dot-${selectedMarket.id}`}
-            cx={selectedPt[0]}
-            cy={selectedPt[1]}
+            cx={0}
+            cy={0}
             r="4.5"
             fill="#F0D478"
             stroke="#FAFBF8"
             strokeWidth="1.4"
+            initial={{ opacity: 1 }}
             animate={
               shouldReduceMotion
                 ? { opacity: 1 }
-                : { opacity: [1, 0.45, 1] }
+                : { opacity: [1, 0.4, 1] }
             }
             transition={
               shouldReduceMotion
                 ? undefined
-                : { duration: 1.4, repeat: Infinity, ease: 'easeInOut' }
+                : { duration: 1.35, repeat: Infinity, ease: 'easeInOut' }
             }
           />
         </g>

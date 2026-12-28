@@ -78,8 +78,11 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transform-gpu transition-all duration-300 ${
+      <motion.header
+        initial={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: shouldReduceMotion ? 0.01 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className={`fixed top-0 left-0 right-0 z-50 transform-gpu transition-colors duration-300 ${
           scrolled
             ? 'bg-white/95 backdrop-blur-md border-b border-borderSoft shadow-[0_8px_28px_-16px_rgba(16,40,32,0.16)]'
             : 'bg-white/95 backdrop-blur-md border-b border-borderSoft/70'
@@ -205,7 +208,7 @@ export function Navbar() {
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
