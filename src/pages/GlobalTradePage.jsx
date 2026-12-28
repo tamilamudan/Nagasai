@@ -9,12 +9,11 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { ArrowDownLeft, ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 import {
   PageSEO,
   AnimeDrawRule,
   AnimeMagnetic,
-  InteractiveTilt3D,
   PerspectiveReveal3D,
   SubpageHero3D,
 } from '../components/layout';
@@ -203,106 +202,22 @@ export default function GlobalTradePage() {
             className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 xl:gap-12 items-center">
-              {/* Left Column: Pinned Dynamic Market Inspection Card */}
+              {/* Left Column: Borderless Flat Interactive World Map Directly on Page */}
               <aside
-                aria-label="Selected trade corridor details"
-                className="lg:col-span-5 space-y-3"
+                aria-label="Selected trade corridor map"
+                className="lg:col-span-5"
               >
-                <InteractiveTilt3D maxTilt={4}>
-                  <div className="overflow-hidden rounded-xl bg-deep text-white shadow-card-overlap border border-gold/25">
-                    <div className="relative h-48 sm:h-52 lg:h-48 xl:h-52 overflow-hidden bg-[#0A1D16]">
-                      <InteractiveCorridorMap
-                        origin={globalTradeData.origin}
-                        markets={ALL_MARKETS}
-                        selectedMarket={selectedMarket}
-                        onSelectMarket={(market) => {
-                          const idx = ALL_MARKETS.findIndex((m) => m.id === market.id);
-                          if (idx !== -1) scrollToMarketIndex(idx);
-                        }}
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-deep/90 via-deep/40 to-transparent"
-                      />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-2 p-4 xl:p-5 text-xs uppercase tracking-[0.18em] text-metallic font-semibold">
-                        <span className="inline-flex items-center gap-2 truncate">
-                          <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                          <span>{selectedMarket.name}</span>
-                        </span>
-                        <span className="font-mono text-ivory/90 whitespace-nowrap">
-                          {formatCoordinate(selectedMarket.lat, 'N', 'S')},{' '}
-                          {formatCoordinate(selectedMarket.lng, 'E', 'W')}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="p-5 xl:p-6 space-y-4">
-                      <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-metallic mb-1">
-                          Origin &amp; Operations Hub
-                        </p>
-                        <h2 className="text-xl xl:text-2xl font-bold text-white leading-snug">
-                          {globalTradeData.origin.name}
-                        </h2>
-                        <p className="mt-1.5 text-xs xl:text-sm leading-relaxed text-ivory/95">
-                          Headquarters coordinating Indian agricultural commodity exports
-                          and international pulse &amp; spice imports.
-                        </p>
-                      </div>
-
-                      <div className="pt-3.5 border-t border-white/15" aria-live="polite">
-                        <div className="relative min-h-[82px]">
-                          <AnimatePresence initial={false}>
-                            {selectedMarket && (
-                              <motion.div
-                                key={selectedMarket.id}
-                                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, position: 'absolute', inset: 0 }}
-                                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-                                className="space-y-2"
-                              >
-                              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-metallic">
-                                {isExport ? (
-                                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                ) : (
-                                  <ArrowDownLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                                )}
-                                <span>
-                                  {isExport ? 'Export Destination' : 'Import Sourcing Region'}
-                                </span>
-                              </div>
-
-                              <div className="flex items-baseline justify-between gap-4">
-                                <h3 className="text-xl xl:text-2xl font-bold text-white">
-                                  {selectedMarket.name}
-                                </h3>
-                                <span className="text-xs font-mono text-ivory/85 whitespace-nowrap">
-                                  {formatCoordinate(selectedMarket.lat, 'N', 'S')},{' '}
-                                  {formatCoordinate(selectedMarket.lng, 'E', 'W')}
-                                </span>
-                              </div>
-
-                              <p className="text-xs xl:text-sm text-ivory/95">
-                                Trade focus:{' '}
-                                <span className="text-metallic font-semibold">
-                                  {selectedMarket.focus}
-                                </span>
-                              </p>
-                            </motion.div>
-                          )}
-                          </AnimatePresence>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </InteractiveTilt3D>
-
-                <p className="text-xs leading-relaxed text-muted">
-                  All international operations are managed from Salem, Tamil Nadu, India.
-                  Listed regions represent active export destinations and import sourcing
-                  partners rather than physical branch offices.
-                </p>
+                <div className="w-full aspect-[16/9] sm:aspect-[2/1] lg:aspect-[16/10]">
+                  <InteractiveCorridorMap
+                    origin={globalTradeData.origin}
+                    markets={ALL_MARKETS}
+                    selectedMarket={selectedMarket}
+                    onSelectMarket={(market) => {
+                      const idx = ALL_MARKETS.findIndex((m) => m.id === market.id);
+                      if (idx !== -1) scrollToMarketIndex(idx);
+                    }}
+                  />
+                </div>
               </aside>
 
               {/* Right Column: Desktop Stepped Scroll Phase Stage (Export -> Import) */}

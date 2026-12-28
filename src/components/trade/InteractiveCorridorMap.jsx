@@ -5,7 +5,7 @@ import { feature } from 'topojson-client';
 import countries110m from 'world-atlas/countries-110m.json';
 
 const VIEW_W = 720;
-const VIEW_H = 340;
+const VIEW_H = 360;
 
 const COUNTRIES_GEO = (() => {
   const collection = feature(countries110m, countries110m.objects.countries);
@@ -28,9 +28,10 @@ function buildTradeArc(from, to) {
 }
 
 /**
- * Institutional flat rectangular world map projected with d3-geo (geoEquirectangular)
- * and world-atlas countries-110m.json, featuring accurate [lon, lat] markers, a faint
- * Salem origin dot, dashed trade corridor arc, and a pulsing gold/ivory marker on the active market.
+ * Borderless, transparent-background flat rectangular world map projected with
+ * d3-geo (geoEquirectangular) and world-atlas countries-110m.json, rendering muted
+ * sage continents, a faint Salem origin dot, a dashed route arc, and an anchored
+ * blinking/pulsing gold marker at the active country's [lon, lat].
  */
 export function InteractiveCorridorMap({
   origin,
@@ -41,11 +42,10 @@ export function InteractiveCorridorMap({
   const shouldReduceMotion = useReducedMotion();
 
   const { projection, countryPaths, graticulePath } = useMemo(() => {
-    // Keep bottom ~64px clear so southern markers sit cleanly above the label/coordinates row
     const proj = geoEquirectangular().fitExtent(
       [
-        [10, 12],
-        [VIEW_W - 10, VIEW_H - 64],
+        [8, 12],
+        [VIEW_W - 8, VIEW_H - 12],
       ],
       COUNTRIES_GEO
     );
@@ -71,50 +71,42 @@ export function InteractiveCorridorMap({
       viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
       role="img"
       aria-label={`World map highlighting ${selectedMarket?.name || origin.name}`}
-      className="h-full w-full select-none bg-[#0A1D16]"
-      preserveAspectRatio="xMidYMid slice"
+      className="h-full w-full select-none bg-transparent"
+      preserveAspectRatio="xMidYMid meet"
     >
-      <defs>
-        <radialGradient id="corridor-map-glow" cx="50%" cy="42%" r="65%">
-          <stop offset="0%" stopColor="#173D2F" stopOpacity="0.65" />
-          <stop offset="100%" stopColor="#071510" stopOpacity="1" />
-        </radialGradient>
-      </defs>
-
-      <rect width={VIEW_W} height={VIEW_H} fill="url(#corridor-map-glow)" />
-
-      {/* Natural Earth Graticule */}
+      {/* Subtle Equirectangular Graticule */}
       {graticulePath && (
         <path
           d={graticulePath}
           fill="none"
-          stroke="rgba(240, 212, 120, 0.08)"
+          stroke="rgba(27, 67, 54, 0.08)"
           strokeWidth="0.65"
         />
       )}
 
-      {/* World Countries (Natural Earth 110m) */}
+      {/* World Continents in Muted Sage/Forest Green */}
       <g>
         {countryPaths.map((country) => (
           <path
             key={country.id}
             d={country.d}
-            fill="#1A4233"
-            stroke="rgba(240, 212, 120, 0.25)"
+            fill="#C7D4CC"
+            stroke="rgba(27, 67, 54, 0.25)"
             strokeWidth="0.6"
             strokeLinejoin="round"
           />
         ))}
       </g>
 
-      {/* Dashed Curved Corridor Arc from Salem to Selected Market */}
+      {/* Dashed Trade Corridor Arc from Salem to Active Market */}
       {arcPath && (
         <path
           d={arcPath}
           fill="none"
-          stroke="rgba(240, 212, 120, 0.52)"
-          strokeWidth="1.25"
-          strokeDasharray="3.5 3.5"
+          stroke="#9B7218"
+          strokeOpacity="0.65"
+          strokeWidth="1.4"
+          strokeDasharray="4 4"
         />
       )}
 
@@ -125,13 +117,13 @@ export function InteractiveCorridorMap({
             cx={originPt[0]}
             cy={originPt[1]}
             r="5.5"
-            fill="rgba(250, 251, 248, 0.14)"
+            fill="rgba(16, 40, 32, 0.14)"
           />
           <circle
             cx={originPt[0]}
             cy={originPt[1]}
-            r="2.6"
-            fill="#FAFBF8"
+            r="2.8"
+            fill="#102820"
             fillOpacity="0.75"
           />
         </g>
@@ -149,10 +141,10 @@ export function InteractiveCorridorMap({
               cx={pt[0]}
               cy={pt[1]}
               r="3"
-              fill="rgba(250, 251, 248, 0.36)"
-              stroke="rgba(10, 29, 22, 0.85)"
+              fill="rgba(27, 67, 54, 0.35)"
+              stroke="rgba(255, 255, 255, 0.85)"
               strokeWidth="0.75"
-              className={onSelectMarket ? 'cursor-pointer hover:fill-[#F0D478]' : ''}
+              className={onSelectMarket ? 'cursor-pointer hover:fill-[#9B7218]' : ''}
               onClick={() => onSelectMarket && onSelectMarket(market)}
             >
               <title>{market.name}</title>
@@ -161,7 +153,7 @@ export function InteractiveCorridorMap({
         })}
       </g>
 
-      {/* Active Country High-Contrast Blinking/Pulsing Gold Marker (strictly anchored in place) */}
+      {/* Active Country Glowing Blinking/Pulsing Gold Marker (anchored strictly in place) */}
       {selectedMarket && selectedPt && (
         <g
           key={selectedMarket.id}
@@ -171,12 +163,12 @@ export function InteractiveCorridorMap({
             <motion.circle
               cx={0}
               cy={0}
-              r="5"
+              r="5.5"
               fill="none"
-              stroke="#F0D478"
-              strokeWidth="1.6"
-              initial={{ scale: 1, opacity: 0.9 }}
-              animate={{ scale: 3.1, opacity: 0 }}
+              stroke="#9B7218"
+              strokeWidth="1.75"
+              initial={{ scale: 1, opacity: 0.85 }}
+              animate={{ scale: 3.2, opacity: 0 }}
               transition={{
                 duration: 1.5,
                 repeat: Infinity,
@@ -191,17 +183,17 @@ export function InteractiveCorridorMap({
           <circle
             cx={0}
             cy={0}
-            r="8.5"
-            fill="rgba(240, 212, 120, 0.25)"
+            r="9"
+            fill="rgba(212, 175, 55, 0.24)"
           />
 
           <motion.circle
             cx={0}
             cy={0}
-            r="4.5"
-            fill="#F0D478"
-            stroke="#FAFBF8"
-            strokeWidth="1.4"
+            r="4.8"
+            fill="#D4AF37"
+            stroke="#102820"
+            strokeWidth="1.5"
             initial={{ opacity: 1 }}
             animate={
               shouldReduceMotion
