@@ -24,7 +24,7 @@ export function Footer() {
   return (
     <footer className="relative bg-[#050D0A] text-ivory border-t-2 border-metallic/75 overflow-hidden">
       <LiquidWaveBackdrop variant="footer" className="opacity-85" />
-      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 pt-20 pb-8 lg:pt-24 lg:pb-10">
+      <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 pt-20 pb-20 sm:pb-10 lg:pt-24 lg:pb-10">
         <StaggerGroup
           stagger={0.11}
           margin="0px 0px -30px 0px"

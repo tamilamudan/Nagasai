@@ -64,7 +64,7 @@ export function BackToTopButton() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 12 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-5 right-5 lg:bottom-6 lg:right-6 z-40 inline-flex h-11 w-11 lg:h-12 lg:w-12 items-center justify-center rounded-full bg-deep text-ivory border border-gold/30 shadow-card-overlap transition-colors duration-200 hover:bg-forest hover:text-metallic focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+          className="fixed bottom-[4.25rem] right-4 lg:bottom-[4.75rem] lg:right-6 z-40 inline-flex h-11 w-11 lg:h-12 lg:w-12 items-center justify-center rounded-full bg-deep text-ivory border border-gold/30 shadow-card-overlap transition-colors duration-200 hover:bg-forest hover:text-metallic focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
         >
           <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </motion.button>

@@ -1,5 +1,6 @@
 import { useReducedMotion } from 'framer-motion';
 import { Outlet, useLocation } from 'react-router-dom';
+import { MessageCircle } from 'lucide-react';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 import { BackToTopButton, ScrollProgressBar } from './ScrollMotion';
@@ -42,6 +43,18 @@ export function Layout({ children }) {
       </main>
 
       <Footer />
+      <a
+        href="https://wa.me/919443143390?text=Hello%20Nagasai%20Resources%2C%20I%20would%20like%20to%20enquire%20about%20agricultural%20commodities."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Nagasai Resources on WhatsApp (+91 94431 43390)"
+        className="fixed bottom-4 right-4 lg:bottom-6 lg:right-6 z-40 inline-flex h-11 w-11 sm:w-auto sm:px-4 items-center justify-center gap-2 rounded-full bg-forest text-white border border-metallic/55 shadow-card-overlap transition-colors duration-200 hover:bg-deep hover:text-metallic focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+      >
+        <MessageCircle className="h-5 w-5 text-metallic shrink-0" aria-hidden="true" />
+        <span className="hidden sm:inline text-xs font-bold uppercase tracking-wider">
+          WhatsApp
+        </span>
+      </a>
       <BackToTopButton />
     </div>
   );
