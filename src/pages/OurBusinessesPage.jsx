@@ -122,19 +122,19 @@ export default function OurBusinessesPage() {
               </div>
 
               <div className="lg:col-span-7 grid grid-cols-3 divide-x divide-borderSoft border-y sm:border-y-0 border-borderSoft py-4 sm:py-0">
-                <div className="px-3 sm:px-6">
-                  <span className="block text-2xl sm:text-3xl font-extrabold text-deep tabular-nums">
+                <div className="px-2 min-[375px]:px-3 sm:px-6">
+                  <span className="block text-xl min-[375px]:text-2xl sm:text-3xl font-extrabold text-deep tabular-nums">
                     <AnimatedCounter value="2020" />
                   </span>
-                  <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                  <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-muted">
                     Founded in Salem
                   </span>
                 </div>
-                <div className="px-3 sm:px-6">
-                  <span className="block text-2xl sm:text-3xl font-extrabold text-deep tabular-nums">
+                <div className="px-2 min-[375px]:px-3 sm:px-6">
+                  <span className="block text-xl min-[375px]:text-2xl sm:text-3xl font-extrabold text-deep tabular-nums">
                     <AnimatedCounter value="2" />
                   </span>
-                  <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                  <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.08em] sm:tracking-[0.14em] text-muted">
                     Focused Entities
                   </span>
                 </div>

@@ -146,27 +146,27 @@ export function InteractiveCorridorMap({
           onClick={handleZoomIn}
           disabled={zoom >= 2.4}
           aria-label="Zoom in map"
-          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-deep hover:bg-mist disabled:opacity-40 transition-colors"
+          className="inline-flex h-9 w-9 sm:h-7 sm:w-7 items-center justify-center rounded-full text-deep hover:bg-mist disabled:opacity-40 transition-colors"
         >
-          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+          <Plus className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
         </button>
         <button
           type="button"
           onClick={handleZoomOut}
           disabled={zoom <= 1}
           aria-label="Zoom out map"
-          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-deep hover:bg-mist disabled:opacity-40 transition-colors"
+          className="inline-flex h-9 w-9 sm:h-7 sm:w-7 items-center justify-center rounded-full text-deep hover:bg-mist disabled:opacity-40 transition-colors"
         >
-          <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+          <Minus className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
         </button>
         {zoom > 1 && (
           <button
             type="button"
             onClick={handleReset}
             aria-label="Reset map view"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full text-forest hover:bg-mist transition-colors"
+            className="inline-flex h-9 w-9 sm:h-7 sm:w-7 items-center justify-center rounded-full text-forest hover:bg-mist transition-colors"
           >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <RotateCcw className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -179,7 +179,8 @@ export function InteractiveCorridorMap({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className={`block w-full aspect-[16/9] sm:aspect-[16/10] select-none bg-[#F8FAF7] ${
+        style={{ touchAction: zoom > 1 ? 'none' : 'pan-y' }}
+        className={`block w-full aspect-[16/10] sm:aspect-[16/10] select-none bg-[#F8FAF7] ${
           zoom > 1 ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') : ''
         }`}
         preserveAspectRatio="xMidYMid meet"
@@ -264,19 +265,28 @@ export function InteractiveCorridorMap({
               const pt = projection([market.lng, market.lat]);
               if (!pt) return null;
               return (
-                <circle
+                <g
                   key={market.id}
-                  cx={pt[0]}
-                  cy={pt[1]}
-                  r={3.2 / zoom}
-                  fill="rgba(155, 114, 24, 0.45)"
-                  stroke="rgba(255, 255, 255, 0.9)"
-                  strokeWidth={0.8 / zoom}
-                  className={onSelectMarket ? 'cursor-pointer hover:fill-[#D4AF37]' : ''}
+                  className={onSelectMarket ? 'cursor-pointer' : ''}
                   onClick={() => onSelectMarket && onSelectMarket(market)}
                 >
-                  <title>{market.name}</title>
-                </circle>
+                  <circle
+                    cx={pt[0]}
+                    cy={pt[1]}
+                    r={11 / zoom}
+                    fill="transparent"
+                  />
+                  <circle
+                    cx={pt[0]}
+                    cy={pt[1]}
+                    r={3.5 / zoom}
+                    fill="rgba(155, 114, 24, 0.48)"
+                    stroke="rgba(255, 255, 255, 0.9)"
+                    strokeWidth={0.8 / zoom}
+                  >
+                    <title>{market.name}</title>
+                  </circle>
+                </g>
               );
             })}
           </g>

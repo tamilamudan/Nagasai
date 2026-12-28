@@ -93,24 +93,24 @@ export function Navbar() {
             {/* Left Brand Logo */}
             <Link
               to="/"
-              className="group flex items-center gap-2.5 sm:gap-3.5 lg:gap-2.5 xl:gap-3.5 shrink-0 rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+              className="group flex items-center gap-2 sm:gap-3.5 lg:gap-2.5 xl:gap-3.5 shrink-0 rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
               aria-label="Nagasai Resources India Private Limited — Home"
             >
               <img
                 src="/logos/nagasai-resources-emblem.png"
                 alt=""
                 aria-hidden="true"
-                className="h-10 sm:h-12 lg:h-11 xl:h-14 w-auto object-contain shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
+                className="h-9 min-[375px]:h-10 sm:h-12 lg:h-11 xl:h-14 w-auto object-contain shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
               />
               <span
                 aria-hidden="true"
-                className="h-8 sm:h-10 lg:h-9 xl:h-12 w-[1.5px] bg-charcoal/80 shrink-0"
+                className="h-7 min-[375px]:h-8 sm:h-10 lg:h-9 xl:h-12 w-[1.5px] bg-charcoal/80 shrink-0"
               />
               <span className="flex flex-col justify-center leading-none">
-                <span className="text-[14px] sm:text-[17px] lg:text-[15px] xl:text-[21px] font-bold tracking-[0.04em] text-charcoal uppercase whitespace-nowrap">
+                <span className="text-[12.5px] min-[375px]:text-[14px] sm:text-[17px] lg:text-[15px] xl:text-[21px] font-bold tracking-[0.03em] sm:tracking-[0.04em] text-charcoal uppercase whitespace-nowrap">
                   Nagasai Resources
                 </span>
-                <span className="mt-1 sm:mt-1.5 text-xs sm:text-[12.5px] lg:text-xs xl:text-[14.5px] font-semibold tracking-[0.08em] text-charcoal/90 uppercase whitespace-nowrap">
+                <span className="mt-1 sm:mt-1.5 text-[11px] min-[375px]:text-xs sm:text-[12.5px] lg:text-xs xl:text-[14.5px] font-semibold tracking-[0.06em] sm:tracking-[0.08em] text-charcoal/90 uppercase whitespace-nowrap">
                   India Pvt Ltd
                 </span>
               </span>

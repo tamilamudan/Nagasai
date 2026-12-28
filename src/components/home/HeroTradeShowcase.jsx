@@ -113,7 +113,7 @@ export function HeroTradeShowcase() {
               animate={{ opacity: 1, x: 0 }}
               exit={shouldReduceMotion ? undefined : { opacity: 0, x: -20 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0 h-full w-full object-cover object-right will-change-transform"
+              className="absolute inset-0 h-full w-full object-cover object-[76%_center] md:object-right will-change-transform"
             />
           </AnimatePresence>
         </motion.div>
@@ -154,7 +154,7 @@ export function HeroTradeShowcase() {
             </p>
           </div>
 
-          <h1 className="text-[2.15rem] sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] font-semibold tracking-tight leading-[1.08] text-white space-y-0.5">
+          <h1 className="text-[clamp(1.85rem,7.8vw,2.45rem)] sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] font-semibold tracking-tight leading-[1.08] text-white space-y-0.5">
             <span className="block overflow-hidden pb-0.5">
               <span
                 data-hero-headline-line

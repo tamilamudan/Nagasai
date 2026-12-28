@@ -67,7 +67,11 @@ export function SubpageHero3D({
         speed={showOverlay ? 58 : 28}
         eager
         kenBurns={showOverlay}
-        imgClassName={imageClassName}
+        imgClassName={
+          imageClassName === 'object-right'
+            ? 'object-[75%_center] md:object-right'
+            : imageClassName
+        }
       />
 
       {/* Directional Deep Botanical Gradient (optional — omitted on natural dark-slate desktop heroes) */}
@@ -118,7 +122,7 @@ export function SubpageHero3D({
             </p>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.06] text-white [text-shadow:0_2px_18px_rgba(6,20,15,0.65)]">
+          <h1 className="text-[clamp(1.9rem,8vw,2.5rem)] sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.06] text-white [text-shadow:0_2px_18px_rgba(6,20,15,0.65)]">
             <span className="block overflow-hidden pb-0.5">
               <span
                 data-hero-headline-line

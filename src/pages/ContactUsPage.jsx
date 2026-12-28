@@ -382,7 +382,7 @@ export default function ContactUsPage() {
   };
 
   const inputBaseClass = (hasError) =>
-    `w-full rounded-xl border px-4 py-3 text-sm text-charcoal bg-white transition-colors focus:outline-none focus-visible:ring-2 ${
+    `w-full min-h-[46px] rounded-xl border px-4 py-3 text-base sm:text-sm text-charcoal bg-white transition-colors focus:outline-none focus-visible:ring-2 ${
       hasError
         ? 'border-red-700 focus-visible:ring-red-700/30 bg-red-50/30'
         : 'border-forest/20 hover:border-forest/40 focus:border-gold focus-visible:ring-gold/30'

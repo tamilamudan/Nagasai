@@ -61,12 +61,12 @@ export function Footer() {
             <h2 className="text-xs font-bold tracking-[0.16em] text-metallic uppercase mb-4">
               Explore
             </h2>
-            <ul className="space-y-2.5">
+            <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2.5">
               {EXPLORE_LINKS.map((route) => (
                 <li key={route.path}>
                   <Link
                     to={route.path}
-                    className="inline-block text-sm font-medium text-ivory/90 hover:text-metallic transition-colors"
+                    className="inline-flex min-h-[36px] sm:min-h-0 items-center text-sm font-medium text-ivory/90 hover:text-metallic transition-colors"
                   >
                     {route.label}
                   </Link>
@@ -105,7 +105,7 @@ export function Footer() {
                       <a
                         key={phone}
                         href={`tel:${phone.replace(/\s+/g, '')}`}
-                        className="flex items-center gap-2.5 text-ivory/95 hover:text-metallic transition-colors"
+                        className="flex min-h-[40px] sm:min-h-0 items-center gap-2.5 text-ivory/95 hover:text-metallic transition-colors"
                       >
                         <Phone className="h-4 w-4 text-metallic shrink-0" aria-hidden="true" />
                         <span>{phone}</span>
@@ -114,7 +114,7 @@ export function Footer() {
 
                     <a
                       href={`mailto:${entity.email}`}
-                      className="flex items-center gap-2.5 text-ivory/95 hover:text-metallic transition-colors break-all"
+                      className="flex min-h-[40px] sm:min-h-0 items-center gap-2.5 text-ivory/95 hover:text-metallic transition-colors break-all"
                     >
                       <Mail className="h-4 w-4 text-metallic shrink-0" aria-hidden="true" />
                       <span>{entity.email}</span>

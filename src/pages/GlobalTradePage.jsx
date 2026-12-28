@@ -202,7 +202,66 @@ export default function GlobalTradePage() {
             style={shouldReduceMotion ? undefined : { y: stageDriftY }}
             className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,45%)_minmax(0,1fr)] gap-8 xl:gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,45%)_minmax(0,1fr)] gap-5 lg:gap-8 xl:gap-12 items-center">
+              {/* Mobile Header & Segmented Tabs Above Map */}
+              <div className="lg:hidden space-y-3">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-sage">
+                    Global Trade Corridors
+                  </p>
+                  <h2 className="mt-1 text-2xl font-semibold text-deep">
+                    {activePhase === 'export' ? (
+                      <>
+                        Indian Agro{' '}
+                        <span className="font-editorial text-[1.12em] text-forest">
+                          Commodities.
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        Pulses &amp;{' '}
+                        <span className="font-editorial text-[1.12em] text-forest">
+                          Spices.
+                        </span>
+                      </>
+                    )}
+                  </h2>
+                </div>
+
+                <div
+                  role="tablist"
+                  aria-label="Mobile Trade Corridor Categories"
+                  className="grid grid-cols-2 p-1 rounded-full bg-ivory border border-borderSoft shadow-sm"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activePhase === 'export'}
+                    onClick={() => scrollToMarketIndex(0)}
+                    className={`min-h-[44px] rounded-full px-3 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
+                      activePhase === 'export'
+                        ? 'bg-deep text-white shadow-sm'
+                        : 'text-charcoal/75 hover:text-deep'
+                    }`}
+                  >
+                    01 Export ({EXPORT_COUNT})
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activePhase === 'import'}
+                    onClick={() => scrollToMarketIndex(EXPORT_COUNT)}
+                    className={`min-h-[44px] rounded-full px-3 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
+                      activePhase === 'import'
+                        ? 'bg-deep text-white shadow-sm'
+                        : 'text-charcoal/75 hover:text-deep'
+                    }`}
+                  >
+                    02 Import ({IMPORT_COUNT})
+                  </button>
+                </div>
+              </div>
+
               {/* Left Column (~45% desktop): Interactive World Map */}
               <aside
                 aria-label="Selected trade corridor map"
@@ -446,141 +505,138 @@ export default function GlobalTradePage() {
                   </div>
                 </div>
 
-                {/* Mobile / Tablet Fallback: Interactive Tabbed List Below Map */}
-                <div className="lg:hidden space-y-5 pt-1">
-                  {/* Mobile Segmented Pill Switcher */}
+                {/* Mobile / Tablet Fallback: Selected Country Card + Scrollable Chips + Compact List */}
+                <div className="lg:hidden space-y-4 pt-1">
+                  {/* Selected Country Information Card */}
+                  {selectedMarket && (
+                    <div className="rounded-2xl border border-borderSoft bg-ivory/80 p-4 space-y-2 shadow-sm">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] ${
+                            isExport ? 'text-gold' : 'text-forest'
+                          }`}
+                        >
+                          {isExport ? (
+                            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          ) : (
+                            <ArrowDownLeft className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+                          )}
+                          {isExport ? 'Export Destination' : 'Import Sourcing'}
+                        </span>
+                        <span className="font-mono text-xs font-semibold text-forest">
+                          {formatCoordinate(selectedMarket.lat, 'N', 'S')},{' '}
+                          {formatCoordinate(selectedMarket.lng, 'E', 'W')}
+                        </span>
+                      </div>
+                      <h3 className="text-xl font-bold text-deep leading-snug">
+                        {selectedMarket.name}
+                      </h3>
+                      <p className="text-sm text-charcoal/80">
+                        {selectedMarket.focus} &bull; Coordinated via{' '}
+                        <strong className="text-deep">Salem, Tamil Nadu</strong>
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Horizontally Scrollable Country Selector Chips */}
                   <div
-                    role="tablist"
-                    aria-label="Mobile Trade Corridor Categories"
-                    className="grid grid-cols-2 p-1 rounded-full bg-ivory border border-borderSoft shadow-sm"
+                    role="listbox"
+                    aria-label="Quick select destination"
+                    className="flex overflow-x-auto scrollbar-none gap-2 pb-1"
                   >
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={activePhase === 'export'}
-                      onClick={() => selectMarketIndex(0)}
-                      className={`min-h-[42px] rounded-full px-3 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
-                        activePhase === 'export'
-                          ? 'bg-deep text-white shadow-sm'
-                          : 'text-charcoal/75 hover:text-deep'
-                      }`}
-                    >
-                      01 Export ({EXPORT_COUNT})
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={activePhase === 'import'}
-                      onClick={() => selectMarketIndex(EXPORT_COUNT)}
-                      className={`min-h-[42px] rounded-full px-3 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
-                        activePhase === 'import'
-                          ? 'bg-deep text-white shadow-sm'
-                          : 'text-charcoal/75 hover:text-deep'
-                      }`}
-                    >
-                      02 Import ({IMPORT_COUNT})
-                    </button>
+                    {(activePhase === 'export'
+                      ? globalTradeData.exportMarkets
+                      : globalTradeData.importSourcing
+                    ).map((market, index) => {
+                      const globalIdx =
+                        activePhase === 'export' ? index : EXPORT_COUNT + index;
+                      const isSelected = activeIndex === globalIdx;
+                      return (
+                        <button
+                          key={`chip-${market.id}`}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          onClick={() => scrollToMarketIndex(globalIdx)}
+                          className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 border transition-colors ${
+                            isSelected
+                              ? 'bg-deep text-white border-deep shadow-sm'
+                              : 'bg-white text-charcoal border-borderSoft hover:border-forest/40'
+                          }`}
+                        >
+                          <span className={isSelected ? 'text-metallic' : 'text-sage'}>
+                            {String(index + 1).padStart(2, '0')}
+                          </span>
+                          <span>{market.name}</span>
+                        </button>
+                      );
+                    })}
                   </div>
 
-                  <div>
-                    <div className="pb-3 border-b border-borderSoft">
-                      <p
-                        className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] ${
-                          activePhase === 'export' ? 'text-gold' : 'text-forest'
-                        }`}
-                      >
-                        {activePhase === 'export' ? (
-                          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                        ) : (
-                          <ArrowDownLeft className="w-4 h-4 text-gold" aria-hidden="true" />
-                        )}
-                        {activePhase === 'export'
-                          ? `Export Markets (${EXPORT_COUNT})`
-                          : `Import Sourcing (${IMPORT_COUNT})`}
-                      </p>
-                      <h2 className="mt-1 text-2xl font-semibold text-deep">
-                        {activePhase === 'export' ? (
-                          <>
-                            Indian Agro{' '}
-                            <span className="font-editorial text-[1.12em] text-forest">
-                              Commodities.
-                            </span>
-                          </>
-                        ) : (
-                          <>
-                            Pulses &amp;{' '}
-                            <span className="font-editorial text-[1.12em] text-forest">
-                              Spices.
-                            </span>
-                          </>
-                        )}
-                      </h2>
-                    </div>
-
-                    <div className="divide-y divide-borderSoft border-b border-borderSoft">
-                      {(activePhase === 'export'
-                        ? globalTradeData.exportMarkets
-                        : globalTradeData.importSourcing
-                      ).map((market, index) => {
-                        const globalIdx =
-                          activePhase === 'export' ? index : EXPORT_COUNT + index;
-                        const isSelected = activeIndex === globalIdx;
-                        return (
-                          <button
-                            key={market.id}
-                            type="button"
-                            onClick={() => selectMarketIndex(globalIdx)}
-                            className={`relative w-full min-h-[56px] text-left py-3.5 px-3.5 flex items-center justify-between gap-4 transition-colors ${
-                              isSelected
-                                ? activePhase === 'export'
-                                  ? 'bg-amberSoft/70'
-                                  : 'bg-mist/85'
-                                : 'hover:bg-ivory'
-                            }`}
-                          >
-                            {isSelected && (
-                              <span
-                                aria-hidden="true"
-                                className={`absolute left-0 top-0 bottom-0 w-1 ${
-                                  activePhase === 'export' ? 'bg-gold' : 'bg-forest'
-                                }`}
-                              />
-                            )}
-                            <div className="flex items-center gap-3.5 min-w-0">
-                              <span
-                                className={`font-editorial text-xl w-7 shrink-0 ${
-                                  isSelected
-                                    ? activePhase === 'export'
-                                      ? 'text-gold'
-                                      : 'text-forest'
-                                    : 'text-sage/80'
-                                }`}
-                              >
-                                {String(index + 1).padStart(2, '0')}
-                              </span>
-                              <div className="min-w-0">
-                                <h3 className="text-base font-bold text-deep truncate">
-                                  {market.name}
-                                </h3>
-                                <p className="text-xs text-muted">{market.focus}</p>
-                              </div>
-                            </div>
+                  {/* Compact Country List */}
+                  <div className="divide-y divide-borderSoft border-y border-borderSoft">
+                    {(activePhase === 'export'
+                      ? globalTradeData.exportMarkets
+                      : globalTradeData.importSourcing
+                    ).map((market, index) => {
+                      const globalIdx =
+                        activePhase === 'export' ? index : EXPORT_COUNT + index;
+                      const isSelected = activeIndex === globalIdx;
+                      return (
+                        <button
+                          key={market.id}
+                          type="button"
+                          onClick={() => scrollToMarketIndex(globalIdx)}
+                          className={`relative w-full min-h-[56px] text-left py-3 px-3.5 flex items-center justify-between gap-4 transition-colors ${
+                            isSelected
+                              ? activePhase === 'export'
+                                ? 'bg-amberSoft/70'
+                                : 'bg-mist/85'
+                              : 'hover:bg-ivory'
+                          }`}
+                        >
+                          {isSelected && (
                             <span
-                              className={`inline-flex items-center gap-1 text-xs font-semibold shrink-0 ${
-                                isSelected ? 'text-deep' : 'text-forest'
+                              aria-hidden="true"
+                              className={`absolute left-0 top-0 bottom-0 w-1 ${
+                                activePhase === 'export' ? 'bg-gold' : 'bg-forest'
+                              }`}
+                            />
+                          )}
+                          <div className="flex items-center gap-3.5 min-w-0">
+                            <span
+                              className={`font-editorial text-xl w-7 shrink-0 ${
+                                isSelected
+                                  ? activePhase === 'export'
+                                    ? 'text-gold'
+                                    : 'text-forest'
+                                  : 'text-sage/80'
                               }`}
                             >
-                              {activePhase === 'export' ? (
-                                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                              ) : (
-                                <ArrowDownLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                              )}
-                              <span>{isSelected ? 'Selected' : 'Inspect'}</span>
+                              {String(index + 1).padStart(2, '0')}
                             </span>
-                          </button>
-                        );
-                      })}
-                    </div>
+                            <div className="min-w-0">
+                              <h3 className="text-base font-bold text-deep truncate">
+                                {market.name}
+                              </h3>
+                              <p className="text-xs text-muted">{market.focus}</p>
+                            </div>
+                          </div>
+                          <span
+                            className={`inline-flex items-center gap-1 text-xs font-semibold shrink-0 ${
+                              isSelected ? 'text-deep' : 'text-forest'
+                            }`}
+                          >
+                            {activePhase === 'export' ? (
+                              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            ) : (
+                              <ArrowDownLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                            )}
+                            <span>{isSelected ? 'Selected' : 'Inspect'}</span>
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
