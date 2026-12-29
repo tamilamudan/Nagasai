@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useInView } from 'framer-motion';
+import { useMobileRevealConfig } from './ScrollMotion';
 
 function parseCounterValue(rawValue) {
   const str = String(rawValue ?? '');
@@ -42,8 +43,16 @@ export function AnimatedCounter({ value, children, duration = 1800, className = 
   const sourceValue = value ?? children ?? '';
   const { str, tokens } = useMemo(() => parseCounterValue(sourceValue), [sourceValue]);
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.25, margin: '0px 0px -100px 0px' });
-  const shouldReduceMotion = useReducedMotion();
+  const mobileConfig = useMobileRevealConfig();
+  const isInView = useInView(
+    ref,
+    mobileConfig.isMobile
+      ? mobileConfig.viewport
+      : { once: true, amount: 0.25, margin: '0px 0px -100px 0px' }
+  );
+  const shouldReduceMotion = mobileConfig.shouldReduceMotion;
+  const effectiveDuration = mobileConfig.isMobile ? mobileConfig.durationMs : duration;
+  const effectiveDelay = mobileConfig.isMobile ? mobileConfig.delayMs : 180;
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -65,7 +74,7 @@ export function AnimatedCounter({ value, children, duration = 1800, className = 
           startTime = timestamp;
         }
         const elapsed = timestamp - startTime;
-        const linear = Math.min(elapsed / duration, 1);
+        const linear = Math.min(elapsed / effectiveDuration, 1);
         const eased = 1 - Math.pow(1 - linear, 3);
         setProgress(eased);
 
@@ -77,7 +86,7 @@ export function AnimatedCounter({ value, children, duration = 1800, className = 
       };
 
       rafId = window.requestAnimationFrame(step);
-    }, 180);
+    }, effectiveDelay);
 
     return () => {
       window.clearTimeout(timerId);
@@ -85,7 +94,7 @@ export function AnimatedCounter({ value, children, duration = 1800, className = 
         window.cancelAnimationFrame(rafId);
       }
     };
-  }, [isInView, duration, shouldReduceMotion]);
+  }, [isInView, effectiveDuration, effectiveDelay, shouldReduceMotion]);
 
   const renderedText = useMemo(() => {
     if (shouldReduceMotion || progress >= 1) {

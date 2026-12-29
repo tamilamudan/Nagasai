@@ -29,6 +29,33 @@ export function useIsMobileViewport() {
   return isMobile;
 }
 
+export const MOBILE_REVEAL_VIEWPORT = {
+  once: true,
+  amount: 'some',
+  margin: '0px 0px -20% 0px',
+};
+
+export function useMobileRevealConfig() {
+  const isMobile = useIsMobileViewport();
+  const shouldReduceMotion = useReducedMotion();
+
+  return {
+    isMobile,
+    shouldReduceMotion,
+    viewport: MOBILE_REVEAL_VIEWPORT,
+    delay: 0.15,
+    delayMs: 150,
+    duration: 0.6,
+    durationMs: 600,
+    y: 24,
+    stagger: 0.1,
+    staggerMs: 100,
+    ease: [0, 0, 0.2, 1],
+    cssEase: 'easeOutQuad',
+    rootMargin: '0px 0px -20% 0px',
+  };
+}
+
 /**
  * Refined top scroll progress hairline synchronized with vertical scroll.
  */
@@ -329,8 +356,8 @@ export function StaggerGroup({
   margin = '0px 0px -40px 0px',
   ...rest
 }) {
-  const shouldReduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
+  const { isMobile, shouldReduceMotion, viewport, delay: mobileDelay, stagger: mobileStagger } =
+    useMobileRevealConfig();
 
   if (shouldReduceMotion) {
     return (
@@ -344,13 +371,13 @@ export function StaggerGroup({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 'some', margin: isMobile ? '0px 0px -20px 0px' : margin }}
+      viewport={isMobile ? viewport : { once: true, amount: 'some', margin }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: isMobile ? 0.03 : stagger,
-            delayChildren: isMobile ? 0 : delayChildren,
+            staggerChildren: isMobile ? mobileStagger : stagger,
+            delayChildren: isMobile ? mobileDelay : delayChildren,
           },
         },
       }}
@@ -363,8 +390,8 @@ export function StaggerGroup({
 }
 
 export function StaggerItem({ children, className = '', y = 26, rotateX = 8 }) {
-  const shouldReduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
+  const { isMobile, shouldReduceMotion, duration: mobileDuration, y: mobileY, ease: mobileEase } =
+    useMobileRevealConfig();
 
   if (shouldReduceMotion) {
     return <div className={className}>{children}</div>;
@@ -374,13 +401,13 @@ export function StaggerItem({ children, className = '', y = 26, rotateX = 8 }) {
     return (
       <motion.div
         variants={{
-          hidden: { opacity: 0, y: 12 },
+          hidden: { opacity: 0, y: mobileY },
           visible: {
             opacity: 1,
             y: 0,
             transition: {
-              duration: 0.25,
-              ease: [0.22, 1, 0.36, 1],
+              duration: mobileDuration,
+              ease: mobileEase,
             },
           },
         }}

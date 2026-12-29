@@ -98,11 +98,6 @@
     display: none !important;
   }
 
-  .mob-reveal-visible {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
   .mob-experience-stat,
   .mob-experience-stat span {
     font-size: 28px !important;

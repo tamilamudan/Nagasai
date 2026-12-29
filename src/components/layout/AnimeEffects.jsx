@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import anime from 'animejs/lib/anime.es.js';
+import { useMobileRevealConfig } from './ScrollMotion';
 
 function prefersReducedMotion() {
   if (typeof window === 'undefined') return false;
@@ -109,6 +110,7 @@ export function useAnimeHeroTimeline(containerRef) {
  */
 export function AnimeDrawRule({ className = 'w-20 h-[2px]', color = '#C49A3A' }) {
   const ref = useRef(null);
+  const mobileConfig = useMobileRevealConfig();
 
   useEffect(() => {
     const svg = ref.current;
@@ -132,14 +134,17 @@ export function AnimeDrawRule({ className = 'w-20 h-[2px]', color = '#C49A3A' })
           anim = anime({
             targets: path,
             strokeDashoffset: [length, 0],
-            duration: 1350,
-            delay: 180,
-            easing: 'cubicBezier(0.16, 1, 0.3, 1)',
+            duration: mobileConfig.isMobile ? mobileConfig.durationMs : 1350,
+            delay: mobileConfig.isMobile ? mobileConfig.delayMs : 180,
+            easing: mobileConfig.isMobile ? mobileConfig.cssEase : 'cubicBezier(0.16, 1, 0.3, 1)',
           });
           observer.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -120px 0px' }
+      {
+        threshold: mobileConfig.isMobile ? 0 : 0.15,
+        rootMargin: mobileConfig.isMobile ? mobileConfig.rootMargin : '0px 0px -120px 0px',
+      }
     );
 
     observer.observe(svg);
@@ -148,7 +153,7 @@ export function AnimeDrawRule({ className = 'w-20 h-[2px]', color = '#C49A3A' })
       observer.disconnect();
       if (anim) anim.pause();
     };
-  }, []);
+  }, [mobileConfig.isMobile, mobileConfig.durationMs, mobileConfig.delayMs, mobileConfig.cssEase, mobileConfig.rootMargin]);
 
   return (
     <svg
@@ -179,6 +184,7 @@ export function AnimeStagger({
   distance = 28,
 }) {
   const ref = useRef(null);
+  const mobileConfig = useMobileRevealConfig();
 
   useEffect(() => {
     const container = ref.current;
@@ -195,9 +201,11 @@ export function AnimeStagger({
       return undefined;
     }
 
+    const effectiveDistance = mobileConfig.isMobile ? mobileConfig.y : distance;
+
     items.forEach((el) => {
       el.style.opacity = '0';
-      el.style.transform = `translateY(${distance}px)`;
+      el.style.transform = `translateY(${effectiveDistance}px)`;
       el.style.willChange = 'transform, opacity';
     });
 
@@ -207,12 +215,14 @@ export function AnimeStagger({
         if (entries.some((entry) => entry.isIntersecting)) {
           anim = anime({
             targets: items,
-            translateY: [distance, 0],
-            scale: [0.96, 1],
+            translateY: [effectiveDistance, 0],
+            ...(mobileConfig.isMobile ? {} : { scale: [0.96, 1] }),
             opacity: [0, 1],
-            duration: 1150,
-            delay: anime.stagger(staggerMs + 35, { start: 180 }),
-            easing: 'cubicBezier(0.16, 1, 0.3, 1)',
+            duration: mobileConfig.isMobile ? mobileConfig.durationMs : 1150,
+            delay: mobileConfig.isMobile
+              ? anime.stagger(mobileConfig.staggerMs, { start: mobileConfig.delayMs })
+              : anime.stagger(staggerMs + 35, { start: 180 }),
+            easing: mobileConfig.isMobile ? mobileConfig.cssEase : 'cubicBezier(0.16, 1, 0.3, 1)',
             complete: () => {
               items.forEach((el) => {
                 el.style.willChange = 'auto';
@@ -222,7 +232,10 @@ export function AnimeStagger({
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -120px 0px' }
+      {
+        threshold: mobileConfig.isMobile ? 0 : 0.1,
+        rootMargin: mobileConfig.isMobile ? mobileConfig.rootMargin : '0px 0px -120px 0px',
+      }
     );
 
     observer.observe(container);
@@ -231,7 +244,7 @@ export function AnimeStagger({
       observer.disconnect();
       if (anim) anim.pause();
     };
-  }, [staggerMs, distance]);
+  }, [staggerMs, distance, mobileConfig.isMobile, mobileConfig.y, mobileConfig.durationMs, mobileConfig.staggerMs, mobileConfig.delayMs, mobileConfig.cssEase, mobileConfig.rootMargin]);
 
   return (
     <div ref={ref} className={className}>
