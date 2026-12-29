@@ -10,10 +10,15 @@ import {
 } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 
+const getIsMobileViewport = () =>
+  typeof window !== 'undefined' && window.matchMedia
+    ? window.matchMedia('(max-width: 767.98px)').matches
+    : typeof window !== 'undefined'
+    ? window.innerWidth < 768
+    : false;
+
 function useIsMobileViewport() {
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 768 : false
-  );
+  const [isMobile, setIsMobile] = useState(getIsMobileViewport);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return undefined;
@@ -25,6 +30,14 @@ function useIsMobileViewport() {
   }, []);
 
   return isMobile;
+}
+
+function getMobileSrcSet(src) {
+  if (typeof src !== 'string' || !src.startsWith('/images/')) return undefined;
+  const dotIdx = src.lastIndexOf('.');
+  if (dotIdx === -1) return undefined;
+  const mobile640 = `${src.slice(0, dotIdx)}-640w.webp`;
+  return `${mobile640} 640w, ${src} 1200w`;
 }
 
 /**
@@ -90,10 +103,121 @@ export function BackToTopButton() {
   );
 }
 
-/**
- * Scroll-linked vertical parallax & subtle Ken Burns depth layer for banners and feature images.
- */
-export function ParallaxMedia({
+function MobileMedia({ src, alt, className = '', imgClassName = '', eager = false }) {
+  const containerRef = useRef(null);
+  const imgRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+  const [shouldLoad, setShouldLoad] = useState(Boolean(eager));
+  const [hasEntered, setHasEntered] = useState(Boolean(eager));
+  const [isDecoded, setIsDecoded] = useState(false);
+
+  // Start loading ~600px before entering the viewport (both vertically and horizontally)
+  useEffect(() => {
+    if (shouldLoad) return undefined;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShouldLoad(true);
+      return undefined;
+    }
+    const observeTarget = el.closest('.overflow-x-auto') || el;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(observeTarget);
+    return () => observer.disconnect();
+  }, [shouldLoad]);
+
+  // Trigger reveal once when the image container enters the viewport
+  useEffect(() => {
+    if (hasEntered) return undefined;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setHasEntered(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasEntered(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.01, rootMargin: '0px 0px -10px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasEntered]);
+
+  // Decode cached image immediately if already complete
+  useEffect(() => {
+    if (!shouldLoad || isDecoded) return undefined;
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {}).finally(() => setIsDecoded(true));
+      } else {
+        setIsDecoded(true);
+      }
+    }
+    return undefined;
+  }, [shouldLoad, isDecoded]);
+
+  // Safety fallback: never leave an image invisible if loading is slow or stalls
+  useEffect(() => {
+    if (!hasEntered || isDecoded) return undefined;
+    const timer = window.setTimeout(() => setIsDecoded(true), 2000);
+    return () => window.clearTimeout(timer);
+  }, [hasEntered, isDecoded]);
+
+  const handleLoadOrDecode = () => {
+    const img = imgRef.current;
+    if (img && typeof img.decode === 'function') {
+      img.decode().catch(() => {}).finally(() => setIsDecoded(true));
+    } else {
+      setIsDecoded(true);
+    }
+  };
+
+  const mobileSrcSet = getMobileSrcSet(src);
+  const showImage = shouldReduceMotion || (hasEntered && isDecoded);
+
+  return (
+    <div
+      ref={containerRef}
+      style={eager ? undefined : { backgroundColor: '#EAE4D3' }}
+      className={`absolute inset-0 overflow-hidden ${className}`}
+    >
+      <img
+        ref={imgRef}
+        src={shouldLoad ? src : undefined}
+        srcSet={shouldLoad ? mobileSrcSet : undefined}
+        sizes={mobileSrcSet ? '(max-width: 767px) 92vw, 1200px' : undefined}
+        alt={alt}
+        width={1200}
+        height={900}
+        loading={eager ? 'eager' : 'eager'}
+        decoding="async"
+        onLoad={handleLoadOrDecode}
+        onError={() => setIsDecoded(true)}
+        style={{
+          opacity: showImage ? 1 : 0,
+          transition: shouldReduceMotion
+            ? 'none'
+            : 'opacity 600ms cubic-bezier(0.22, 1, 0.36, 1)',
+        }}
+        className={`h-full w-full object-cover ${imgClassName}`}
+      />
+    </div>
+  );
+}
+
+function DesktopParallaxMedia({
   src,
   alt,
   className = '',
@@ -105,8 +229,6 @@ export function ParallaxMedia({
 }) {
   const containerRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
-  const disableMotion = shouldReduceMotion || isMobile;
   const isInView = useInView(containerRef, { margin: '100px 0px' });
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -129,7 +251,7 @@ export function ParallaxMedia({
       className={`absolute inset-0 overflow-hidden ${className}`}
     >
       <motion.div
-        style={disableMotion ? undefined : { y, scale }}
+        style={shouldReduceMotion ? undefined : { y, scale }}
         className="h-full w-full transform-gpu"
       >
         <img
@@ -138,12 +260,12 @@ export function ParallaxMedia({
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           style={
-            kenBurns && !disableMotion
+            kenBurns && !shouldReduceMotion
               ? { animationPlayState: isInView ? 'running' : 'paused' }
               : undefined
           }
           className={`h-full w-full object-cover transform-gpu ${
-            kenBurns && !disableMotion
+            kenBurns && !shouldReduceMotion
               ? kenBurnsSlow
                 ? 'animate-hero-kenburns'
                 : 'animate-banner-kenburns'
@@ -153,6 +275,17 @@ export function ParallaxMedia({
       </motion.div>
     </div>
   );
+}
+
+/**
+ * Scroll-linked vertical parallax & subtle Ken Burns depth layer for banners and feature images.
+ */
+export function ParallaxMedia(props) {
+  const isMobile = useIsMobileViewport();
+  if (isMobile) {
+    return <MobileMedia {...props} />;
+  }
+  return <DesktopParallaxMedia {...props} />;
 }
 
 /**
