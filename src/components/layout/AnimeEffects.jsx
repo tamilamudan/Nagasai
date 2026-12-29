@@ -247,7 +247,13 @@ export function AnimeMagnetic({ children, strength = 0.22, className = 'inline-b
   const ref = useRef(null);
 
   const handleMouseMove = (e) => {
-    if (prefersReducedMotion() || !ref.current) return;
+    if (
+      prefersReducedMotion() ||
+      !ref.current ||
+      window.matchMedia('(max-width: 767.98px)').matches
+    ) {
+      return;
+    }
     const rect = ref.current.getBoundingClientRect();
     const x = (e.clientX - rect.left - rect.width / 2) * strength;
     const y = (e.clientY - rect.top - rect.height / 2) * strength;

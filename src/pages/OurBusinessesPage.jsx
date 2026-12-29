@@ -24,6 +24,7 @@ import {
   StaggerGroup,
   StaggerItem,
   SubpageHero3D,
+  useIsMobileViewport,
 } from '../components/layout';
 import { entities, globalCommitmentPillars, siteInfo } from '../data/companyData';
 
@@ -63,6 +64,7 @@ const BUSINESS_ANCHORS = [
 
 export default function OurBusinessesPage() {
   const commitmentPointerRef = useRef({ x: 0, y: 0 });
+  const isMobile = useIsMobileViewport();
 
   const handlePointerMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -328,9 +330,11 @@ export default function OurBusinessesPage() {
         onPointerLeave={handlePointerLeave}
         className="mob-section relative bg-deep text-ivory py-12 sm:py-16 overflow-hidden scroll-mt-[84px]"
       >
-        <Suspense fallback={null}>
-          <AmbientShaderStage pointerRef={commitmentPointerRef} className="opacity-75" />
-        </Suspense>
+        {!isMobile && (
+          <Suspense fallback={null}>
+            <AmbientShaderStage pointerRef={commitmentPointerRef} className="opacity-75" />
+          </Suspense>
+        )}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent"

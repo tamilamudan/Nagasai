@@ -20,6 +20,7 @@ import {
   PerspectiveReveal3D,
   ScrollScale3D,
   SubpageHero3D,
+  useIsMobileViewport,
 } from '../components/layout';
 import {
   products,
@@ -620,6 +621,7 @@ function MobileSpicesCarousel({ items }) {
 export default function ProductsPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const ctaPointerRef = useRef({ x: 0, y: 0 });
+  const isMobile = useIsMobileViewport();
 
   const handleCtaPointerMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -829,9 +831,11 @@ export default function ProductsPage() {
         onPointerLeave={handleCtaPointerLeave}
         className="mob-section relative bg-deep text-ivory py-14 md:py-16 border-t border-gold/25 overflow-hidden"
       >
-        <Suspense fallback={null}>
-          <AmbientShaderStage pointerRef={ctaPointerRef} className="opacity-75" />
-        </Suspense>
+        {!isMobile && (
+          <Suspense fallback={null}>
+            <AmbientShaderStage pointerRef={ctaPointerRef} className="opacity-75" />
+          </Suspense>
+        )}
         <PerspectiveReveal3D rotateX={8} className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div className="max-w-2xl">

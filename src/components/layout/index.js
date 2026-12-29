@@ -21,6 +21,7 @@ export {
   ScrollScale3D,
   StaggerGroup,
   StaggerItem,
+  useIsMobileViewport,
 } from './ScrollMotion';
 export { ScrollToTop } from './ScrollToTop';
 export { SubpageHero3D } from './SubpageHero3D';

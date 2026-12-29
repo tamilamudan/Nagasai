@@ -10,9 +10,11 @@ import {
 } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 
-function useIsMobileViewport() {
+export function useIsMobileViewport() {
   const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+    typeof window !== 'undefined'
+      ? window.matchMedia('(max-width: 767.98px)').matches
+      : false
   );
 
   useEffect(() => {
@@ -33,13 +35,14 @@ function useIsMobileViewport() {
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const shouldReduceMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
     damping: 32,
     restDelta: 0.001,
   });
 
-  if (shouldReduceMotion) {
+  if (shouldReduceMotion || isMobile) {
     return null;
   }
 
@@ -134,6 +137,8 @@ export function ParallaxMedia({
         <img
           src={src}
           alt={alt}
+          width={800}
+          height={600}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           style={
@@ -325,6 +330,7 @@ export function StaggerGroup({
   ...rest
 }) {
   const shouldReduceMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
 
   if (shouldReduceMotion) {
     return (
@@ -338,13 +344,13 @@ export function StaggerGroup({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 'some', margin }}
+      viewport={{ once: true, amount: 'some', margin: isMobile ? '0px 0px -20px 0px' : margin }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: stagger,
-            delayChildren,
+            staggerChildren: isMobile ? 0.03 : stagger,
+            delayChildren: isMobile ? 0 : delayChildren,
           },
         },
       }}
@@ -358,9 +364,31 @@ export function StaggerGroup({
 
 export function StaggerItem({ children, className = '', y = 26, rotateX = 8 }) {
   const shouldReduceMotion = useReducedMotion();
+  const isMobile = useIsMobileViewport();
 
   if (shouldReduceMotion) {
     return <div className={className}>{children}</div>;
+  }
+
+  if (isMobile) {
+    return (
+      <motion.div
+        variants={{
+          hidden: { opacity: 0, y: 12 },
+          visible: {
+            opacity: 1,
+            y: 0,
+            transition: {
+              duration: 0.25,
+              ease: [0.22, 1, 0.36, 1],
+            },
+          },
+        }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
   }
 
   return (
