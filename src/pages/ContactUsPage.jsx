@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   ShieldCheck,
   ArrowDown,
-  Loader2,
 } from 'lucide-react';
 import {
   PageSEO,
@@ -34,7 +33,48 @@ const GENERAL_PORTFOLIO_OPTION = 'Multiple / General Portfolio';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_ALLOWED_REGEX = /^[+\d\s-]{7,20}$/;
-const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+
+const isPhoneClient = () =>
+  typeof window !== 'undefined' &&
+  (/Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(
+    navigator.userAgent
+  ) ||
+    window.matchMedia('(max-width: 767.98px)').matches);
+
+const buildGmailComposeUrl = (mailtoHref) => {
+  const [mailtoPrefix, query = ''] = mailtoHref.split('?');
+  const to = mailtoPrefix.replace(/^mailto:/i, '');
+  const params = new URLSearchParams(query);
+  const su = params.get('subject') || '';
+  const body = params.get('body') || '';
+  return `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(
+    to
+  )}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+};
+
+const openCenteredGmailPopup = (url) => {
+  if (typeof window === 'undefined') return false;
+  const width = 600;
+  const height = 650;
+  const left = Math.max(
+    0,
+    Math.round(window.screenX + (window.outerWidth - width) / 2)
+  );
+  const top = Math.max(
+    0,
+    Math.round(window.screenY + (window.outerHeight - height) / 2)
+  );
+  const win = window.open(
+    url,
+    'gmailCompose',
+    `popup,width=${width},height=${height},left=${left},top=${top}`
+  );
+  if (win) {
+    win.opener = null;
+    return true;
+  }
+  return false;
+};
 
 export default function ContactUsPage() {
   const [searchParams] = useSearchParams();
@@ -73,8 +113,6 @@ export default function ContactUsPage() {
   });
 
   const [errors, setErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState('');
   const [submittedDetails, setSubmittedDetails] = useState(null);
   const [copiedState, setCopiedState] = useState(false);
 
@@ -245,9 +283,8 @@ export default function ContactUsPage() {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (isSubmitting) return;
 
     // Honeypot spam protection: silently ignore automated bot submissions
     if (formData.botcheck) {
@@ -267,89 +304,21 @@ export default function ContactUsPage() {
     }
 
     setErrors({});
-    setSubmitError('');
-    setSubmittedDetails(null);
 
     const mailtoHref = buildMailtoHref(formData, selectedEntity);
-    const summaryText = buildSummaryText(formData, selectedEntity);
-    const accessKey = (
-      selectedEntity.id === 'nagasai-exim-corp'
-        ? import.meta.env.VITE_WEB3FORMS_EXIM_KEY ||
-          import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
-        : import.meta.env.VITE_WEB3FORMS_RESOURCES_KEY ||
-          import.meta.env.VITE_WEB3FORMS_ACCESS_KEY
-    )?.trim();
+    const gmailUrl = buildGmailComposeUrl(mailtoHref);
+    const onPhone = isPhoneClient();
 
-    if (!accessKey) {
-      setSubmitError(
-        `Online form submission is not configured yet (missing VITE_WEB3FORMS_ACCESS_KEY). You can still send your enquiry directly to ${selectedEntity.email} or copy the summary below.`
-      );
-      return;
-    }
+    setSubmittedDetails({
+      mailtoHref,
+      gmailUrl,
+      isPhone: onPhone,
+    });
 
-    setIsSubmitting(true);
-
-    try {
-      const payload = {
-        access_key: accessKey,
-        subject: `[${formData.enquiryType}] ${formData.product} — ${formData.companyName.trim()}`,
-        from_name: formData.fullName.trim(),
-        replyto: formData.email.trim(),
-        target_company: selectedEntity.name,
-        target_email: selectedEntity.email,
-        full_name: formData.fullName.trim(),
-        company_name: formData.companyName.trim(),
-        business_email: formData.email.trim(),
-        phone: formData.phone.trim(),
-        country: formData.country.trim(),
-        product: formData.product,
-        enquiry_type: formData.enquiryType,
-        message: formData.message.trim(),
-        botcheck: '',
-      };
-
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(payload),
-      });
-
-      const result = await response.json().catch(() => null);
-
-      if (!response.ok || !result?.success) {
-        throw new Error(
-          result?.message ||
-            'Unable to deliver your enquiry right now. Please try again or use the email/copy fallback below.'
-        );
-      }
-
-      setSubmittedDetails({
-        entityName: selectedEntity.name,
-        targetEmail: selectedEntity.email,
-        mailtoHref,
-        summaryText,
-      });
-
-      setFormData((prev) => ({
-        ...prev,
-        fullName: '',
-        companyName: '',
-        email: '',
-        phone: '',
-        country: '',
-        message: '',
-        botcheck: '',
-      }));
-    } catch (err) {
-      setSubmitError(
-        err?.message ||
-          'Network error while sending your enquiry. Please copy the summary or open your email client below.'
-      );
-    } finally {
-      setIsSubmitting(false);
+    if (onPhone) {
+      window.location.href = mailtoHref;
+    } else {
+      openCenteredGmailPopup(gmailUrl);
     }
   };
 
@@ -479,125 +448,41 @@ export default function ContactUsPage() {
             </div>
           </Reveal>
 
-          {/* Visual Error Banner with Mailto & Copy Fallbacks */}
-          {submitError && (
-            <div
-              role="alert"
-              className="mb-8 rounded-3xl border border-red-700/30 bg-red-50/60 p-6 sm:p-7 shadow-sm"
-            >
-              <div className="flex items-start gap-3.5">
-                <AlertCircle
-                  className="w-6 h-6 text-red-700 shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-bold text-red-900">
-                    Enquiry Could Not Be Sent Online
-                  </h3>
-                  <p className="mt-1 text-sm text-red-900/90 leading-relaxed">
-                    {submitError}
-                  </p>
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    <a
-                      href={buildMailtoHref(formData, selectedEntity)}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-forest to-deep text-white text-xs font-semibold shadow-pill-green hover:opacity-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                    >
-                      <Mail className="w-4 h-4 text-gold" aria-hidden="true" />
-                      Open Email Client
-                    </a>
-                    <button
-                      type="button"
-                      onClick={handleCopyButton}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-ivory text-forest border border-gold/60 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                    >
-                      {copiedState ? (
-                        <>
-                          <Check className="w-4 h-4" aria-hidden="true" />
-                          Copied Summary
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-4 h-4 text-gold" aria-hidden="true" />
-                          Copy Enquiry Summary
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Visual Success Confirmation Banner (shown only after API success) */}
+          {/* Visual Success Confirmation Card */}
           {submittedDetails && (
             <div
               role="status"
               aria-live="polite"
-              className="mb-8 rounded-3xl border border-forest/25 bg-ivory p-6 sm:p-7 shadow-sm"
+              className="mb-8 rounded-2xl border border-forest/25 bg-ivory p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3"
             >
-              <div className="flex items-start gap-3.5">
+              <div className="flex items-center gap-3 min-w-0">
                 <CheckCircle2
-                  className="w-6 h-6 text-forest shrink-0 mt-0.5"
+                  className="w-5 h-5 text-forest shrink-0"
                   aria-hidden="true"
                 />
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-xl font-bold text-deep">
-                    Enquiry Sent Successfully
-                  </h3>
-                  <p className="mt-1.5 text-sm text-charcoal/80 leading-relaxed">
-                    Thank you. Your trade enquiry has been submitted for{' '}
-                    <span className="font-semibold text-deep">
-                      {submittedDetails.entityName}
-                    </span>{' '}
-                    (desk:{' '}
-                    <a
-                      href={`mailto:${submittedDetails.targetEmail}`}
-                      className="font-semibold text-forest underline decoration-gold underline-offset-2"
-                    >
-                      {submittedDetails.targetEmail}
-                    </a>
-                    ).
-                  </p>
-
-                  <div className="mt-4 rounded-2xl bg-white border border-forest/15 p-4">
-                    <p className="text-xs uppercase tracking-wider text-charcoal/55 font-semibold mb-2">
-                      Generated Enquiry Summary
-                    </p>
-                    <pre className="text-xs text-charcoal/85 whitespace-pre-wrap font-sans leading-relaxed">
-                      {submittedDetails.summaryText}
-                    </pre>
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    <a
-                      href={submittedDetails.mailtoHref}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-forest to-deep text-white text-xs font-semibold shadow-pill-green hover:opacity-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                    >
-                      <Mail className="w-4 h-4 text-gold" aria-hidden="true" />
-                      Open Email Client
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        copySummaryToClipboard(submittedDetails.summaryText)
-                      }
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-ivory text-forest border border-gold/60 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                    >
-                      {copiedState ? (
-                        <>
-                          <Check className="w-4 h-4" aria-hidden="true" />
-                          Copied Summary
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-4 h-4 text-gold" aria-hidden="true" />
-                          Copy Enquiry Summary
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
+                <p className="text-sm font-medium text-deep leading-snug">
+                  Almost done! Press Send in your email to deliver your message.
+                </p>
               </div>
+              <a
+                href={
+                  submittedDetails.isPhone
+                    ? submittedDetails.mailtoHref
+                    : submittedDetails.gmailUrl
+                }
+                target={submittedDetails.isPhone ? undefined : '_blank'}
+                rel={submittedDetails.isPhone ? undefined : 'noopener noreferrer'}
+                onClick={(e) => {
+                  if (!submittedDetails.isPhone) {
+                    if (openCenteredGmailPopup(submittedDetails.gmailUrl)) {
+                      e.preventDefault();
+                    }
+                  }
+                }}
+                className="text-xs font-semibold text-forest underline decoration-gold underline-offset-4 hover:text-deep transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm"
+              >
+                Open again
+              </a>
             </div>
           )}
 
@@ -996,7 +881,7 @@ export default function ContactUsPage() {
                 <p>
                   Your enquiry details are used solely to respond to your
                   agricultural commodity trade request. When submitted, your
-                  details are transmitted via our form service to the selected{' '}
+                  details prepare an email addressed directly to the selected{' '}
                   <span className="font-semibold text-deep">
                     {selectedEntity.name}
                   </span>{' '}
@@ -1015,20 +900,10 @@ export default function ContactUsPage() {
               <AnimeMagnetic>
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-forest to-deep text-white text-sm font-semibold shadow-pill-green hover:opacity-95 disabled:opacity-65 disabled:cursor-not-allowed transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-forest to-deep text-white text-sm font-semibold shadow-pill-green hover:opacity-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 text-gold animate-spin" aria-hidden="true" />
-                      Sending Enquiry...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4 text-gold" aria-hidden="true" />
-                      Send Business Enquiry
-                    </>
-                  )}
+                  <Send className="w-4 h-4 text-gold" aria-hidden="true" />
+                  Send Business Enquiry
                 </button>
               </AnimeMagnetic>
 
