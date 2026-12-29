@@ -10,11 +10,9 @@ import {
 } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 
-export function useIsMobileViewport() {
+function useIsMobileViewport() {
   const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(max-width: 767.98px)').matches
-      : false
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
   );
 
   useEffect(() => {
@@ -35,14 +33,13 @@ export function useIsMobileViewport() {
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const shouldReduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
     damping: 32,
     restDelta: 0.001,
   });
 
-  if (shouldReduceMotion || isMobile) {
+  if (shouldReduceMotion) {
     return null;
   }
 
@@ -137,8 +134,6 @@ export function ParallaxMedia({
         <img
           src={src}
           alt={alt}
-          width={800}
-          height={600}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           style={
@@ -146,8 +141,9 @@ export function ParallaxMedia({
               ? { animationPlayState: isInView ? 'running' : 'paused' }
               : undefined
           }
-          className={`h-full w-full object-cover transform-gpu ${kenBurns && !disableMotion ? 'animate-banner-kenburns' : ''
-            } ${imgClassName}`}
+          className={`h-full w-full object-cover transform-gpu ${
+            kenBurns && !disableMotion ? 'animate-banner-kenburns' : ''
+          } ${imgClassName}`}
         />
       </motion.div>
     </div>
@@ -236,7 +232,6 @@ export function InteractiveTilt3D({ children, className = '', maxTilt = 5.5 }) {
   const ref = useRef(null);
   const cardRef = useRef(null);
   const sheenRef = useRef(null);
-  const rectRef = useRef(null);
   const rafRef = useRef(0);
   const shouldReduceMotion = useReducedMotion();
   const isMobile = useIsMobileViewport();
@@ -248,11 +243,6 @@ export function InteractiveTilt3D({ children, className = '', maxTilt = 5.5 }) {
     };
   }, []);
 
-  const handleEnter = () => {
-    if (disableTilt || !ref.current) return;
-    rectRef.current = ref.current.getBoundingClientRect();
-  };
-
   const handleMove = (e) => {
     if (disableTilt || !ref.current || !cardRef.current) return;
     const clientX = e.clientX;
@@ -260,15 +250,12 @@ export function InteractiveTilt3D({ children, className = '', maxTilt = 5.5 }) {
     if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
     rafRef.current = window.requestAnimationFrame(() => {
       if (!ref.current || !cardRef.current) return;
-      const rect = rectRef.current || ref.current.getBoundingClientRect();
-      rectRef.current = rect;
-      if (!rect.width || !rect.height) return;
+      const rect = ref.current.getBoundingClientRect();
       const px = (clientX - rect.left) / rect.width;
       const py = (clientY - rect.top) / rect.height;
       const rx = (0.5 - py) * maxTilt * 2;
       const ry = (px - 0.5) * maxTilt * 2;
 
-      cardRef.current.style.willChange = 'transform';
       cardRef.current.style.transition = 'transform 90ms ease-out';
       cardRef.current.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateZ(8px)`;
       if (sheenRef.current) {
@@ -280,11 +267,9 @@ export function InteractiveTilt3D({ children, className = '', maxTilt = 5.5 }) {
 
   const handleLeave = () => {
     if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
-    rectRef.current = null;
     if (cardRef.current) {
       cardRef.current.style.transition = 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)';
       cardRef.current.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
-      cardRef.current.style.willChange = 'auto';
     }
     if (sheenRef.current) {
       sheenRef.current.style.opacity = '0';
@@ -294,7 +279,6 @@ export function InteractiveTilt3D({ children, className = '', maxTilt = 5.5 }) {
   return (
     <div
       ref={ref}
-      onMouseEnter={handleEnter}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       style={disableTilt ? undefined : { perspective: '1100px' }}
@@ -306,9 +290,9 @@ export function InteractiveTilt3D({ children, className = '', maxTilt = 5.5 }) {
           disableTilt
             ? undefined
             : {
-              transformStyle: 'preserve-3d',
-              transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
-            }
+                transformStyle: 'preserve-3d',
+                transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }
         }
         className="relative h-full w-full transform-gpu rounded-2xl overflow-hidden"
       >
@@ -341,7 +325,6 @@ export function StaggerGroup({
   ...rest
 }) {
   const shouldReduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
 
   if (shouldReduceMotion) {
     return (
@@ -355,13 +338,13 @@ export function StaggerGroup({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 'some', margin: isMobile ? '0px 0px -20px 0px' : margin }}
+      viewport={{ once: true, amount: 'some', margin }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: isMobile ? 0.03 : stagger,
-            delayChildren: isMobile ? 0 : delayChildren,
+            staggerChildren: stagger,
+            delayChildren,
           },
         },
       }}
@@ -375,31 +358,9 @@ export function StaggerGroup({
 
 export function StaggerItem({ children, className = '', y = 26, rotateX = 8 }) {
   const shouldReduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
 
   if (shouldReduceMotion) {
     return <div className={className}>{children}</div>;
-  }
-
-  if (isMobile) {
-    return (
-      <motion.div
-        variants={{
-          hidden: { opacity: 0, y: 12 },
-          visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-              duration: 0.25,
-              ease: [0.22, 1, 0.36, 1],
-            },
-          },
-        }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    );
   }
 
   return (

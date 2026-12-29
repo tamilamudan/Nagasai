@@ -241,37 +241,26 @@ function HorizontalStickyChapter({ chapter }) {
 
   useEffect(() => {
     let rafId = 0;
-    let cachedTop = 0;
-    let cachedScrollable = 0;
-    let isDesktop = typeof window !== 'undefined' && window.innerWidth >= 1024;
-
-    const measureTrack = () => {
-      const el = trackRef.current;
-      const stickyEl = stickyRef.current;
-      if (!el || !stickyEl || typeof window === 'undefined') return;
-      isDesktop = window.innerWidth >= 1024;
-      if (!isDesktop) {
-        cachedScrollable = 0;
-        return;
-      }
-      const rect = el.getBoundingClientRect();
-      cachedTop = window.scrollY + rect.top;
-      cachedScrollable = el.offsetHeight - stickyEl.offsetHeight;
-    };
 
     const updateProgress = () => {
       rafId = 0;
-      if (!isDesktop) {
+      if (window.innerWidth < 1024) {
         rawProgress.set(0);
         return;
       }
-      if (cachedScrollable <= 0) {
+      const el = trackRef.current;
+      const stickyEl = stickyRef.current;
+      if (!el || !stickyEl) return;
+
+      const pinTop = 84;
+      const scrollable = el.offsetHeight - stickyEl.offsetHeight;
+      if (scrollable <= 0) {
         rawProgress.set(0);
         return;
       }
 
-      const pinTop = 84;
-      const clamped = Math.max(0, Math.min(1, (window.scrollY + pinTop - cachedTop) / cachedScrollable));
+      const rect = el.getBoundingClientRect();
+      const clamped = Math.max(0, Math.min(1, (pinTop - rect.top) / scrollable));
       rawProgress.set(clamped);
     };
 
@@ -281,27 +270,14 @@ function HorizontalStickyChapter({ chapter }) {
       }
     };
 
-    const handleResize = () => {
-      measureTrack();
-      scheduleUpdate();
-    };
-
-    measureTrack();
     updateProgress();
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', handleResize, { passive: true });
-
-    let ro;
-    if (typeof ResizeObserver !== 'undefined' && trackRef.current) {
-      ro = new ResizeObserver(handleResize);
-      ro.observe(trackRef.current);
-    }
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', handleResize);
-      if (ro) ro.disconnect();
+      window.removeEventListener('resize', scheduleUpdate);
     };
   }, [rawProgress, maxTranslate, chapter.items.length]);
 
@@ -699,7 +675,7 @@ export default function ProductsPage() {
         titleLight="Indian Agricultural"
         titleBold="Commodities."
         description="A focused portfolio of Indian rice selections, authentic spices, and essential agricultural commodities sourced for global wholesale, foodservice, and retail markets."
-        imageSrc="/images/hero/hero-products-commodities.webp"
+        imageSrc="/images/hero/hero-products-commodities.jpg"
         imageAlt="Golden 1121 Basmati rice, whole turmeric, dried red chillies, and pulses framed on dark charcoal slate"
         anchors={CHAPTER_ANCHORS}
         metaRight={`${products.length} Core Commodities`}

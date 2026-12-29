@@ -63,11 +63,9 @@ const BUSINESS_ANCHORS = [
 
 export default function OurBusinessesPage() {
   const commitmentPointerRef = useRef({ x: 0, y: 0 });
-  const commitmentRectRef = useRef(null);
 
   const handlePointerMove = (event) => {
-    const rect = commitmentRectRef.current || event.currentTarget.getBoundingClientRect();
-    commitmentRectRef.current = rect;
+    const rect = event.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     commitmentPointerRef.current = {
       x: ((event.clientX - rect.left) / rect.width - 0.5) * 2,
@@ -76,7 +74,6 @@ export default function OurBusinessesPage() {
   };
 
   const handlePointerLeave = () => {
-    commitmentRectRef.current = null;
     commitmentPointerRef.current = { x: 0, y: 0 };
   };
 
@@ -93,7 +90,7 @@ export default function OurBusinessesPage() {
         titleLight="One Shared Vision."
         titleBold="Two Focused Entities."
         description="Building on Nagasai Exim Corp's established agricultural commodity import and export foundation since 2020, and expanding international operations through Nagasai Resources India Private Limited."
-        imageSrc="/images/hero/hero-shipping-port.webp"
+        imageSrc="/images/hero/hero-shipping-port.jpg"
         imageAlt="Container port terminal and global agricultural commodity logistics at twilight"
         anchors={BUSINESS_ANCHORS}
         metaRight="Salem, Tamil Nadu · Est. 2020"

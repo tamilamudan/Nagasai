@@ -17,7 +17,7 @@ const INDEX_ITEMS = [
     varieties: '1121 Basmati Steam • White • Amber • Golden Grain',
     summary:
       'Cleanly milled Indian rice varieties selected for consistent grain length, cooking performance, and tailored international retail or bulk packing.',
-    image: '/images/commodities/rice-white-selection.webp',
+    image: '/images/commodities/rice-white-selection.jpg',
     alt: 'High-resolution Indian white and Basmati rice grain selection',
     to: '/products?category=rice',
   },
@@ -209,9 +209,6 @@ export function CommodityIndex() {
                       key={activeItem.id}
                       src={activeItem.image}
                       alt={activeItem.alt}
-                      width={1200}
-                      height={900}
-                      loading="lazy"
                       decoding="async"
                       initial={
                         shouldReduceMotion

@@ -132,9 +132,9 @@ export const aboutContent = {
   customerSegments: ['Wholesalers', 'Hotels', 'Caterers', 'Supermarkets'],
   images: {
     backdrop: '/images/about-salem-heartland.webp',
-    burlapStory: '/images/commodities/rice-burlap-story.webp',
+    burlapStory: '/images/commodities/rice-burlap-story.jpg',
     leadership: '/images/about-leadership-bowls.webp',
-    riceSpoon: '/images/commodities/rice-spoon.webp',
+    riceSpoon: '/images/commodities/rice-spoon.jpg',
   },
 };
 
@@ -166,7 +166,7 @@ export const products = [
     name: '1121 Basmati Steam Rice',
     category: 'Rice',
     categoryId: 'rice',
-    image: '/images/commodities/rice-basmati-1121.webp',
+    image: '/images/commodities/rice-basmati-1121.jpg',
     description:
       'Long-grain Indian Basmati steam rice selected for international wholesale, hospitality, foodservice, and retail buyers.',
     grade: '',
@@ -180,7 +180,7 @@ export const products = [
     name: 'White Rice Selection',
     category: 'Rice',
     categoryId: 'rice',
-    image: '/images/commodities/rice-white-selection.webp',
+    image: '/images/commodities/rice-white-selection.jpg',
     description:
       'Cleanly milled Indian white rice varieties sourced to meet diverse culinary and regional market preferences.',
     grade: '',
@@ -222,7 +222,7 @@ export const products = [
     name: 'White Grain Selection',
     category: 'Rice',
     categoryId: 'rice',
-    image: '/images/commodities/rice-white-grain.webp',
+    image: '/images/commodities/rice-white-grain.jpg',
     description:
       'Uniform white grain rice supplied for daily consumer retail, catering, and international distribution channels.',
     grade: '',
@@ -252,7 +252,7 @@ export const products = [
     name: 'Dried Red Chillies',
     category: 'Spices',
     categoryId: 'spices',
-    image: '/images/commodities/dried-red-chillies.webp',
+    image: '/images/commodities/dried-red-chillies.jpg',
     description:
       'Sun-dried whole Indian red chillies selected for vibrant colour and authentic heat for global food markets.',
     grade: '',
@@ -338,7 +338,7 @@ export const products = [
     name: 'Grains',
     category: 'Other Commodities',
     categoryId: 'other-commodities',
-    image: '/images/commodities/grains.webp',
+    image: '/images/commodities/grains.jpg',
     description:
       'Selected cereal and food grains sourced through verified agricultural networks for international trade.',
     grade: '',
@@ -406,7 +406,7 @@ export const globalTradeData = {
       lng: 103.8198,
       type: 'export',
       focus: 'Indian agro commodities',
-      image: '/images/markets/singapore.webp',
+      image: '/images/markets/singapore.jpg',
     },
     {
       id: 'sri-lanka-export',
@@ -415,7 +415,7 @@ export const globalTradeData = {
       lng: 80.7718,
       type: 'export',
       focus: 'Indian agro commodities',
-      image: '/images/markets/sri-lanka-export.webp',
+      image: '/images/markets/sri-lanka-export.jpg',
     },
     {
       id: 'vietnam',
@@ -433,7 +433,7 @@ export const globalTradeData = {
       lng: 55.2708,
       type: 'export',
       focus: 'Indian agro commodities',
-      image: '/images/markets/dubai-uae.webp',
+      image: '/images/markets/dubai-uae.jpg',
     },
   ],
   importSourcing: [
@@ -444,7 +444,7 @@ export const globalTradeData = {
       lng: 46.8691,
       type: 'import',
       focus: 'Pulses and spices',
-      image: '/images/markets/madagascar.webp',
+      image: '/images/markets/madagascar.jpg',
     },
     {
       id: 'canada',
@@ -453,7 +453,7 @@ export const globalTradeData = {
       lng: -106.3468,
       type: 'import',
       focus: 'Pulses and spices',
-      image: '/images/markets/canada.webp',
+      image: '/images/markets/canada.jpg',
     },
     {
       id: 'myanmar',
@@ -501,14 +501,14 @@ export const qualityLogisticsData = {
       title: 'Containerised Shipments',
       description:
         'Structured ocean freight coordination for containerised agricultural exports and imports across international trade lanes.',
-      image: '/images/logistics/container-ship.webp',
+      image: '/images/logistics/container-ship.jpg',
     },
     {
       id: 'break-bulk-capability',
       title: 'Break-Bulk Capability',
       description:
         'Dedicated break-bulk cargo capability for larger agricultural consignments and tailored maritime schedules.',
-      image: '/images/logistics/break-bulk-cargo.webp',
+      image: '/images/logistics/break-bulk-cargo.jpg',
     },
     {
       id: 'tailored-packing',

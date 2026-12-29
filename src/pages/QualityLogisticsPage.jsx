@@ -115,7 +115,7 @@ export default function QualityLogisticsPage() {
         titleLight="Scale With"
         titleBold="Certainty."
         description={shippingSummary}
-        imageSrc="/images/hero/hero-logistics-freight.webp"
+        imageSrc="/images/hero/hero-logistics-freight.jpg"
         imageAlt="Deep-sea containerised ocean freight vessel steaming across calm dark water at twilight"
         anchors={LOGISTICS_ANCHORS}
         metaRight="900–1,000 Containers / Year"

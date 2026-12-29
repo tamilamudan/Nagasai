@@ -74,29 +74,22 @@ export default function GlobalTradePage() {
 
   useEffect(() => {
     let rafId = 0;
-    let cachedTop = 0;
-    let cachedScrollable = 0;
-    let isDesktop = typeof window !== 'undefined' && window.innerWidth >= 1024;
-
-    const measure = () => {
-      const trackEl = trackRef.current;
-      if (!trackEl || typeof window === 'undefined') return;
-      isDesktop = window.innerWidth >= 1024;
-      if (!isDesktop) return;
-      const rect = trackEl.getBoundingClientRect();
-      const stickyOffset = 84;
-      cachedTop = window.scrollY + rect.top;
-      cachedScrollable = rect.height - (window.innerHeight - stickyOffset);
-    };
 
     const updateFromScroll = () => {
       rafId = 0;
-      if (!isDesktop || !Number.isFinite(cachedScrollable) || cachedScrollable <= 0) {
+      const trackEl = trackRef.current;
+      if (!trackEl || typeof window === 'undefined' || window.innerWidth < 1024) {
         return;
       }
+      const rect = trackEl.getBoundingClientRect();
       const stickyOffset = 84;
-      const raw = (window.scrollY + stickyOffset - cachedTop) / cachedScrollable;
-      rawProgress.set(Math.max(0, Math.min(1, raw)));
+      const scrollable = rect.height - (window.innerHeight - stickyOffset);
+      if (!Number.isFinite(scrollable) || scrollable <= 0) {
+        return;
+      }
+      const raw = (stickyOffset - rect.top) / scrollable;
+      const clampedProgress = Math.max(0, Math.min(1, raw));
+      rawProgress.set(clampedProgress);
     };
 
     const handleScroll = () => {
@@ -105,34 +98,21 @@ export default function GlobalTradePage() {
       }
     };
 
-    const handleResize = () => {
-      measure();
-      handleScroll();
-    };
-
     const clearManualLock = () => {
       manualLockUntilRef.current = 0;
     };
 
-    measure();
     updateFromScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     window.addEventListener('wheel', clearManualLock, { passive: true });
     window.addEventListener('touchstart', clearManualLock, { passive: true });
 
-    let ro;
-    if (typeof ResizeObserver !== 'undefined' && trackRef.current) {
-      ro = new ResizeObserver(handleResize);
-      ro.observe(trackRef.current);
-    }
-
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', handleScroll);
       window.removeEventListener('wheel', clearManualLock);
       window.removeEventListener('touchstart', clearManualLock);
-      if (ro) ro.disconnect();
       if (rafId) {
         window.cancelAnimationFrame(rafId);
       }
@@ -190,7 +170,7 @@ export default function GlobalTradePage() {
         titleLight="Across Borders."
         titleBold="Closer to Markets."
         description={globalTradeData.summary}
-        imageSrc="/images/hero/hero-global-trade.webp"
+        imageSrc="/images/hero/hero-global-trade.jpg"
         imageAlt="Brass and slate world globe, compass, and agricultural commodity sample jars framed on dark slate"
         anchors={TRADE_ANCHORS}
         metaRight="6 Export Markets · 5 Import Regions"

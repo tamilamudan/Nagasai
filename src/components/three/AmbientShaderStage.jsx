@@ -77,13 +77,9 @@ function ShaderWaveField({ pointerRef, reducedMotion }) {
   }, []);
 
   useEffect(() => {
-    const meshGeo = meshRef.current?.geometry;
-    const ptsMat = pointsRef.current?.material;
     return () => {
       shaderMaterial.dispose();
       particleGeometry.dispose();
-      if (meshGeo) meshGeo.dispose();
-      if (ptsMat) ptsMat.dispose();
     };
   }, [shaderMaterial, particleGeometry]);
 
@@ -141,15 +137,15 @@ function ShaderWaveField({ pointerRef, reducedMotion }) {
   );
 }
 
-function ShaderCanvas({ pointerRef, inView, tabVisible }) {
+function ShaderCanvas({ pointerRef, inView }) {
   const reducedMotion = usePrefersReducedMotion();
   const isMobile = useIsMobileDevice();
   const { reportContextLost } = useWebGLGuard();
 
   return (
     <Canvas
-      frameloop={inView && tabVisible && !reducedMotion ? 'always' : 'demand'}
-      dpr={isMobile ? 1 : [1, 1.5]}
+      frameloop={inView && !reducedMotion ? 'always' : 'demand'}
+      dpr={isMobile ? 1 : [1, 1.35]}
       performance={{ min: 0.5 }}
       camera={{ position: [0, 0.4, 4.8], fov: 46, near: 0.1, far: 40 }}
       gl={{
@@ -183,9 +179,6 @@ function ShaderCanvas({ pointerRef, inView, tabVisible }) {
 export function AmbientShaderStage({ pointerRef, className = '' }) {
   const stageRef = useRef(null);
   const [inView, setInView] = useState(true);
-  const [tabVisible, setTabVisible] = useState(() =>
-    typeof document !== 'undefined' ? document.visibilityState !== 'hidden' : true
-  );
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
   useEffect(() => {
@@ -202,13 +195,6 @@ export function AmbientShaderStage({ pointerRef, className = '' }) {
     return () => observer.disconnect();
   }, [isMobile]);
 
-  useEffect(() => {
-    if (isMobile || typeof document === 'undefined') return undefined;
-    const onVisibility = () => setTabVisible(document.visibilityState !== 'hidden');
-    document.addEventListener('visibilitychange', onVisibility, { passive: true });
-    return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, [isMobile]);
-
   if (isMobile) {
     return null;
   }
@@ -220,7 +206,7 @@ export function AmbientShaderStage({ pointerRef, className = '' }) {
         aria-hidden="true"
         className="mob-hero-shader absolute inset-0 pointer-events-none"
       >
-        <ShaderCanvas pointerRef={pointerRef} inView={inView} tabVisible={tabVisible} />
+        <ShaderCanvas pointerRef={pointerRef} inView={inView} />
       </div>
     </WebGLGuard>
   );

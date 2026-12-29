@@ -53,15 +53,9 @@ const LEDGER_METRICS = [
 
 export default function HomePage() {
   const ctaPointerRef = useRef({ x: 0, y: 0 });
-  const ctaRectRef = useRef(null);
-
-  const handleCtaPointerEnter = (event) => {
-    ctaRectRef.current = event.currentTarget.getBoundingClientRect();
-  };
 
   const handleCtaPointerMove = (event) => {
-    const rect = ctaRectRef.current || event.currentTarget.getBoundingClientRect();
-    ctaRectRef.current = rect;
+    const rect = event.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     ctaPointerRef.current = {
       x: ((event.clientX - rect.left) / rect.width - 0.5) * 2,
@@ -70,7 +64,6 @@ export default function HomePage() {
   };
 
   const handleCtaPointerLeave = () => {
-    ctaRectRef.current = null;
     ctaPointerRef.current = { x: 0, y: 0 };
   };
 
@@ -168,7 +161,7 @@ export default function HomePage() {
                   <InteractiveTilt3D maxTilt={5}>
                     <div className="relative aspect-[4/3] lg:aspect-[5/4] overflow-hidden rounded-lg bg-deep shadow-card-overlap">
                       <ParallaxMedia
-                        src="/images/commodities/grains.webp"
+                        src="/images/commodities/grains.jpg"
                         alt="High-resolution Indian grains and agricultural export commodities"
                         speed={26}
                       />

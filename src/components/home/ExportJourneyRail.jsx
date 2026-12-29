@@ -59,7 +59,6 @@ function StageCard({ step, shouldReduceMotion }) {
   const cellRef = useRef(null);
   const innerRef = useRef(null);
   const sheenRef = useRef(null);
-  const rectRef = useRef(null);
   const rafRef = useRef(0);
   const Icon = step.icon;
 
@@ -68,11 +67,6 @@ function StageCard({ step, shouldReduceMotion }) {
       if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
     };
   }, []);
-
-  const handlePointerEnter = (e) => {
-    if (shouldReduceMotion || e.pointerType !== 'mouse' || !cellRef.current) return;
-    rectRef.current = cellRef.current.getBoundingClientRect();
-  };
 
   const handlePointerMove = (e) => {
     if (shouldReduceMotion || e.pointerType !== 'mouse' || !cellRef.current || !innerRef.current) {
@@ -84,8 +78,7 @@ function StageCard({ step, shouldReduceMotion }) {
     if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
     rafRef.current = window.requestAnimationFrame(() => {
       if (!cellRef.current || !innerRef.current) return;
-      const rect = rectRef.current || cellRef.current.getBoundingClientRect();
-      rectRef.current = rect;
+      const rect = cellRef.current.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
 
       const px = (clientX - rect.left) / rect.width;
@@ -104,7 +97,6 @@ function StageCard({ step, shouldReduceMotion }) {
   };
 
   const handlePointerLeave = () => {
-    rectRef.current = null;
     if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
     if (innerRef.current) {
       innerRef.current.style.transition = 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1)';
@@ -118,7 +110,6 @@ function StageCard({ step, shouldReduceMotion }) {
   return (
     <div
       ref={cellRef}
-      onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={shouldReduceMotion ? undefined : { perspective: '1000px' }}

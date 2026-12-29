@@ -16,27 +16,27 @@ const AmbientShaderStage = lazy(() =>
 
 const HERO_SLIDES = [
   {
-    src: '/images/hero/hero-pulses-slate.webp',
+    src: '/images/hero/hero-pulses-slate.jpg',
     label: 'Pulses & Lentils',
     alt: 'Bowls of Indian pulses, chickpeas, mung beans, and lentils aligned on the right of dark slate',
   },
   {
-    src: '/images/hero/hero-chillies-turmeric.webp',
+    src: '/images/hero/hero-chillies-turmeric.jpg',
     label: 'Turmeric & Chillies',
     alt: 'Dried red chillies and golden turmeric aligned on the right side of dark charcoal slate',
   },
   {
-    src: '/images/hero/hero-basmati-slate.webp',
+    src: '/images/hero/hero-basmati-slate.jpg',
     label: 'Basmati Rice',
     alt: 'Indian 1121 Basmati rice spilling from burlap on the right half of matte dark stone',
   },
   {
-    src: '/images/hero/hero-spices-slate.webp',
+    src: '/images/hero/hero-spices-slate.jpg',
     label: 'Whole Spices',
     alt: 'Turmeric, peppercorns, cardamom, and cinnamon arranged on the right side of dark basalt',
   },
   {
-    src: '/images/hero/hero-shipping-port.webp',
+    src: '/images/hero/hero-shipping-port.jpg',
     label: 'Shipping & Logistics',
     alt: 'Container port cranes and export shipping containers framed on the right at twilight',
   },
@@ -50,13 +50,8 @@ const HERO_SLIDES = [
 export function HeroTradeShowcase() {
   const heroRef = useRef(null);
   const pointerRef = useRef({ x: 0, y: 0 });
-  const heroRectRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
   const [activeSlide, setActiveSlide] = useState(0);
-  const [inView, setInView] = useState(true);
-  const [tabVisible, setTabVisible] = useState(() =>
-    typeof document !== 'undefined' ? document.visibilityState !== 'hidden' : true
-  );
   useAnimeHeroTimeline(heroRef);
 
   const { scrollYProgress } = useScroll({
@@ -67,44 +62,22 @@ export function HeroTradeShowcase() {
   const bgY = useTransform(scrollYProgress, [0, 1], [-18, 36]);
 
   useEffect(() => {
-    const el = heroRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => setInView(entries.some((entry) => entry.isIntersecting)),
-      { rootMargin: '120px 0px' }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    HERO_SLIDES.forEach(({ src }) => {
+      const img = new window.Image();
+      img.src = src;
+    });
   }, []);
 
   useEffect(() => {
-    if (typeof document === 'undefined') return undefined;
-    const onVisibility = () => setTabVisible(document.visibilityState !== 'hidden');
-    document.addEventListener('visibilitychange', onVisibility, { passive: true });
-    return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, []);
-
-  useEffect(() => {
-    const nextIdx = (activeSlide + 1) % HERO_SLIDES.length;
-    const img = new window.Image();
-    img.src = HERO_SLIDES[nextIdx].src;
-  }, [activeSlide]);
-
-  useEffect(() => {
-    if (shouldReduceMotion || !inView || !tabVisible) return undefined;
+    if (shouldReduceMotion) return undefined;
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 2500);
     return () => window.clearInterval(timer);
-  }, [shouldReduceMotion, inView, tabVisible, activeSlide]);
-
-  const handlePointerEnter = (event) => {
-    heroRectRef.current = event.currentTarget.getBoundingClientRect();
-  };
+  }, [shouldReduceMotion, activeSlide]);
 
   const handlePointerMove = (event) => {
-    const rect = heroRectRef.current || event.currentTarget.getBoundingClientRect();
-    heroRectRef.current = rect;
+    const rect = event.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     pointerRef.current = {
       x: ((event.clientX - rect.left) / rect.width - 0.5) * 2,
@@ -113,14 +86,12 @@ export function HeroTradeShowcase() {
   };
 
   const handlePointerLeave = () => {
-    heroRectRef.current = null;
     pointerRef.current = { x: 0, y: 0 };
   };
 
   return (
     <section
       ref={heroRef}
-      onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className="relative min-h-[calc(100svh-16px)] lg:min-h-[680px] flex flex-col justify-between bg-[#141918] text-white pt-[70px] sm:pt-[76px] lg:pt-[84px] overflow-hidden"
