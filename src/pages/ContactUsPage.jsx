@@ -217,7 +217,7 @@ export default function ContactUsPage() {
     const encodedSubject = encodeURIComponent(subject);
     const encodedBody = encodeURIComponent(body);
     const mailtoHref = `mailto:${targetEntity.email}?subject=${encodedSubject}&body=${encodedBody}`;
-    const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    const gmailHref = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(
       targetEntity.email
     )}&su=${encodedSubject}&body=${encodedBody}`;
 
@@ -282,9 +282,25 @@ export default function ContactUsPage() {
     if (isPhone) {
       window.location.href = mailtoHref;
     } else {
-      const opened = window.open(gmailHref, '_blank', 'noopener,noreferrer');
-      if (!opened || opened.closed || typeof opened.closed === 'undefined') {
+      const width = 600;
+      const height = 650;
+      const left = Math.max(
+        0,
+        Math.round(window.screenX + (window.outerWidth - width) / 2)
+      );
+      const top = Math.max(
+        0,
+        Math.round(window.screenY + (window.outerHeight - height) / 2)
+      );
+      const win = window.open(
+        gmailHref,
+        'gmailCompose',
+        `popup,width=${width},height=${height},left=${left},top=${top}`
+      );
+      if (!win || win.closed || typeof win.closed === 'undefined') {
         popupBlocked = true;
+      } else {
+        win.opener = null;
       }
     }
 
