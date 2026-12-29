@@ -30,6 +30,7 @@ export function SubpageHero3D({
 }) {
   const heroRef = useRef(null);
   const pointerRef = useRef({ x: 0, y: 0 });
+  const rectRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
   useAnimeHeroTimeline(heroRef);
 
@@ -40,8 +41,13 @@ export function SubpageHero3D({
   const contentY = useTransform(scrollYProgress, [0, 1], [0, 44]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.2]);
 
+  const handlePointerEnter = (event) => {
+    rectRef.current = event.currentTarget.getBoundingClientRect();
+  };
+
   const handlePointerMove = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect();
+    const rect = rectRef.current || event.currentTarget.getBoundingClientRect();
+    rectRef.current = rect;
     if (!rect.width || !rect.height) return;
     pointerRef.current = {
       x: ((event.clientX - rect.left) / rect.width - 0.5) * 2,
@@ -50,12 +56,14 @@ export function SubpageHero3D({
   };
 
   const handlePointerLeave = () => {
+    rectRef.current = null;
     pointerRef.current = { x: 0, y: 0 };
   };
 
   return (
     <section
       ref={heroRef}
+      onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className={`relative ${bgClassName} text-white pt-[70px] sm:pt-[76px] lg:pt-[84px] overflow-hidden`}

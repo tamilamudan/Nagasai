@@ -56,10 +56,12 @@ const ABOUT_ANCHORS = [
 
 export default function AboutUsPage() {
   const missionPointerRef = useRef({ x: 0, y: 0 });
+  const missionRectRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
   const handleMissionPointerMove = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect();
+    const rect = missionRectRef.current || event.currentTarget.getBoundingClientRect();
+    missionRectRef.current = rect;
     if (!rect.width || !rect.height) return;
     missionPointerRef.current = {
       x: ((event.clientX - rect.left) / rect.width - 0.5) * 2,
@@ -68,6 +70,7 @@ export default function AboutUsPage() {
   };
 
   const handleMissionPointerLeave = () => {
+    missionRectRef.current = null;
     missionPointerRef.current = { x: 0, y: 0 };
   };
 
@@ -84,7 +87,7 @@ export default function AboutUsPage() {
         titleLight="Rooted in India."
         titleBold="Built for the World."
         description={aboutContent.lead}
-        imageSrc="/images/hero/hero-about-heritage.jpg"
+        imageSrc="/images/hero/hero-about-heritage.webp"
         imageAlt="Indian golden paddy stalks, burlap sacks of Basmati rice, and brass scoop framed on dark slate"
         anchors={ABOUT_ANCHORS}
         metaRight="Est. 2020 · 27 Years Expertise"

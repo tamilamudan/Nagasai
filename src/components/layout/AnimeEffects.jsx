@@ -245,10 +245,18 @@ export function AnimeStagger({
  */
 export function AnimeMagnetic({ children, strength = 0.22, className = 'inline-block' }) {
   const ref = useRef(null);
+  const rectRef = useRef(null);
+
+  const handleMouseEnter = () => {
+    if (prefersReducedMotion() || !ref.current) return;
+    rectRef.current = ref.current.getBoundingClientRect();
+  };
 
   const handleMouseMove = (e) => {
     if (prefersReducedMotion() || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
+    const rect = rectRef.current || ref.current.getBoundingClientRect();
+    rectRef.current = rect;
+    if (!rect.width || !rect.height) return;
     const x = (e.clientX - rect.left - rect.width / 2) * strength;
     const y = (e.clientY - rect.top - rect.height / 2) * strength;
 
@@ -263,6 +271,7 @@ export function AnimeMagnetic({ children, strength = 0.22, className = 'inline-b
   };
 
   const handleMouseLeave = () => {
+    rectRef.current = null;
     if (prefersReducedMotion() || !ref.current) return;
     anime.remove(ref.current);
     anime({
@@ -277,9 +286,10 @@ export function AnimeMagnetic({ children, strength = 0.22, className = 'inline-b
   return (
     <div
       ref={ref}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`will-change-transform ${className}`}
+      className={className}
     >
       {children}
     </div>
@@ -292,6 +302,9 @@ export function AnimeMagnetic({ children, strength = 0.22, className = 'inline-b
 export function AnimeTicker({ items, className = '' }) {
   const containerRef = useRef(null);
   const [inView, setInView] = useState(true);
+  const [tabVisible, setTabVisible] = useState(() =>
+    typeof document !== 'undefined' ? document.visibilityState !== 'hidden' : true
+  );
 
   useEffect(() => {
     const el = containerRef.current;
@@ -306,6 +319,13 @@ export function AnimeTicker({ items, className = '' }) {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const onVisibility = () => setTabVisible(document.visibilityState !== 'hidden');
+    document.addEventListener('visibilitychange', onVisibility, { passive: true });
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
+
   const repeated = [...items, ...items];
 
   return (
@@ -315,7 +335,7 @@ export function AnimeTicker({ items, className = '' }) {
       aria-hidden="true"
     >
       <div
-        style={{ animationPlayState: inView ? 'running' : 'paused' }}
+        style={{ animationPlayState: inView && tabVisible ? 'running' : 'paused' }}
         className="inline-flex items-center gap-10 animate-ticker-marquee transform-gpu"
       >
         {repeated.map((label, idx) => (

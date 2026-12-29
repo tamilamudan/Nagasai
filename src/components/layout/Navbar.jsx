@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Mail, Menu, Phone, X } from 'lucide-react';
+import { preloadRoute } from '../../App';
 import { entities, siteInfo } from '../../data/companyData';
 
 const CENTER_NAV_ITEMS = [
@@ -132,6 +133,8 @@ export function Navbar() {
                     key={item.path}
                     to={item.path}
                     end={item.path === '/'}
+                    onMouseEnter={() => preloadRoute(item.path)}
+                    onFocus={() => preloadRoute(item.path)}
                     className={`group relative py-2 whitespace-nowrap text-xs xl:text-sm font-semibold tracking-[0.02em] transition-colors duration-[250ms] ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 rounded-sm ${
                       isActive
                         ? 'text-deep'
@@ -170,6 +173,8 @@ export function Navbar() {
             <div className="hidden lg:flex items-center shrink-0">
               <Link
                 to="/contact"
+                onMouseEnter={() => preloadRoute('/contact')}
+                onFocus={() => preloadRoute('/contact')}
                 className={`group inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 xl:px-6 py-2.5 text-xs xl:text-sm font-semibold transform-gpu transition-all duration-[250ms] ease-out shadow-pill-green hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
                   pathname === '/contact'
                     ? 'bg-gold text-deep'
@@ -278,6 +283,8 @@ export function Navbar() {
                       key={item.path}
                       to={item.path}
                       end={item.path === '/'}
+                      onTouchStart={() => preloadRoute(item.path)}
+                      onFocus={() => preloadRoute(item.path)}
                       onClick={() => setMobileOpen(false)}
                       className={({ isActive }) =>
                         `flex items-center justify-between py-4 px-4 rounded-xl text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${

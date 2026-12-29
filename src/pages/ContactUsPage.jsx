@@ -349,7 +349,7 @@ export default function ContactUsPage() {
         titleLight="Let's Trade."
         titleBold="Let's Grow."
         description="Delivering India's finest to the world, with expertise, integrity and care."
-        imageSrc="/images/commodities/rice-spoon.jpg"
+        imageSrc="/images/commodities/rice-spoon.webp"
         imageAlt="Indian rice selection and export trade desk"
         anchors={[
           { href: '#enquiry-form', label: 'Send Trade Enquiry' },
