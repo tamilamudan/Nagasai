@@ -75,7 +75,7 @@ export default function AboutUsPage() {
     <>
       <PageSEO
         title="About Us | Nagasai Resources India Private Limited"
-        description="Established in 2020 in Salem, Tamil Nadu, India, Nagasai Exim Corp and Nagasai Resources India Private Limited bring 27 years of founder expertise to global agricultural commodity trade."
+        description="Nagasai Exim Corp, established in 2020 in Salem, Tamil Nadu, and Nagasai Resources India Private Limited trade agricultural commodities globally, informed by the founder's 27 years of industry experience."
       />
 
       {/* Cinematic 3D Shader + Parallax Hero (Unified Across All Subpages) */}

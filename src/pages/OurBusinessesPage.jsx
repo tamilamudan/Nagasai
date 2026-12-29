@@ -195,9 +195,11 @@ export default function OurBusinessesPage() {
                               <span className="inline-block rounded-full bg-amberSoft/80 border border-gold/45 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.12em] text-forest">
                                 {entity.role}
                               </span>
-                              <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
-                                Est. {entity.established}
-                              </p>
+                              {entity.established && (
+                                <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold">
+                                  Est. {entity.established}
+                                </p>
+                              )}
                             </div>
                           </div>
 

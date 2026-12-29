@@ -16,7 +16,7 @@ const INDEX_ITEMS = [
     subtitle: 'Export Core',
     varieties: '1121 Basmati Steam • White • Amber • Golden Grain',
     summary:
-      'Cleanly milled Indian rice varieties selected for consistent grain length, cooking performance, and tailored international retail or bulk packing.',
+      'A diverse range of Indian rice for international wholesale, foodservice and retail markets.',
     image: '/images/commodities/rice-white-selection.jpg',
     alt: 'High-resolution Indian white and Basmati rice grain selection',
     to: '/products?category=rice',
@@ -25,10 +25,10 @@ const INDEX_ITEMS = [
     id: 'spices',
     num: '02',
     title: 'Authentic Spices',
-    subtitle: 'Origin Direct',
+    subtitle: 'Indian Origin',
     varieties: 'Whole Turmeric • Dried Red Chillies',
     summary:
-      'Bold, aromatic Indian spices procured directly from established growing belts and inspected for colour, moisture, and export readiness prior to dispatch.',
+      'Indian spices sourced to meet the needs of global buyers, with quality checks before shipment.',
     image: '/images/commodities/turmeric.jpg',
     alt: 'Indian whole turmeric and spice selection',
     to: '/products?category=spices',

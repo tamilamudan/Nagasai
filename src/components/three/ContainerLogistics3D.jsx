@@ -12,7 +12,7 @@ import { splineConfig } from '../../data/splineConfig';
 const HOTSPOTS = [
   {
     id: 'volume',
-    label: '900–1,000 TEU/yr',
+    label: '900–1,000 containers/yr',
     detail: 'Annual containerised & break-bulk trade volume',
     pos: [-0.85, 0.72, 0.56],
     mode: 'containerised',
@@ -27,14 +27,14 @@ const HOTSPOTS = [
   {
     id: 'packing',
     label: 'Tailored Packing',
-    detail: 'Buyer-agreed jute, PP & retail export packaging',
+    detail: 'Packing designed around buyer requirements',
     pos: [-0.7, 0.45, 0.52],
     mode: 'break-bulk',
   },
   {
     id: 'docs',
     label: 'Export Docs',
-    detail: 'Phytosanitary, origin & customs documentation',
+    detail: 'Professional trade documentation',
     pos: [0.8, 0.15, -0.45],
     mode: 'break-bulk',
   },
@@ -352,7 +352,7 @@ function LogisticsFallback({ mode }) {
       </div>
       <p className="mt-4 font-serif text-2xl font-semibold text-white">
         {mode === 'containerised'
-          ? 'Containerised Ocean Freight (900–1,000 TEU/yr)'
+          ? 'Containerised Ocean Freight (900–1,000 containers/yr)'
           : 'Break-Bulk & Tailored Export Packing'}
       </p>
       <p className="mt-1 text-xs uppercase tracking-[0.2em] text-[#C9A44C]">

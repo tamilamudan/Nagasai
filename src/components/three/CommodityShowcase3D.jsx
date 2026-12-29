@@ -30,7 +30,7 @@ const SHOWCASE_MODES = [
     id: 'spices',
     label: 'Spices',
     title: 'Turmeric & Dried Red Chillies',
-    subtitle: 'High-Curcumin & Sun-Dried Indian Spice Belts',
+    subtitle: 'Indian Turmeric & Dried Red Chillies',
     accent: '#E07A38',
     icon: Sprout,
   },

@@ -48,7 +48,7 @@ export const entities = [
     id: 'nagasai-resources',
     name: 'Nagasai Resources India Private Limited',
     role: 'The Private Limited Company',
-    established: '2020',
+    established: '',
     location: 'Salem, Tamil Nadu, India',
     description:
       'Our private limited company for international business operations, created to support the next phase of global trade and business expansion.',
@@ -149,7 +149,7 @@ export const productCategories = [
     id: 'spices',
     name: 'Spices',
     subtitle:
-      'Bold by nature. Authentic Indian spices sourced directly from established growing regions for global buyers.',
+      'Bold by nature. Indian spices sourced to meet the needs of global buyers.',
   },
   {
     id: 'other-commodities',
@@ -168,7 +168,7 @@ export const products = [
     categoryId: 'rice',
     image: '/images/commodities/rice-basmati-1121.jpg',
     description:
-      'Long-grain Indian Basmati steam rice selected for international wholesale, hospitality, foodservice, and retail buyers.',
+      '1121 Basmati steam rice for international wholesale, foodservice and retail buyers.',
     grade: '',
     moisture: '',
     packing: '',
@@ -182,7 +182,7 @@ export const products = [
     categoryId: 'rice',
     image: '/images/commodities/rice-white-selection.jpg',
     description:
-      'Cleanly milled Indian white rice varieties sourced to meet diverse culinary and regional market preferences.',
+      'Indian white rice for international wholesale, foodservice and retail markets.',
     grade: '',
     moisture: '',
     packing: '',
@@ -196,7 +196,7 @@ export const products = [
     categoryId: 'rice',
     image: '/images/commodities/rice-amber-selection.jpg',
     description:
-      'Golden-amber parboiled and steamed rice selections prepared for consistent cooking performance across foodservice and retail.',
+      'Amber rice selection for international wholesale, foodservice and retail markets.',
     grade: '',
     moisture: '',
     packing: '',
@@ -210,7 +210,7 @@ export const products = [
     categoryId: 'rice',
     image: '/images/commodities/rice-golden-grain.jpg',
     description:
-      'Rich golden grain rice offerings sourced from trusted Indian mills with packing tailored to buyer specifications.',
+      'Golden grain rice with specifications agreed to buyer requirements.',
     grade: '',
     moisture: '',
     packing: '',
@@ -224,7 +224,7 @@ export const products = [
     categoryId: 'rice',
     image: '/images/commodities/rice-white-grain.jpg',
     description:
-      'Uniform white grain rice supplied for daily consumer retail, catering, and international distribution channels.',
+      'White grain rice with specifications agreed to buyer requirements.',
     grade: '',
     moisture: '',
     packing: '',
@@ -240,7 +240,7 @@ export const products = [
     categoryId: 'spices',
     image: '/images/commodities/turmeric.jpg',
     description:
-      'Aromatic Indian turmeric sourced from established growing belts and inspected prior to international shipment.',
+      'Indian turmeric, quality checked before shipment.',
     grade: '',
     moisture: '',
     packing: '',
@@ -254,7 +254,7 @@ export const products = [
     categoryId: 'spices',
     image: '/images/commodities/dried-red-chillies.jpg',
     description:
-      'Sun-dried whole Indian red chillies selected for vibrant colour and authentic heat for global food markets.',
+      'Indian dried red chillies, quality checked before shipment.',
     grade: '',
     moisture: '',
     packing: '',
@@ -270,7 +270,7 @@ export const products = [
     categoryId: 'other-commodities',
     image: '/images/commodities/sugar.jpg',
     description:
-      'Refined and raw agricultural sugar supplied through reliable sourcing and containerised export logistics.',
+      'Sugar supplied to agreed buyer requirements.',
     grade: '',
     moisture: '',
     packing: '',
@@ -284,7 +284,7 @@ export const products = [
     categoryId: 'other-commodities',
     image: '/images/commodities/pulses.jpg',
     description:
-      'Dried legumes and pulses traded across both Indian export markets and international import sourcing corridors.',
+      'Pulses for export and import trade, supplied to agreed buyer requirements.',
     grade: '',
     moisture: '',
     packing: '',
@@ -298,7 +298,7 @@ export const products = [
     categoryId: 'other-commodities',
     image: '/images/commodities/vegetables.jpg',
     description:
-      'Fresh farm vegetables sourced from Indian agricultural regions with careful handling for international distribution.',
+      'Vegetables supplied to agreed buyer requirements.',
     grade: '',
     moisture: '',
     packing: '',
@@ -312,7 +312,7 @@ export const products = [
     categoryId: 'other-commodities',
     image: '/images/commodities/onions.jpg',
     description:
-      'Farm-sourced Indian onions graded and packed for export to regional wholesale and retail destinations.',
+      'Onions supplied to agreed buyer requirements.',
     grade: '',
     moisture: '',
     packing: '',
@@ -326,7 +326,7 @@ export const products = [
     categoryId: 'other-commodities',
     image: '/images/commodities/fruits.jpg',
     description:
-      'Seasonal Indian fruits sourced from trusted growers and prepared for timely cross-border trade.',
+      'Fruits supplied to agreed buyer requirements.',
     grade: '',
     moisture: '',
     packing: '',
@@ -340,7 +340,7 @@ export const products = [
     categoryId: 'other-commodities',
     image: '/images/commodities/grains.jpg',
     description:
-      'Selected cereal and food grains sourced through verified agricultural networks for international trade.',
+      'Grains supplied to agreed buyer requirements.',
     grade: '',
     moisture: '',
     packing: '',
@@ -354,7 +354,7 @@ export const products = [
     categoryId: 'other-commodities',
     image: '/images/commodities/oilseeds.jpg',
     description:
-      'Indian oilseeds procured from established producing regions and shipped to agreed buyer specifications.',
+      'Oilseeds supplied to agreed buyer requirements.',
     grade: '',
     moisture: '',
     packing: '',
