@@ -101,6 +101,7 @@ export function ParallaxMedia({
   speed = 48,
   eager = false,
   kenBurns = true,
+  kenBurnsSlow = false,
 }) {
   const containerRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
@@ -119,7 +120,7 @@ export function ParallaxMedia({
   const scale = useTransform(
     useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 }),
     [0, 0.5, 1],
-    [1.15, 1.1, 1.05]
+    kenBurnsSlow ? [1.11, 1.075, 1.04] : [1.15, 1.1, 1.05]
   );
 
   return (
@@ -142,7 +143,11 @@ export function ParallaxMedia({
               : undefined
           }
           className={`h-full w-full object-cover transform-gpu ${
-            kenBurns && !disableMotion ? 'animate-banner-kenburns' : ''
+            kenBurns && !disableMotion
+              ? kenBurnsSlow
+                ? 'animate-hero-kenburns'
+                : 'animate-banner-kenburns'
+              : ''
           } ${imgClassName}`}
         />
       </motion.div>

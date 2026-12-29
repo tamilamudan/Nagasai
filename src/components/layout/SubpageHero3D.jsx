@@ -37,7 +37,7 @@ export function SubpageHero3D({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 44]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 31]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.2]);
 
   const handlePointerMove = (event) => {
@@ -64,9 +64,10 @@ export function SubpageHero3D({
       <ParallaxMedia
         src={imageSrc}
         alt={imageAlt}
-        speed={showOverlay ? 58 : 28}
+        speed={showOverlay ? 40 : 20}
         eager
         kenBurns={showOverlay}
+        kenBurnsSlow
         imgClassName={
           imageClassName === 'object-right'
             ? 'object-[75%_center] md:object-right'
@@ -97,6 +98,7 @@ export function SubpageHero3D({
       <Suspense fallback={null}>
         <AmbientShaderStage
           pointerRef={pointerRef}
+          speedMultiplier={0.7}
           className={`absolute inset-0 z-[1] ${shaderOpacityClass}`}
         />
       </Suspense>
@@ -144,7 +146,7 @@ export function SubpageHero3D({
           </h1>
 
           <div data-hero-copy data-hero-anim className="opacity-0">
-            <AnimeDrawRule className="w-20 h-1 mb-4" color="#F0D478" />
+            <AnimeDrawRule className="w-20 h-1 mb-4" color="#F0D478" duration={1760} delay={235} />
             <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-ivory/95 font-normal [text-shadow:0_1px_12px_rgba(6,20,15,0.6)]">
               {description}
             </p>
@@ -157,9 +159,8 @@ export function SubpageHero3D({
         <div
           data-hero-bar
           data-hero-anim
-          className={`relative z-10 border-t border-white/20 backdrop-blur-md opacity-0 ${
-            showOverlay ? 'bg-[#071812]/80' : 'bg-[#0E1311]/85'
-          }`}
+          className={`relative z-10 border-t border-white/20 backdrop-blur-md opacity-0 ${showOverlay ? 'bg-[#071812]/80' : 'bg-[#0E1311]/85'
+            }`}
         >
           <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
             <nav

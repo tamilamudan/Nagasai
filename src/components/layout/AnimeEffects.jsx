@@ -31,35 +31,35 @@ export function useAnimeHeroTimeline(containerRef) {
       targets: root.querySelectorAll('[data-hero-line]'),
       scaleX: [0, 1],
       opacity: [0, 1],
-      duration: 360,
+      duration: 470,
     })
       .add(
         {
           targets: root.querySelectorAll('[data-hero-eyebrow]'),
           translateY: [12, 0],
           opacity: [0, 1],
-          duration: 360,
+          duration: 470,
         },
-        '-=240'
+        '-=310'
       )
       .add(
         {
           targets: root.querySelectorAll('[data-hero-headline-line]'),
           translateY: ['100%', '0%'],
           opacity: [0, 1],
-          duration: 480,
-          delay: anime.stagger(70),
+          duration: 625,
+          delay: anime.stagger(90),
         },
-        '-=240'
+        '-=310'
       )
       .add(
         {
           targets: root.querySelectorAll('[data-hero-copy]'),
           translateY: [16, 0],
           opacity: [0, 1],
-          duration: 420,
+          duration: 545,
         },
-        '-=300'
+        '-=390'
       )
       .add(
         {
@@ -67,19 +67,19 @@ export function useAnimeHeroTimeline(containerRef) {
           translateY: [14, 0],
           scale: [0.96, 1],
           opacity: [0, 1],
-          duration: 400,
-          delay: anime.stagger(60),
+          duration: 520,
+          delay: anime.stagger(80),
         },
-        '-=280'
+        '-=365'
       )
       .add(
         {
           targets: root.querySelectorAll('[data-hero-bar]'),
           translateY: [10, 0],
           opacity: [0, 1],
-          duration: 360,
+          duration: 470,
         },
-        '-=260'
+        '-=340'
       );
 
     // Subtle continuous float on the scroll indicator arrow
@@ -89,11 +89,11 @@ export function useAnimeHeroTimeline(containerRef) {
       arrowAnim = anime({
         targets: scrollArrow,
         translateY: [0, 6],
-        duration: 1300,
+        duration: 1690,
         direction: 'alternate',
         loop: true,
         easing: 'easeInOutSine',
-        delay: 1100,
+        delay: 1430,
       });
     }
 
@@ -107,7 +107,12 @@ export function useAnimeHeroTimeline(containerRef) {
 /**
  * Scroll-triggered SVG hairline divider that draws itself smoothly with Anime.js.
  */
-export function AnimeDrawRule({ className = 'w-20 h-[2px]', color = '#C49A3A' }) {
+export function AnimeDrawRule({
+  className = 'w-20 h-[2px]',
+  color = '#C49A3A',
+  duration = 1350,
+  delay = 180,
+}) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -132,8 +137,8 @@ export function AnimeDrawRule({ className = 'w-20 h-[2px]', color = '#C49A3A' })
           anim = anime({
             targets: path,
             strokeDashoffset: [length, 0],
-            duration: 1350,
-            delay: 180,
+            duration,
+            delay,
             easing: 'cubicBezier(0.16, 1, 0.3, 1)',
           });
           observer.disconnect();
@@ -148,7 +153,7 @@ export function AnimeDrawRule({ className = 'w-20 h-[2px]', color = '#C49A3A' })
       observer.disconnect();
       if (anim) anim.pause();
     };
-  }, []);
+  }, [duration, delay]);
 
   return (
     <svg

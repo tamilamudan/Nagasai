@@ -4,7 +4,22 @@
    ========================================================================== */
 
 @media (max-width: 767.98px) {
-  /* 0. Mobile Typography (< 768px) */
+
+  /* 0. Performance & Smoothness (< 768px): remove backdrop-filter blur and optimize page fade */
+  .backdrop-blur-sm,
+  .backdrop-blur-md,
+  .backdrop-blur,
+  .glass-emerald-panel {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .animate-page-enter {
+    animation-duration: 200ms !important;
+    animation-timing-function: ease-out !important;
+  }
+
+  /* Mobile Typography (< 768px) */
   body {
     font-size: 14px;
     line-height: 1.6;
@@ -65,7 +80,7 @@
     border-bottom: 0 !important;
   }
 
-  .mob-stats-grid > * {
+  .mob-stats-grid>* {
     border: 1px solid var(--color-border-soft) !important;
     border-radius: 0.875rem !important;
     background-color: #ffffff !important;
@@ -122,7 +137,7 @@
     display: none !important;
   }
 
-  .mob-swipe-track > * {
+  .mob-swipe-track>* {
     flex: 0 0 82% !important;
     width: 82% !important;
     scroll-snap-align: start !important;
@@ -135,7 +150,7 @@
     transform: none !important;
   }
 
-  .mob-swipe-track-dark > * {
+  .mob-swipe-track-dark>* {
     flex: 0 0 82% !important;
     width: 82% !important;
     scroll-snap-align: start !important;
@@ -235,21 +250,20 @@
   }
 
   .mob-footer-entity-panel {
-    display: grid;
-    grid-template-rows: 0fr;
+    display: none;
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     transition:
-      grid-template-rows 200ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 200ms ease,
-      transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 200ms ease-out,
+      transform 200ms ease-out;
   }
 
   .mob-footer-entity-panel[data-open='true'] {
-    grid-template-rows: 1fr;
+    display: block;
     opacity: 1;
     transform: translateY(0);
     padding-bottom: 0.5rem;
+    animation: mobAccordionIn 200ms ease-out both;
   }
 
   .mob-footer-entity-panel-inner {
@@ -273,8 +287,23 @@
 }
 
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+
   .mob-footer-entity-chevron,
-  .mob-footer-entity-panel {
+  .mob-footer-entity-panel,
+  .animate-page-enter {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@keyframes mobAccordionIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

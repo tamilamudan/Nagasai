@@ -9,7 +9,7 @@ import { WebGLGuard, useWebGLGuard } from './WebGLGuard';
  * Custom GLSL undulating 3D wave mesh + drifting golden trade particles
  * designed to blend transparently over dark-emerald parallax hero backdrops.
  */
-function ShaderWaveField({ pointerRef, reducedMotion }) {
+function ShaderWaveField({ pointerRef, reducedMotion, speedMultiplier = 1 }) {
   const meshRef = useRef();
   const pointsRef = useRef();
 
@@ -85,28 +85,28 @@ function ShaderWaveField({ pointerRef, reducedMotion }) {
 
   useFrame(({ clock }, delta) => {
     if (reducedMotion) return;
-    shaderMaterial.uniforms.uTime.value = clock.getElapsedTime();
+    shaderMaterial.uniforms.uTime.value = clock.getElapsedTime() * speedMultiplier;
 
     if (pointerRef?.current) {
       shaderMaterial.uniforms.uPointer.value.x = THREE.MathUtils.lerp(
         shaderMaterial.uniforms.uPointer.value.x,
         pointerRef.current.x,
-        Math.min(1, delta * 3.5)
+        Math.min(1, delta * 3.5 * speedMultiplier)
       );
       shaderMaterial.uniforms.uPointer.value.y = THREE.MathUtils.lerp(
         shaderMaterial.uniforms.uPointer.value.y,
         pointerRef.current.y,
-        Math.min(1, delta * 3.5)
+        Math.min(1, delta * 3.5 * speedMultiplier)
       );
     }
 
     if (pointsRef.current) {
-      pointsRef.current.rotation.y += delta * 0.025;
+      pointsRef.current.rotation.y += delta * 0.025 * speedMultiplier;
       if (pointerRef?.current) {
         pointsRef.current.position.x = THREE.MathUtils.lerp(
           pointsRef.current.position.x,
           pointerRef.current.x * 0.3,
-          Math.min(1, delta * 2.5)
+          Math.min(1, delta * 2.5 * speedMultiplier)
         );
       }
     }
@@ -137,7 +137,7 @@ function ShaderWaveField({ pointerRef, reducedMotion }) {
   );
 }
 
-function ShaderCanvas({ pointerRef, inView }) {
+function ShaderCanvas({ pointerRef, inView, speedMultiplier = 1 }) {
   const reducedMotion = usePrefersReducedMotion();
   const isMobile = useIsMobileDevice();
   const { reportContextLost } = useWebGLGuard();
@@ -167,7 +167,11 @@ function ShaderCanvas({ pointerRef, inView }) {
       style={{ width: '100%', height: '100%', background: 'transparent' }}
     >
       <Suspense fallback={null}>
-        <ShaderWaveField pointerRef={pointerRef} reducedMotion={reducedMotion} />
+        <ShaderWaveField
+          pointerRef={pointerRef}
+          reducedMotion={reducedMotion}
+          speedMultiplier={speedMultiplier}
+        />
       </Suspense>
     </Canvas>
   );
@@ -176,7 +180,7 @@ function ShaderCanvas({ pointerRef, inView }) {
 /**
  * Seamless transparent 3D WebGL GLSL shader backdrop (pauses cleanly when off-screen).
  */
-export function AmbientShaderStage({ pointerRef, className = '' }) {
+export function AmbientShaderStage({ pointerRef, className = '', speedMultiplier = 1 }) {
   const stageRef = useRef(null);
   const [inView, setInView] = useState(true);
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
@@ -206,7 +210,7 @@ export function AmbientShaderStage({ pointerRef, className = '' }) {
         aria-hidden="true"
         className="mob-hero-shader absolute inset-0 pointer-events-none"
       >
-        <ShaderCanvas pointerRef={pointerRef} inView={inView} />
+        <ShaderCanvas pointerRef={pointerRef} inView={inView} speedMultiplier={speedMultiplier} />
       </div>
     </WebGLGuard>
   );

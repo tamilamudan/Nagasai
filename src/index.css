@@ -104,6 +104,10 @@
     animation: bannerKenBurns 24s ease-in-out infinite alternate;
   }
 
+  .animate-hero-kenburns {
+    animation: bannerKenBurns 31s ease-in-out infinite alternate;
+  }
+
   .animate-ticker-marquee {
     animation: tickerMarquee 28s linear infinite;
   }

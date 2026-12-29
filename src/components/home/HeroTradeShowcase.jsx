@@ -58,8 +58,8 @@ export function HeroTradeShowcase() {
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, 48]);
-  const bgY = useTransform(scrollYProgress, [0, 1], [-18, 36]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, 34]);
+  const bgY = useTransform(scrollYProgress, [0, 1], [-13, 25]);
 
   useEffect(() => {
     HERO_SLIDES.forEach(({ src }) => {
@@ -72,7 +72,7 @@ export function HeroTradeShowcase() {
     if (shouldReduceMotion) return undefined;
     const timer = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 2500);
+    }, 3300);
     return () => window.clearInterval(timer);
   }, [shouldReduceMotion, activeSlide]);
 
@@ -112,7 +112,7 @@ export function HeroTradeShowcase() {
               initial={shouldReduceMotion ? false : { opacity: 0, x: 28 }}
               animate={{ opacity: 1, x: 0 }}
               exit={shouldReduceMotion ? undefined : { opacity: 0, x: -20 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0 h-full w-full object-cover object-[76%_center] md:object-right will-change-transform"
             />
           </AnimatePresence>
@@ -129,6 +129,7 @@ export function HeroTradeShowcase() {
       <Suspense fallback={null}>
         <AmbientShaderStage
           pointerRef={pointerRef}
+          speedMultiplier={0.7}
           className="absolute inset-0 z-[2] opacity-75"
         />
       </Suspense>
