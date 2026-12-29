@@ -440,74 +440,17 @@ export default function ContactUsPage() {
                   aria-hidden="true"
                 />
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-xl font-bold text-deep">
-                    Your email is ready. Press Send to complete your enquiry.
+                  <h3 className="text-base sm:text-lg font-bold text-deep">
+                    Almost done. Press Send in Gmail to deliver your message.
                   </h3>
-                  <p className="mt-1.5 text-sm text-charcoal/80 leading-relaxed">
-                    {submittedDetails.popupBlocked
-                      ? 'Your browser blocked the new tab. Use the Open Gmail button below, or email '
-                      : 'Addressed to '}
-                    <span className="font-semibold text-deep">
-                      {submittedDetails.entityName}
-                    </span>{' '}
-                    (
-                    <a
-                      href={`mailto:${submittedDetails.targetEmail}`}
-                      className="font-semibold text-forest underline decoration-gold underline-offset-2"
-                    >
-                      {submittedDetails.targetEmail}
-                    </a>
-                    ).
-                  </p>
-
-                  <div className="mt-4 rounded-2xl bg-white border border-forest/15 p-4">
-                    <p className="text-xs uppercase tracking-wider text-charcoal/55 font-semibold mb-2">
-                      Prepared Enquiry Summary
-                    </p>
-                    <pre className="text-xs text-charcoal/85 whitespace-pre-wrap font-sans leading-relaxed">
-                      {submittedDetails.summaryText}
-                    </pre>
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    {(!submittedDetails.isPhone || submittedDetails.popupBlocked) && (
-                      <a
-                        href={submittedDetails.gmailHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-forest to-deep text-white text-xs font-semibold shadow-pill-green hover:opacity-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                      >
-                        <Mail className="w-4 h-4 text-gold" aria-hidden="true" />
-                        Open Gmail
-                      </a>
-                    )}
-                    <a
-                      href={submittedDetails.mailtoHref}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-ivory text-forest border border-forest/25 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                    >
-                      <Mail className="w-4 h-4 text-gold" aria-hidden="true" />
-                      Open Email Client
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        copySummaryToClipboard(submittedDetails.summaryText)
-                      }
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-ivory text-forest border border-gold/60 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                    >
-                      {copiedState ? (
-                        <>
-                          <Check className="w-4 h-4" aria-hidden="true" />
-                          Copied Summary
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-4 h-4 text-gold" aria-hidden="true" />
-                          Copy Enquiry Summary
-                        </>
-                      )}
-                    </button>
-                  </div>
+                  <a
+                    href={submittedDetails.gmailHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-forest underline decoration-gold underline-offset-2 hover:text-gold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded"
+                  >
+                    Open Gmail
+                  </a>
                 </div>
               </div>
             </div>
