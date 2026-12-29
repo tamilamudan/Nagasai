@@ -235,8 +235,8 @@ export function Navbar() {
               animate={shouldReduceMotion ? { opacity: 1 } : { x: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { x: '100%' }}
               transition={{
-                duration: shouldReduceMotion ? 0.01 : 0.25,
-                ease: [0, 0, 0.2, 1],
+                duration: shouldReduceMotion ? 0.01 : 0.28,
+                ease: [0.22, 1, 0.36, 1],
               }}
               className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-deep text-ivory border-l border-white/10 shadow-2xl flex flex-col justify-between overflow-y-auto"
             >

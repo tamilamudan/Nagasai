@@ -14,7 +14,6 @@ import {
   ScrollScale3D,
   StaggerGroup,
   StaggerItem,
-  useIsMobileViewport,
 } from '../components/layout';
 import { HeroTradeShowcase } from '../components/home/HeroTradeShowcase';
 import { CommodityIndex } from '../components/home/CommodityIndex';
@@ -54,7 +53,6 @@ const LEDGER_METRICS = [
 
 export default function HomePage() {
   const ctaPointerRef = useRef({ x: 0, y: 0 });
-  const isMobile = useIsMobileViewport();
 
   const handleCtaPointerMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -233,11 +231,9 @@ export default function HomePage() {
         onPointerLeave={handleCtaPointerLeave}
         className="mob-section relative bg-deep text-white py-12 sm:py-16 border-b border-gold/25 overflow-hidden"
       >
-        {!isMobile && (
-          <Suspense fallback={null}>
-            <AmbientShaderStage pointerRef={ctaPointerRef} className="opacity-75" />
-          </Suspense>
-        )}
+        <Suspense fallback={null}>
+          <AmbientShaderStage pointerRef={ctaPointerRef} className="opacity-75" />
+        </Suspense>
         <PerspectiveReveal3D rotateX={8} className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-7 space-y-2.5">

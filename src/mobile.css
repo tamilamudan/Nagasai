@@ -4,21 +4,7 @@
    ========================================================================== */
 
 @media (max-width: 767.98px) {
-  /* 0. Performance & Smoothness (< 768px): remove backdrop-filter blur and optimize page fade */
-  .backdrop-blur-sm,
-  .backdrop-blur-md,
-  .backdrop-blur,
-  .glass-emerald-panel {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-
-  .animate-page-enter {
-    animation-duration: 200ms !important;
-    animation-timing-function: ease-out !important;
-  }
-
-  /* Mobile Typography (< 768px) */
+  /* 0. Mobile Typography (< 768px) */
   body {
     font-size: 14px;
     line-height: 1.6;
@@ -96,6 +82,11 @@
   /* 4. Home: Commodity Index — hide large preview card, keep the 3 rows */
   .mob-commodity-preview {
     display: none !important;
+  }
+
+  .mob-reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .mob-experience-stat,
@@ -244,20 +235,21 @@
   }
 
   .mob-footer-entity-panel {
-    display: none;
+    display: grid;
+    grid-template-rows: 0fr;
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-4px);
     transition:
-      opacity 200ms ease-out,
-      transform 200ms ease-out;
+      grid-template-rows 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease,
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .mob-footer-entity-panel[data-open='true'] {
-    display: block;
+    grid-template-rows: 1fr;
     opacity: 1;
     transform: translateY(0);
     padding-bottom: 0.5rem;
-    animation: mobAccordionIn 200ms ease-out both;
   }
 
   .mob-footer-entity-panel-inner {
@@ -282,20 +274,7 @@
 
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
   .mob-footer-entity-chevron,
-  .mob-footer-entity-panel,
-  .animate-page-enter {
+  .mob-footer-entity-panel {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-
-@keyframes mobAccordionIn {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }

@@ -10,11 +10,9 @@ import {
 } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 
-export function useIsMobileViewport() {
+function useIsMobileViewport() {
   const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined'
-      ? window.matchMedia('(max-width: 767.98px)').matches
-      : false
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
   );
 
   useEffect(() => {
@@ -29,47 +27,19 @@ export function useIsMobileViewport() {
   return isMobile;
 }
 
-export const MOBILE_REVEAL_VIEWPORT = {
-  once: true,
-  amount: 'some',
-  margin: '0px 0px -20% 0px',
-};
-
-export function useMobileRevealConfig() {
-  const isMobile = useIsMobileViewport();
-  const shouldReduceMotion = useReducedMotion();
-
-  return {
-    isMobile,
-    shouldReduceMotion,
-    viewport: MOBILE_REVEAL_VIEWPORT,
-    delay: 0.15,
-    delayMs: 150,
-    duration: 0.6,
-    durationMs: 600,
-    y: 24,
-    stagger: 0.1,
-    staggerMs: 100,
-    ease: [0, 0, 0.2, 1],
-    cssEase: 'easeOutQuad',
-    rootMargin: '0px 0px -20% 0px',
-  };
-}
-
 /**
  * Refined top scroll progress hairline synchronized with vertical scroll.
  */
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const shouldReduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
     damping: 32,
     restDelta: 0.001,
   });
 
-  if (shouldReduceMotion || isMobile) {
+  if (shouldReduceMotion) {
     return null;
   }
 
@@ -164,8 +134,6 @@ export function ParallaxMedia({
         <img
           src={src}
           alt={alt}
-          width={800}
-          height={600}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           style={
@@ -356,8 +324,7 @@ export function StaggerGroup({
   margin = '0px 0px -40px 0px',
   ...rest
 }) {
-  const { isMobile, shouldReduceMotion, viewport, delay: mobileDelay, stagger: mobileStagger } =
-    useMobileRevealConfig();
+  const shouldReduceMotion = useReducedMotion();
 
   if (shouldReduceMotion) {
     return (
@@ -371,13 +338,13 @@ export function StaggerGroup({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={isMobile ? viewport : { once: true, amount: 'some', margin }}
+      viewport={{ once: true, amount: 'some', margin }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: isMobile ? mobileStagger : stagger,
-            delayChildren: isMobile ? mobileDelay : delayChildren,
+            staggerChildren: stagger,
+            delayChildren,
           },
         },
       }}
@@ -390,32 +357,10 @@ export function StaggerGroup({
 }
 
 export function StaggerItem({ children, className = '', y = 26, rotateX = 8 }) {
-  const { isMobile, shouldReduceMotion, duration: mobileDuration, y: mobileY, ease: mobileEase } =
-    useMobileRevealConfig();
+  const shouldReduceMotion = useReducedMotion();
 
   if (shouldReduceMotion) {
     return <div className={className}>{children}</div>;
-  }
-
-  if (isMobile) {
-    return (
-      <motion.div
-        variants={{
-          hidden: { opacity: 0, y: mobileY },
-          visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-              duration: mobileDuration,
-              ease: mobileEase,
-            },
-          },
-        }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    );
   }
 
   return (

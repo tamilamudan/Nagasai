@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion';
-import { useMobileRevealConfig } from './ScrollMotion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 /**
  * Scroll-triggered reveal wrapper with direction options and reduced-motion fallback.
@@ -15,10 +14,10 @@ export function Reveal({
   as = 'div',
   ...rest
 }) {
-  const mobileConfig = useMobileRevealConfig();
+  const shouldReduceMotion = useReducedMotion();
   const MotionTag = motion[as] || motion.div;
 
-  if (mobileConfig.shouldReduceMotion) {
+  if (shouldReduceMotion) {
     const PlainTag = as;
     return (
       <PlainTag className={className} {...rest}>
@@ -29,17 +28,13 @@ export function Reveal({
 
   return (
     <MotionTag
-      initial={{
-        opacity: 0,
-        y: mobileConfig.isMobile ? mobileConfig.y : y,
-        x: mobileConfig.isMobile ? 0 : x,
-      }}
+      initial={{ opacity: 0, y, x }}
       whileInView={{ opacity: 1, y: 0, x: 0 }}
-      viewport={mobileConfig.isMobile ? mobileConfig.viewport : { once: true, amount: 'some', margin }}
+      viewport={{ once: true, amount: 'some', margin }}
       transition={{
-        duration: mobileConfig.isMobile ? mobileConfig.duration : duration,
-        delay: mobileConfig.isMobile ? mobileConfig.delay : delay,
-        ease: mobileConfig.isMobile ? mobileConfig.ease : [0.16, 1, 0.3, 1],
+        duration,
+        delay,
+        ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
       {...rest}

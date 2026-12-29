@@ -23,7 +23,6 @@ import {
   StaggerGroup,
   StaggerItem,
   SubpageHero3D,
-  useIsMobileViewport,
 } from '../components/layout';
 import { aboutContent, entities, siteInfo } from '../data/companyData';
 
@@ -58,7 +57,6 @@ const ABOUT_ANCHORS = [
 export default function AboutUsPage() {
   const missionPointerRef = useRef({ x: 0, y: 0 });
   const shouldReduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
 
   const handleMissionPointerMove = (event) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -360,14 +358,12 @@ export default function AboutUsPage() {
         onPointerLeave={handleMissionPointerLeave}
         className="mob-section relative bg-deep text-ivory py-14 sm:py-18 overflow-hidden scroll-mt-[84px]"
       >
-        {!isMobile && (
-          <Suspense fallback={null}>
-            <AmbientShaderStage
-              pointerRef={missionPointerRef}
-              className="opacity-75"
-            />
-          </Suspense>
-        )}
+        <Suspense fallback={null}>
+          <AmbientShaderStage
+            pointerRef={missionPointerRef}
+            className="opacity-75"
+          />
+        </Suspense>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent"

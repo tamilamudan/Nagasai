@@ -5,7 +5,6 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   AnimeMagnetic,
   useAnimeHeroTimeline,
-  useIsMobileViewport,
 } from '../layout';
 import { siteInfo } from '../../data/companyData';
 
@@ -52,7 +51,6 @@ export function HeroTradeShowcase() {
   const heroRef = useRef(null);
   const pointerRef = useRef({ x: 0, y: 0 });
   const shouldReduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
   const [activeSlide, setActiveSlide] = useState(0);
   useAnimeHeroTimeline(heroRef);
 
@@ -64,13 +62,11 @@ export function HeroTradeShowcase() {
   const bgY = useTransform(scrollYProgress, [0, 1], [-18, 36]);
 
   useEffect(() => {
-    if (isMobile) return undefined;
     HERO_SLIDES.forEach(({ src }) => {
       const img = new window.Image();
       img.src = src;
     });
-    return undefined;
-  }, [isMobile]);
+  }, []);
 
   useEffect(() => {
     if (shouldReduceMotion) return undefined;
@@ -103,7 +99,7 @@ export function HeroTradeShowcase() {
       {/* High-resolution right-aligned background slideshow (2.5s auto-advance, zero overlays) */}
       <div className="absolute inset-0 overflow-hidden bg-[#141918]">
         <motion.div
-          style={shouldReduceMotion || isMobile ? undefined : { y: bgY, scale: 1.04 }}
+          style={shouldReduceMotion ? undefined : { y: bgY, scale: 1.04 }}
           className="relative h-full w-full transform-gpu"
         >
           <AnimatePresence initial={false}>
@@ -129,18 +125,16 @@ export function HeroTradeShowcase() {
         className="pointer-events-none absolute inset-0 z-[1] md:hidden bg-gradient-to-b from-black/75 via-black/65 to-black/55"
       />
 
-      {/* Interactive Transparent 3D GLSL Wave & Gold Particle Field (desktop/tablet >= 768px only) */}
-      {!isMobile && (
-        <Suspense fallback={null}>
-          <AmbientShaderStage
-            pointerRef={pointerRef}
-            className="absolute inset-0 z-[2] opacity-75"
-          />
-        </Suspense>
-      )}
+      {/* Interactive Transparent 3D GLSL Wave & Gold Particle Field */}
+      <Suspense fallback={null}>
+        <AmbientShaderStage
+          pointerRef={pointerRef}
+          className="absolute inset-0 z-[2] opacity-75"
+        />
+      </Suspense>
 
       <motion.div
-        style={shouldReduceMotion || isMobile ? undefined : { y: copyY }}
+        style={shouldReduceMotion ? undefined : { y: copyY }}
         className="relative z-10 mx-auto w-full max-w-[1600px] flex-1 flex items-center px-4 sm:px-6 lg:px-10 py-5 sm:py-8 lg:py-10 will-change-transform"
       >
         <div className="max-w-xl lg:max-w-[680px] space-y-3.5 sm:space-y-5">

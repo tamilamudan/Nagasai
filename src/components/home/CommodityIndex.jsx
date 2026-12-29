@@ -6,7 +6,6 @@ import {
   AnimeDrawRule,
   InteractiveTilt3D,
   Reveal,
-  useMobileRevealConfig,
 } from '../layout';
 
 const INDEX_ITEMS = [
@@ -76,36 +75,9 @@ const listRowVariants = {
  */
 export function CommodityIndex() {
   const [activeId, setActiveId] = useState(INDEX_ITEMS[0].id);
-  const mobileConfig = useMobileRevealConfig();
-  const shouldReduceMotion = mobileConfig.shouldReduceMotion;
+  const shouldReduceMotion = useReducedMotion();
   const activeItem =
     INDEX_ITEMS.find((item) => item.id === activeId) || INDEX_ITEMS[0];
-
-  const containerVariants = mobileConfig.isMobile
-    ? {
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: mobileConfig.stagger,
-            delayChildren: mobileConfig.delay,
-          },
-        },
-      }
-    : listContainerVariants;
-
-  const rowVariants = mobileConfig.isMobile
-    ? {
-        hidden: { opacity: 0, y: mobileConfig.y },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: {
-            duration: mobileConfig.duration,
-            ease: mobileConfig.ease,
-          },
-        },
-      }
-    : listRowVariants;
 
   return (
     <section className="mob-section bg-white py-12 sm:py-16 border-b border-borderSoft overflow-x-clip">
@@ -141,23 +113,19 @@ export function CommodityIndex() {
         <div className="flex flex-col-reverse lg:grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Left: Staggered Scroll-Reveal Interactive Ledger Rows */}
           <motion.div
-            variants={shouldReduceMotion ? undefined : containerVariants}
+            variants={shouldReduceMotion ? undefined : listContainerVariants}
             initial={shouldReduceMotion ? false : 'hidden'}
             whileInView={shouldReduceMotion ? undefined : 'visible'}
-            viewport={
-              mobileConfig.isMobile
-                ? mobileConfig.viewport
-                : { once: true, amount: 'some', margin: '0px 0px -80px 0px' }
-            }
-            className="w-full lg:col-span-6 flex flex-col justify-between divide-y divide-borderSoft border border-borderSoft bg-ivory/60 rounded-xl overflow-hidden shadow-sm"
+            viewport={{ once: true, amount: 'some', margin: '0px 0px -80px 0px' }}
+            className="mob-reveal-visible w-full lg:col-span-6 flex flex-col justify-between divide-y divide-borderSoft border border-borderSoft bg-ivory/60 rounded-xl overflow-hidden shadow-sm"
           >
             {INDEX_ITEMS.map((item) => {
               const isActive = item.id === activeId;
               return (
                 <motion.div
                   key={item.id}
-                  variants={shouldReduceMotion ? undefined : rowVariants}
-                  className="flex-1 flex"
+                  variants={shouldReduceMotion ? undefined : listRowVariants}
+                  className="mob-reveal-visible flex-1 flex"
                 >
                   <button
                     type="button"

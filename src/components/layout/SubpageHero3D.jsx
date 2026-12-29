@@ -1,7 +1,7 @@
 import { lazy, Suspense, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { AnimeDrawRule, useAnimeHeroTimeline } from './AnimeEffects';
-import { ParallaxMedia, useIsMobileViewport } from './ScrollMotion';
+import { ParallaxMedia } from './ScrollMotion';
 
 const AmbientShaderStage = lazy(() =>
   import('../three/AmbientShaderStage').then((m) => ({
@@ -31,7 +31,6 @@ export function SubpageHero3D({
   const heroRef = useRef(null);
   const pointerRef = useRef({ x: 0, y: 0 });
   const shouldReduceMotion = useReducedMotion();
-  const isMobile = useIsMobileViewport();
   useAnimeHeroTimeline(heroRef);
 
   const { scrollYProgress } = useScroll({
@@ -94,18 +93,16 @@ export function SubpageHero3D({
         />
       )}
 
-      {/* Seamless Transparent 3D GLSL Wave & Gold Particle Field (desktop/tablet >= 768px only) */}
-      {!isMobile && (
-        <Suspense fallback={null}>
-          <AmbientShaderStage
-            pointerRef={pointerRef}
-            className={`absolute inset-0 z-[1] ${shaderOpacityClass}`}
-          />
-        </Suspense>
-      )}
+      {/* Seamless Transparent 3D GLSL Wave & Gold Particle Field */}
+      <Suspense fallback={null}>
+        <AmbientShaderStage
+          pointerRef={pointerRef}
+          className={`absolute inset-0 z-[1] ${shaderOpacityClass}`}
+        />
+      </Suspense>
 
       <motion.div
-        style={shouldReduceMotion || isMobile ? undefined : { y: contentY, opacity: contentOpacity }}
+        style={shouldReduceMotion ? undefined : { y: contentY, opacity: contentOpacity }}
         className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 py-11 sm:py-18 lg:py-22 will-change-transform"
       >
         <div className="max-w-3xl space-y-4 sm:space-y-5">
