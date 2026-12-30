@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import {
@@ -66,6 +66,20 @@ export default function HomePage() {
   const handleCtaPointerLeave = () => {
     ctaPointerRef.current = { x: 0, y: 0 };
   };
+
+  const [shadersReady, setShadersReady] = useState(false);
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.innerWidth < 768) return undefined;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => setShadersReady(true));
+    });
+    return () => {
+      if (raf1) window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, []);
 
   return (
     <>
@@ -231,9 +245,11 @@ export default function HomePage() {
         onPointerLeave={handleCtaPointerLeave}
         className="mob-section relative bg-deep text-white py-12 sm:py-16 border-b border-gold/25 overflow-hidden"
       >
-        <Suspense fallback={null}>
-          <AmbientShaderStage pointerRef={ctaPointerRef} className="opacity-75" />
-        </Suspense>
+        {shadersReady && (
+          <Suspense fallback={null}>
+            <AmbientShaderStage pointerRef={ctaPointerRef} className="opacity-75" />
+          </Suspense>
+        )}
         <PerspectiveReveal3D rotateX={8} className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-7 space-y-2.5">

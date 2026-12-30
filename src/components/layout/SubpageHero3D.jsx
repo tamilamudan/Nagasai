@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { AnimeDrawRule, useAnimeHeroTimeline } from './AnimeEffects';
 import { ParallaxMedia } from './ScrollMotion';
@@ -31,7 +31,21 @@ export function SubpageHero3D({
   const heroRef = useRef(null);
   const pointerRef = useRef({ x: 0, y: 0 });
   const shouldReduceMotion = useReducedMotion();
+  const [shadersReady, setShadersReady] = useState(false);
   useAnimeHeroTimeline(heroRef);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.innerWidth < 768) return undefined;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => setShadersReady(true));
+    });
+    return () => {
+      if (raf1) window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -94,14 +108,16 @@ export function SubpageHero3D({
         />
       )}
 
-      {/* Seamless Transparent 3D GLSL Wave & Gold Particle Field */}
-      <Suspense fallback={null}>
-        <AmbientShaderStage
-          pointerRef={pointerRef}
-          speedMultiplier={0.7}
-          className={`absolute inset-0 z-[1] ${shaderOpacityClass}`}
-        />
-      </Suspense>
+      {/* Seamless Transparent 3D GLSL Wave & Gold Particle Field (deferred past first paint) */}
+      {shadersReady && (
+        <Suspense fallback={null}>
+          <AmbientShaderStage
+            pointerRef={pointerRef}
+            speedMultiplier={0.7}
+            className={`absolute inset-0 z-[1] ${shaderOpacityClass}`}
+          />
+        </Suspense>
+      )}
 
       <motion.div
         style={shouldReduceMotion ? undefined : { y: contentY, opacity: contentOpacity }}

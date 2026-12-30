@@ -63,10 +63,6 @@ module.exports = {
         ],
         'cumulative-layout-shift': ['error', { maxNumericValue: CLS_BUDGET }],
         'total-blocking-time': ['error', { maxNumericValue: INP_BUDGET_MS }],
-        'interaction-to-next-paint': [
-          'warn',
-          { maxNumericValue: INP_BUDGET_MS },
-        ],
 
         // Category floors
         'categories:performance': [

@@ -103,7 +103,8 @@ export function AnimatedCounter({ value, children, duration = 1800, className = 
   }, [progress, shouldReduceMotion, str, tokens]);
 
   return (
-    <span ref={ref} className={`tabular-nums ${className}`.trim()} aria-label={str}>
+    <span ref={ref} className={`tabular-nums ${className}`.trim()}>
+      <span className="sr-only">{str}</span>
       <span aria-hidden="true">{renderedText}</span>
     </span>
   );

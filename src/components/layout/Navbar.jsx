@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Mail, Menu, Phone, X } from 'lucide-react';
 import { entities, siteInfo } from '../../data/companyData';
+import { preloadRoute } from '../../App';
 
 const CENTER_NAV_ITEMS = [
   { path: '/', label: 'Home' },
@@ -82,11 +83,10 @@ export function Navbar() {
         initial={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: shouldReduceMotion ? 0.01 : 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transform-gpu transition-colors duration-300 ${
-          scrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-borderSoft shadow-[0_8px_28px_-16px_rgba(16,40,32,0.16)]'
-            : 'bg-white/95 backdrop-blur-md border-b border-borderSoft/70'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-50 transform-gpu transition-colors duration-300 ${scrolled
+          ? 'bg-white/95 backdrop-blur-md border-b border-borderSoft shadow-[0_8px_28px_-16px_rgba(16,40,32,0.16)]'
+          : 'bg-white/95 backdrop-blur-md border-b border-borderSoft/70'
+          }`}
       >
         <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-6 xl:px-10">
           <div className="flex h-[70px] sm:h-[76px] lg:h-[84px] items-center justify-between gap-3 xl:gap-4">
@@ -132,11 +132,13 @@ export function Navbar() {
                     key={item.path}
                     to={item.path}
                     end={item.path === '/'}
-                    className={`group relative py-2 whitespace-nowrap text-xs xl:text-sm font-semibold tracking-[0.02em] transition-colors duration-[250ms] ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 rounded-sm ${
-                      isActive
-                        ? 'text-deep'
-                        : 'text-charcoal/75 hover:text-gold'
-                    }`}
+                    onMouseEnter={() => preloadRoute(item.path)}
+                    onFocus={() => preloadRoute(item.path)}
+                    onTouchStart={() => preloadRoute(item.path)}
+                    className={`group relative py-2 whitespace-nowrap text-xs xl:text-sm font-semibold tracking-[0.02em] transition-colors duration-[250ms] ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 rounded-sm ${isActive
+                      ? 'text-deep'
+                      : 'text-charcoal/75 hover:text-gold'
+                      }`}
                   >
                     <span className="relative z-10">{item.label}</span>
 
@@ -170,16 +172,14 @@ export function Navbar() {
             <div className="hidden lg:flex items-center shrink-0">
               <Link
                 to="/contact"
-                className={`group inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 xl:px-6 py-2.5 text-xs xl:text-sm font-semibold transform-gpu transition-all duration-[250ms] ease-out shadow-pill-green hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
-                  pathname === '/contact'
-                    ? 'bg-gold text-deep'
-                    : 'bg-deep text-white hover:bg-forest'
-                }`}
+                className={`group inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 xl:px-6 py-2.5 text-xs xl:text-sm font-semibold transform-gpu transition-all duration-[250ms] ease-out shadow-pill-green hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${pathname === '/contact'
+                  ? 'bg-gold text-deep'
+                  : 'bg-deep text-white hover:bg-forest'
+                  }`}
               >
                 <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    pathname === '/contact' ? 'bg-deep' : 'bg-metallic'
-                  }`}
+                  className={`h-1.5 w-1.5 rounded-full ${pathname === '/contact' ? 'bg-deep' : 'bg-metallic'
+                    }`}
                   aria-hidden="true"
                 />
                 <span>Contact Us</span>
@@ -280,10 +280,9 @@ export function Navbar() {
                       end={item.path === '/'}
                       onClick={() => setMobileOpen(false)}
                       className={({ isActive }) =>
-                        `flex items-center justify-between py-4 px-4 rounded-xl text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
-                          isActive
-                            ? 'text-deep bg-metallic font-semibold'
-                            : 'text-ivory/90 hover:text-white hover:bg-white/10'
+                        `flex items-center justify-between py-4 px-4 rounded-xl text-base font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${isActive
+                          ? 'text-deep bg-metallic font-semibold'
+                          : 'text-ivory/90 hover:text-white hover:bg-white/10'
                         }`
                       }
                     >

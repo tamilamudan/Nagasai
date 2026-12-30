@@ -52,7 +52,21 @@ export function HeroTradeShowcase() {
   const pointerRef = useRef({ x: 0, y: 0 });
   const shouldReduceMotion = useReducedMotion();
   const [activeSlide, setActiveSlide] = useState(0);
+  const [shadersReady, setShadersReady] = useState(false);
   useAnimeHeroTimeline(heroRef);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.innerWidth < 768) return undefined;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => setShadersReady(true));
+    });
+    return () => {
+      if (raf1) window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -66,16 +80,16 @@ export function HeroTradeShowcase() {
       typeof window !== 'undefined' &&
       window.matchMedia &&
       window.matchMedia('(max-width: 767.98px)').matches;
-    HERO_SLIDES.forEach(({ src }) => {
-      const img = new window.Image();
-      if (isMobile && src.startsWith('/images/')) {
-        const dotIdx = src.lastIndexOf('.');
-        img.src = dotIdx !== -1 ? `${src.slice(0, dotIdx)}-640w.webp` : src;
-      } else {
-        img.src = src;
-      }
-    });
-  }, []);
+    const nextIdx = (activeSlide + 1) % HERO_SLIDES.length;
+    const { src } = HERO_SLIDES[nextIdx];
+    const img = new window.Image();
+    if (isMobile && src.startsWith('/images/')) {
+      const dotIdx = src.lastIndexOf('.');
+      img.src = dotIdx !== -1 ? `${src.slice(0, dotIdx)}-640w.webp` : src;
+    } else {
+      img.src = src;
+    }
+  }, [activeSlide]);
 
   useEffect(() => {
     if (shouldReduceMotion) return undefined;
@@ -142,14 +156,16 @@ export function HeroTradeShowcase() {
         className="pointer-events-none absolute inset-0 z-[1] md:hidden bg-gradient-to-b from-black/75 via-black/65 to-black/55"
       />
 
-      {/* Interactive Transparent 3D GLSL Wave & Gold Particle Field */}
-      <Suspense fallback={null}>
-        <AmbientShaderStage
-          pointerRef={pointerRef}
-          speedMultiplier={0.7}
-          className="absolute inset-0 z-[2] opacity-75"
-        />
-      </Suspense>
+      {/* Interactive Transparent 3D GLSL Wave & Gold Particle Field (deferred past first paint) */}
+      {shadersReady && (
+        <Suspense fallback={null}>
+          <AmbientShaderStage
+            pointerRef={pointerRef}
+            speedMultiplier={0.7}
+            className="absolute inset-0 z-[2] opacity-75"
+          />
+        </Suspense>
+      )}
 
       <motion.div
         style={shouldReduceMotion ? undefined : { y: copyY }}
@@ -252,7 +268,7 @@ export function HeroTradeShowcase() {
         <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 pr-16 sm:pr-6 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs uppercase tracking-[0.14em] sm:tracking-[0.18em] text-ivory/95">
           <span>EST. 2020 &bull; SALEM, TAMIL NADU, INDIA</span>
           <div className="flex items-center gap-5">
-            <div className="flex items-center gap-1.5" role="group" aria-label="Hero slideshow navigation">
+            <div className="flex items-center gap-0.5" role="group" aria-label="Hero slideshow navigation">
               {HERO_SLIDES.map((slide, idx) => (
                 <button
                   key={slide.src}
@@ -260,11 +276,15 @@ export function HeroTradeShowcase() {
                   onClick={() => setActiveSlide(idx)}
                   aria-label={`Show ${slide.label} slide`}
                   aria-pressed={idx === activeSlide}
-                  className={`h-2 rounded-full transition-all duration-300 ${idx === activeSlide
-                    ? 'w-6 bg-metallic'
-                    : 'w-2 bg-white/45 hover:bg-white/80'
-                    }`}
-                />
+                  className="min-h-[24px] min-w-[24px] flex items-center justify-center p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-metallic rounded-full"
+                >
+                  <span
+                    className={`block h-2 rounded-full transition-all duration-300 ${idx === activeSlide
+                      ? 'w-6 bg-metallic'
+                      : 'w-2 bg-white/45 hover:bg-white/80'
+                      }`}
+                  />
+                </button>
               ))}
             </div>
             <a
