@@ -128,15 +128,13 @@ export function HeroTradeShowcase() {
           <AnimatePresence initial={false}>
             <motion.img
               key={HERO_SLIDES[activeSlide].src}
-              src={HERO_SLIDES[activeSlide].src}
-              srcSet={
+              src={
                 typeof window !== 'undefined' &&
                 window.matchMedia &&
                 window.matchMedia('(max-width: 767.98px)').matches
-                  ? `${HERO_SLIDES[activeSlide].src.replace(/\.[^.]+$/, '-640w.webp')} 640w, ${HERO_SLIDES[activeSlide].src} 1600w`
-                  : undefined
+                  ? HERO_SLIDES[activeSlide].src.replace(/\.[^.]+$/, '-640w.webp')
+                  : HERO_SLIDES[activeSlide].src
               }
-              sizes="(max-width: 767px) 100vw, 1600px"
               alt={HERO_SLIDES[activeSlide].alt}
               loading="eager"
               decoding="async"

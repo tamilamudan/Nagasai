@@ -185,7 +185,8 @@ function MobileMedia({ src, alt, className = '', imgClassName = '', eager = fals
   };
 
   const mobileSrcSet = getMobileSrcSet(src);
-  const showImage = shouldReduceMotion || (hasEntered && isDecoded);
+  const mobileSrc = mobileSrcSet ? mobileSrcSet.split(' ')[0] : src;
+  const showImage = Boolean(eager) || shouldReduceMotion || (hasEntered && isDecoded);
 
   return (
     <div
@@ -195,21 +196,21 @@ function MobileMedia({ src, alt, className = '', imgClassName = '', eager = fals
     >
       <img
         ref={imgRef}
-        src={shouldLoad ? src : undefined}
-        srcSet={shouldLoad ? mobileSrcSet : undefined}
-        sizes={mobileSrcSet ? '(max-width: 767px) 92vw, 1200px' : undefined}
+        src={shouldLoad ? mobileSrc : undefined}
         alt={alt}
         width={1200}
         height={900}
-        loading={eager ? 'eager' : 'eager'}
-        decoding="async"
+        loading="eager"
+        fetchPriority={eager ? 'high' : undefined}
+        decoding={eager ? 'sync' : 'async'}
         onLoad={handleLoadOrDecode}
         onError={() => setIsDecoded(true)}
         style={{
           opacity: showImage ? 1 : 0,
-          transition: shouldReduceMotion
-            ? 'none'
-            : 'opacity 600ms cubic-bezier(0.22, 1, 0.36, 1)',
+          transition:
+            eager || shouldReduceMotion
+              ? 'none'
+              : 'opacity 600ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
         className={`h-full w-full object-cover ${imgClassName}`}
       />
