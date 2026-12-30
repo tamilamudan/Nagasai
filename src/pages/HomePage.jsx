@@ -200,10 +200,7 @@ export default function HomePage() {
                     </div>
                     <div className="space-y-1">
                       <p className="text-xs font-bold uppercase tracking-[0.12em] text-gold">
-                        {entity.role}
-                        {entity.established ? (
-                          <> &bull; Est. {entity.established}</>
-                        ) : null}
+                        {entity.role} &bull; Est. {entity.established}
                       </p>
                       <h3 className="text-xl font-bold text-deep leading-snug">
                         {entity.name}

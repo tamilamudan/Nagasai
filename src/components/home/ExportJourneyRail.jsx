@@ -46,7 +46,7 @@ const WORKFLOW_STEPS = [
     icon: Ship,
     title: 'Global Dispatch',
     description:
-      'Containerised and break-bulk ocean freight coordinated from Salem to selected markets across Asia, the Middle East and Africa.',
+      'Containerised and break-bulk ocean freight coordinated from Salem to destination ports across Asia, the Middle East, and Africa.',
     highlight: '900–1,000 containers a year',
   },
 ];

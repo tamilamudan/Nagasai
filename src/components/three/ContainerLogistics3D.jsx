@@ -12,7 +12,7 @@ import { splineConfig } from '../../data/splineConfig';
 const HOTSPOTS = [
   {
     id: 'volume',
-    label: '900–1,000 containers/yr',
+    label: '900–1,000 TEU/yr',
     detail: 'Annual containerised & break-bulk trade volume',
     pos: [-0.85, 0.72, 0.56],
     mode: 'containerised',
@@ -27,14 +27,14 @@ const HOTSPOTS = [
   {
     id: 'packing',
     label: 'Tailored Packing',
-    detail: 'Packing designed around buyer requirements',
+    detail: 'Buyer-agreed jute, PP & retail export packaging',
     pos: [-0.7, 0.45, 0.52],
     mode: 'break-bulk',
   },
   {
     id: 'docs',
     label: 'Export Docs',
-    detail: 'Professional trade documentation',
+    detail: 'Phytosanitary, origin & customs documentation',
     pos: [0.8, 0.15, -0.45],
     mode: 'break-bulk',
   },
@@ -245,11 +245,10 @@ function LogisticsHotspot({ hotspot, isActive, onSelect }) {
         <button
           type="button"
           onClick={() => onSelect(hotspot)}
-          className={`whitespace-nowrap rounded-lg border px-2.5 py-1 text-left shadow-xl backdrop-blur-md transition-all ${
-            isActive
-              ? 'border-[#D9B45C] bg-[#0B281F]/95 text-white scale-105'
-              : 'border-[#C9A44C]/45 bg-[#0B281F]/80 text-[#F5F3ED]/90 hover:border-[#D9B45C]'
-          }`}
+          className={`whitespace-nowrap rounded-lg border px-2.5 py-1 text-left shadow-xl backdrop-blur-md transition-all ${isActive
+            ? 'border-[#D9B45C] bg-[#0B281F]/95 text-white scale-105'
+            : 'border-[#C9A44C]/45 bg-[#0B281F]/80 text-[#F5F3ED]/90 hover:border-[#D9B45C]'
+            }`}
         >
           <span className="block font-sans text-[10px] font-semibold uppercase tracking-wider text-[#D9B45C]">
             {hotspot.label}
@@ -352,7 +351,7 @@ function LogisticsFallback({ mode }) {
       </div>
       <p className="mt-4 font-serif text-2xl font-semibold text-white">
         {mode === 'containerised'
-          ? 'Containerised Ocean Freight (900–1,000 containers/yr)'
+          ? 'Containerised Ocean Freight (900–1,000 TEU/yr)'
           : 'Break-Bulk & Tailored Export Packing'}
       </p>
       <p className="mt-1 text-xs uppercase tracking-[0.2em] text-[#C9A44C]">
@@ -388,11 +387,10 @@ export function ContainerLogistics3D({ className = '' }) {
           <button
             type="button"
             onClick={() => handleModeChange('containerised')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
-              mode === 'containerised'
-                ? 'bg-gold text-deep font-semibold'
-                : 'text-ivory/85 hover:bg-white/10 hover:text-white'
-            }`}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${mode === 'containerised'
+              ? 'bg-gold text-deep font-semibold'
+              : 'text-ivory/85 hover:bg-white/10 hover:text-white'
+              }`}
           >
             <Ship className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Containerised FCL</span>
@@ -400,11 +398,10 @@ export function ContainerLogistics3D({ className = '' }) {
           <button
             type="button"
             onClick={() => handleModeChange('break-bulk')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
-              mode === 'break-bulk'
-                ? 'bg-gold text-deep font-semibold'
-                : 'text-ivory/85 hover:bg-white/10 hover:text-white'
-            }`}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${mode === 'break-bulk'
+              ? 'bg-gold text-deep font-semibold'
+              : 'text-ivory/85 hover:bg-white/10 hover:text-white'
+              }`}
           >
             <Package className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Break-Bulk &amp; Packing</span>

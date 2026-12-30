@@ -14,8 +14,8 @@ const getIsMobileViewport = () =>
   typeof window !== 'undefined' && window.matchMedia
     ? window.matchMedia('(max-width: 767.98px)').matches
     : typeof window !== 'undefined'
-    ? window.innerWidth < 768
-    : false;
+      ? window.innerWidth < 768
+      : false;
 
 function useIsMobileViewport() {
   const [isMobile, setIsMobile] = useState(getIsMobileViewport);
@@ -160,7 +160,7 @@ function MobileMedia({ src, alt, className = '', imgClassName = '', eager = fals
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth > 0) {
       if (typeof img.decode === 'function') {
-        img.decode().catch(() => {}).finally(() => setIsDecoded(true));
+        img.decode().catch(() => { }).finally(() => setIsDecoded(true));
       } else {
         setIsDecoded(true);
       }
@@ -178,7 +178,7 @@ function MobileMedia({ src, alt, className = '', imgClassName = '', eager = fals
   const handleLoadOrDecode = () => {
     const img = imgRef.current;
     if (img && typeof img.decode === 'function') {
-      img.decode().catch(() => {}).finally(() => setIsDecoded(true));
+      img.decode().catch(() => { }).finally(() => setIsDecoded(true));
     } else {
       setIsDecoded(true);
     }
@@ -264,13 +264,12 @@ function DesktopParallaxMedia({
               ? { animationPlayState: isInView ? 'running' : 'paused' }
               : undefined
           }
-          className={`h-full w-full object-cover transform-gpu ${
-            kenBurns && !shouldReduceMotion
-              ? kenBurnsSlow
-                ? 'animate-hero-kenburns'
-                : 'animate-banner-kenburns'
-              : ''
-          } ${imgClassName}`}
+          className={`h-full w-full object-cover transform-gpu ${kenBurns && !shouldReduceMotion
+            ? kenBurnsSlow
+              ? 'animate-hero-kenburns'
+              : 'animate-banner-kenburns'
+            : ''
+            } ${imgClassName}`}
         />
       </motion.div>
     </div>
@@ -428,9 +427,9 @@ export function InteractiveTilt3D({ children, className = '', maxTilt = 5.5 }) {
           disableTilt
             ? undefined
             : {
-                transformStyle: 'preserve-3d',
-                transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }
+              transformStyle: 'preserve-3d',
+              transition: 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }
         }
         className="relative h-full w-full transform-gpu rounded-2xl overflow-hidden"
       >
